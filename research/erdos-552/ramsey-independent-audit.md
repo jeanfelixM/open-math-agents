@@ -1,5 +1,7 @@
 # Independent check of two finite cycle–star Ramsey numbers
 
+The official problem desk credits an earlier infinite family due to mkieffer1107 covering both finite values. The checks below independently reproduce these instances. [Prior proof](https://github.com/mkieffer1107/open-math-agents/blob/9604f6e89cd3f7277433825746f5d7963c70e3a6/certificates/Erdos552/CyclotomicDefectTwo.md)
+
 The argument checks out for both $R(C_4,K_{1,963})=995$ and $R(C_4,K_{1,16131})=16259$. In each case put $q=32$ or $128$, $N=q(q-1)+3$ and $n=N-q$. The result concerns two finite parameters of Erdős #552. Its $100 offer concerns unbounded deficits on an infinite sequence of parameters. [Erdős #552](https://www.erdosproblems.com/552)
 
 **Upper bound.** A counterexample on $N$ vertices is $C_4$-free with minimum degree $q$ or larger. Starting at a vertex of degree $\Delta$, its neighbors give at least $\Delta(q-1)$ distinct endpoints of nonbacktracking two-edge walks. Any shared endpoint would make a four-cycle. Thus $\Delta\ge q+1$ would give $N\ge1+(q+1)(q-1)=q^2$. Both our values have $N<q^2$, so the graph is $q$-regular.

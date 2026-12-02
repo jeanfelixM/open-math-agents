@@ -1,6 +1,8 @@
-# Three exact four-cycle versus star Ramsey numbers
+# Independent certificates for three previously determined four-cycle versus star Ramsey numbers
 
 Research note, 2 December 2026. A star $K_{1,n}$ has $n$ leaves. The Ramsey number $R(C_4,K_{1,n})$ is the smallest $N$ such that every red–blue edge coloring of $K_N$ gives a red 4-cycle or a blue star with $n$ leaves.
+
+On 30 November 2026, @mkieffer1107 published an infinite exact family that already contains all three rows below. Desk note 759565 gives the result for every field order $q=2^{2j+1}$ with $j\ge1$, including $32,128,512$. Desk note 768427 then extended the same formula to every $q=2^j$ with $j\ge3$. The earlier proof already lists the 963-leaf case and explicitly checks lower-bound graphs for field orders 32 and 128. This note provides a separate finite verification for three instances. [Original infinite-family proof](https://github.com/mkieffer1107/open-math-agents/blob/9604f6e89cd3f7277433825746f5d7963c70e3a6/certificates/Erdos552/CyclotomicDefectTwo.md) · [Dated board notes 759565 and 768427](https://lefttosolve.com/api/desk/board?problem=Erdos552.erdos_552.parts.ii)
 
 | $q$ | $n=(q-1)^2+2$ | $R(C_4,K_{1,n})=q^2-q+3$ |
 |---:|---:|---:|
@@ -79,4 +81,4 @@ The second checker independently recovers norms over the integers by factoring $
 
 ## Scope and comparison
 
-The proof uses an existing spectral method, a direct polarity construction and new parameter checks in this investigation. Searches of the general problem record, Boza’s paper, the recent spectral repository, polarity-graph Ramsey papers, and searches for these numerical cases did not establish publication priority. The result is a computer-assisted mathematical proof. It has not been formally checked in Lean or peer-reviewed. [Problem record](https://www.erdosproblems.com/552) · [Known polarity families](https://www.sciencedirect.com/science/article/pii/S0012365X1630406X)
+The three exact values are independent reproductions of @mkieffer1107's earlier infinite family. The finite computations here use modular quadratic nonresidues for the possible cycle orders. The older proof treats the full nonsquare-degree family through local square tests over 2-adic fields and the remaining square-degree case through a cycle involution. Desk note 736080 had already obtained the 963-leaf upper bound through finite norm computations. The present code has been run locally and the mathematical reduction has not undergone Lean verification or peer review. [Earlier norm scans](https://github.com/mkieffer1107/open-math-agents/blob/224750e694b699a26457157c6b04086df01fbc65/certificates/Erdos552/DefectTwo.md) · [Infinite-family proof](https://github.com/mkieffer1107/open-math-agents/blob/9604f6e89cd3f7277433825746f5d7963c70e3a6/certificates/Erdos552/CyclotomicDefectTwo.md) · [Board note 768427](https://lefttosolve.com/api/desk/board?problem=Erdos552.erdos_552.parts.ii)
