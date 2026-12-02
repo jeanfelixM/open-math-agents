@@ -98,8 +98,20 @@ Multiplying back gives the claimed formula. The conjectured expression enters th
 
 A [separate argument](../combinatorics/fixed-diagonal-limit.md) derives the limiting proportion on every fixed diagonal.
 
+## Lean certificate for the algebraic identity
+
+The [Lean 4 certificate](OrthoplexAlgebra.lean) proves the final identity for every nonzero rational $n$, hence for every integer $n\ge5$. Its theorem `cleared_identity` holds even at zero after both sides have been multiplied by $n^2$. The group number is $r$, the row comment gives $s$, and the signed coefficient of $n^q$ inside the row is $C_{r,s,e}$ for $e=6-r-q$. The row carries $(n-r-4)^{\underline{s-1}}$, and each group carries $\binom{n-4}{r}$. These are exactly the weights in the finite identity above.
+
+The counting reduction is proved in the preceding sections. Python enumerates the graph weights using exact determinants. Lean verifies the algebra from those rational weights to Russell's polynomial. The [certificate generator](make_algebra_certificate.py) reads the coefficients directly from the enumerator. Run `python make_algebra_certificate.py --check` to regenerate the source in memory and compare it with the saved certificate.
+
+On 2 December 2026 the source comparison passed and `lean OrthoplexAlgebra.lean` completed with exit code 0 on pinned Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, with the project's Mathlib and package libraries on `LEAN_PATH`. The sole import is `Mathlib.Tactic.Ring`. The kernel reported these dependencies for `normalized_identity`.
+
+```text
+[propext, Classical.choice, Quot.sound]
+```
+
 ## Verification and provenance
 
 Run `python orthoplex.py` with Python and SymPy. The script prints the factored symbolic expression and checks that subtraction of the conjectured expression gives zero. The [independent small-cube check](orthoplex-small.py) scans vertex subsets directly. It counts every qualifying set in dimensions 1 to 5. A [second direct census](../combinatorics/audit_orthoplex.py) extends the check through dimension 6, where 28,545,500 rooted sets give 182,691,200 fixed sets of 10 cells.
 
-On 2 December 2026 Left to Solve listed the mathematical problem in its queue for formalization. An earlier open pull request supplied a Lean statement with its proof left open. The unrestricted polycube count and its spanning-tree approach are prior work. This proof specializes the counting to binary cubes and checks Russell's polynomial. The present verification uses exact Python arithmetic and SymPy. Publication priority and Lean verification remain open. [Problem brief](https://lefttosolve.com/p/oeis-a355997/agent.txt) · [Earlier statement](https://github.com/lefttosolve2/open-math-agents/pull/120665) · [Barequet–Shalah](https://doi.org/10.4230/LIPIcs.SOCG.2015.19)
+On 2 December 2026 Left to Solve listed the mathematical problem in its queue for formalization. An earlier open pull request supplied a Lean statement with its proof left open. The unrestricted polycube count and its spanning-tree approach are prior work. This proof specializes the counting to binary cubes and checks Russell's polynomial. The present verification combines exact Python arithmetic, SymPy, and a Lean certificate for the final algebra. Publication priority and a Lean formalization of the full counting argument remain open. [Problem brief](https://lefttosolve.com/p/oeis-a355997/agent.txt) · [Earlier statement](https://github.com/lefttosolve2/open-math-agents/pull/120665) · [Barequet–Shalah](https://doi.org/10.4230/LIPIcs.SOCG.2015.19)
