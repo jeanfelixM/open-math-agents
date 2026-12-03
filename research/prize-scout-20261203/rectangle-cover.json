@@ -1,0 +1,143 @@
+{
+  "hypothesis": "Each general-position 33-point extension after one specified removal and two insertions on the 33 fixed verticals contains a strictly convex heptagon.",
+  "required_module": "heptagon_pilot.py",
+  "required_module_sha256": "ffb9633a58ed12feeab74ab690ca8a0e493c0cdd5a61344d7576ff36e2722452",
+  "runs": [
+    {
+      "removed": 26,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3503,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6137256,
+        "blocks_visited": 334115,
+        "polygon_searches": 352,
+        "rectangle_witnesses": 104369,
+        "arrangement_singletons": 62968,
+        "arrangement_chambers": 382383
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "ceeea131951f76e9b14f8796c6bcbd533408c60f2518a00904e36d0a047ddaed"
+    },
+    {
+      "removed": 27,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3466,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6008311,
+        "blocks_visited": 313919,
+        "polygon_searches": 567,
+        "rectangle_witnesses": 100428,
+        "arrangement_singletons": 56811,
+        "arrangement_chambers": 355731
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "36ca22721ad3fb297d81a5086be55246c12eaafcaf01a91ed62359be55d5f988"
+    },
+    {
+      "removed": 28,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3497,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6116253,
+        "blocks_visited": 323229,
+        "polygon_searches": 643,
+        "rectangle_witnesses": 104762,
+        "arrangement_singletons": 57132,
+        "arrangement_chambers": 361206
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "a1cae33ee1b49c463e0795230f448fee7f286510b217494371f690035fbdf42c"
+    },
+    {
+      "removed": 29,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3511,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6165316,
+        "blocks_visited": 330319,
+        "polygon_searches": 370,
+        "rectangle_witnesses": 107934,
+        "arrangement_singletons": 57505,
+        "arrangement_chambers": 361774
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "cdce4aba4cc6ace122f08d165f7c5407baad6e35e520aee25a2db8586b0b8622"
+    },
+    {
+      "removed": 30,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3515,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6179370,
+        "blocks_visited": 331443,
+        "polygon_searches": 553,
+        "rectangle_witnesses": 108450,
+        "arrangement_singletons": 57551,
+        "arrangement_chambers": 365440
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "4f58afa3af17c0ca2c1567ec100546ca7254bf586a51a21aef1181fc148fe63e"
+    },
+    {
+      "removed": 31,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3529,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6228685,
+        "blocks_visited": 310833,
+        "polygon_searches": 407,
+        "rectangle_witnesses": 98342,
+        "arrangement_singletons": 57355,
+        "arrangement_chambers": 363961
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "4c5d645c252a8796cc73bccf6ca480bf159c6df16ca700ba612217244fcbd633"
+    }
+  ],
+  "all_triples_crosscheck": [
+    {
+      "removed": 26,
+      "hexagons": 29642,
+      "all_verticals": 33,
+      "nonempty_verticals": 33,
+      "one_point_survivors": 3503,
+      "counts": {
+        "vertical_pairs": 561,
+        "one_point_cell_pairs": 6137256,
+        "blocks_visited": 334143,
+        "polygon_searches": 352,
+        "rectangle_witnesses": 104369,
+        "arrangement_singletons": 62968,
+        "arrangement_chambers": 382383
+      },
+      "counterexample": null,
+      "leaf_certificate_sha256": "7709e41725eaa1e2ccfc56b2ec81e78ee9f436ee0e7518e67ce4102802f18b7b"
+    }
+  ],
+  "summed_primary_counts": {
+    "vertical_pairs": 3366,
+    "one_point_cell_pairs": 36835191,
+    "rectangle_witnesses": 624285,
+    "arrangement_singletons": 349322,
+    "arrangement_chambers": 2190495,
+    "polygon_searches": 2892
+  }
+}

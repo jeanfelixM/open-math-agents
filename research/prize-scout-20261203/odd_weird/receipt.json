@@ -1,0 +1,81 @@
+{
+  "target": "Erdos470.erdos_470.parts.i",
+  "family": "n=3^a*m*p*q, a>=1, m a product of six distinct pool primes and one large-pool prime, p<q primes >=7 coprime to 3m",
+  "pool": [
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73
+  ],
+  "large_pool": [
+    1000000007,
+    1000000009,
+    2147483647
+  ],
+  "equation": "sigma(n)-2*n=6",
+  "counts": {
+    "above_frontier_brackets_excess_above_6": 135025,
+    "above_frontier_brackets_excess_below_6": 164191,
+    "exponent_trials": 1328606,
+    "kernel_prime_pairs": 43349,
+    "kernels_eliminated_by_gcd": 11652,
+    "kernels_with_negative_U": 2,
+    "kernels_with_positive_U": 12370,
+    "legal_bracketing_prime_tuples_above_10_to_28": 299216,
+    "squarefree_kernels": 24024,
+    "trials_with_real_q_at_least_p": 1265735
+  },
+  "integral_distinct_upper_factors": 0,
+  "excess_six_witness_tuples": [],
+  "independent_solution_set_agrees": true,
+  "distinct_bracketed_integers_above_frontier": 146312,
+  "smallest_bracketed_integer_above_frontier": 10003191918423492759254117883,
+  "largest_bracketed_integer_above_frontier": 5524938945904390358862613145694186770323489905939,
+  "closest_above_frontier_bracketing_prime_tuple": {
+    "n": 2384266561766272707825848246037,
+    "a": 12,
+    "kernel_primes": [
+      13,
+      17,
+      19,
+      23,
+      29,
+      47,
+      1000000007
+    ],
+    "p": 131,
+    "q": 260171,
+    "excess": -790786983776927274,
+    "absolute_difference_from_6": 790786983776927280
+  },
+  "closest_abundant_above_frontier_bracketing_prime_tuple": {
+    "n": 12614566567549832737334647353,
+    "a": 7,
+    "kernel_primes": [
+      23,
+      29,
+      41,
+      47,
+      53,
+      71,
+      2147483647
+    ],
+    "p": 7,
+    "q": 79333,
+    "excess": 2660628721598942094,
+    "absolute_difference_from_6": 2660628721598942088
+  },
+  "scope": "Complete for the stated family and excess six. Bracket counts are tuples, not a contiguous integer search."
+}
