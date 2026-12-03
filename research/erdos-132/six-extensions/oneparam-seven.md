@@ -1,0 +1,27 @@
+# All 27 one-parameter seven-chord families admit at most nine sites
+
+Take a seven-chord core from the [six-site one-parameter catalogue](oneparam.md). In a planar set with at most eight distances and exactly those six sites on the given circle, there are at most **nine sites in total**. The [nine-site construction of infinite angular order](trace-seven.md) attains the bound.
+
+The sixteen geometrically distinct families with trivial or antipodal torsion are treated in the [real-trace calculation](trace-seven.md). The remaining eleven families have torsion order 3, 4 or 5. For these eleven the stronger conclusion holds that at most two noncentral off-circle sites can occur, whether or not additional sites lie on the circumference. The centre contributes at most one more site. Together with the [eight-chord calculation](oneparam-exact.md), this excludes every one-parameter six-site core with seven or eight chords as the six circle sites of a seventeen-site example.
+
+The corresponding total bound of eight in the eight-chord case is also attained. Set \(\zeta=e^{2\pi i/30}\), take the six unit sites of exponents \(0,1,3,5,6,9\), and add the centre and \(p=1+\zeta^6\). This core has angular dimension one in the [cyclic census](rigid-six.md). Its old chord indices \(d\), where the squared length is \(2-\zeta^d-\zeta^{-d}\), are \(1,2,3,4,5,6,8,9\). The distances from \(p\) to the six anchors in the listed order have indices \(5,4,3,4,5,9\); its distance to the centre has index 9. Each unit radius has index 5. These identities follow by reduction modulo \(\Phi_{30}(x)=x^8+x^7-x^5-x^4-x^3+x+1\).
+
+## Exact calculation for higher torsion
+
+Use the real tangent-half-angle coordinates of the [eight-chord elimination](oneparam-exact.md). Thus \(\eta\) is a primitive \(e\)-th root, the coefficient field is \(\mathbb Q(\eta+\eta^{-1})\), \(J=\eta-\eta^{-1}\), \(J^2=-\delta\), and the free phase is \(t=(1+Ju)/(1-Ju)\). Points are computed as real coordinate pairs \((x,\delta y)\) for positions \(x+Jy\). For \(e=3,4\) the coefficient field is rational and for \(e=5\) it is real quadratic.
+
+One new squared length is possible beyond the seven old chords. A noncentral pin hits at least four old anchor labels, since any one length can hit at most two circle anchors. Select anchor triples covering every feasible four-site old-hit set, allowing the actual rotations and reflections of the six-site core. Try every ordered triple of seven old labels at each such anchor triangle. The same linear equations as in the eight-chord proof determine the pin rationally. Every symmetry used to reduce the triple list is applied back to all recovered points. Equal-distance pairs at a noncentral pin have equal products of their two circle phases, since their chord bisectors are the same radial line. If two formally different pair products coincide, \(t^a=\eta^b\) for \(0<|a|\le2W\); their common host then has order at most \(2eW\le32\), already checked. This justifies the reflected-pair option in the triple selector.
+
+Along with the norm equation impose the common extra label against the six anchors. For every two different formal values outside the old palette, take their mutual difference and their fourteen differences from old labels. One of these fifteen terms must vanish. A gcd with their product imposes this disjunction over the univariate coefficient field. If the norm is identically zero, use the terms of a nonautomatic palette requirement as the initial alternatives. Remove determinant zeros, zero denominators, central or circular positions, and \(t^m=1\) for the multiples \(m\le32\) of \(e\). Every such removed cyclic host is covered by the [independent finite census](rigid-six.md). All other admissible isolated parameters occur among the resulting irreducible factors.
+
+The sole generically valid noncentral pin function is the [explicit cubic-root family](oneparam.md). The checker recovers it again from the exact records, merges duplicate rational functions by cross-multiplication, and includes its value when testing each isolated factor of that same template. In each factor's quotient field it merges coincident points and tests candidate subsets using all pin-to-anchor and pin-to-pin squared distances, with at most one shared fresh value. Outside the factors only a generic pin could survive. Allowing nonreal roots in the quadratic-coefficient calculation gives valid upper bounds.
+
+| Torsion \(e\) | Rows within the higher-torsion seven-chord list | Raw irreducible support counts | Upper bounds for noncentral off-circle sites outside small hosts |
+|---:|---|---|---|
+| 3 | 0–3 | 27, 21, 21, 100 | 1, 2, 1, 1 |
+| 4 | 4–5 | 8, 70 | 1, 2 |
+| 5 | 6–10 | 0, 0, 0, 0, 92 | 0, 0, 0, 0, 1 |
+
+Rows are sorted lexicographically by \((e,W,7,\text{normalized pattern})\) after restoring all geometric unit images. In particular the last row is \(\{1,t,\eta t,\eta^2t,\eta^3t,\eta^3t^2\}\) for a primitive fifth root \(\eta\). The table records upper bounds even where a field factor has no physical root.
+
+From this manuscript's directory run `python -B oneparam-isolated.py 0 10 --chords 7` with SymPy. The calculation asserts each reported cap. The [exact fiber checker](oneparam-isolated.py) also supports `--details` to display factors and candidate coordinates. For the other sixteen families and for the bounded cyclic hosts, use the replay commands in the linked manuscripts.
