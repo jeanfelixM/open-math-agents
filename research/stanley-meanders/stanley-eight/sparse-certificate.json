@@ -1,0 +1,51 @@
+{
+  "0,1": {
+    "size": 65,
+    "degree": 4160,
+    "samples": 8192,
+    "gcd_degree": 0,
+    "sha256": "cda696bb45e61dbaba886916bdecc18c52b5b1853f94ea13b60f7d11d298c02b"
+  },
+  "0,-1": {
+    "size": 30,
+    "degree": 870,
+    "samples": 1024,
+    "gcd_degree": 0,
+    "sha256": "f0fc2dfc685dd2aca23c7e786ad5f0f4514e162712a82a363ab5d0825265c3f6"
+  },
+  "8,1": {
+    "size": 30,
+    "degree": 870,
+    "samples": 1024,
+    "gcd_degree": 0,
+    "sha256": "9309d8ae07b5c120347df594d203fb3472751971d1575bd2091d6fe977314342"
+  },
+  "8,-1": {
+    "size": 65,
+    "degree": 4160,
+    "samples": 8192,
+    "gcd_degree": 0,
+    "sha256": "d3bfa1f9452f905402a6e6947aab467630d86c6fcc24d4b4e2b0ff0cf425c48c"
+  },
+  "4,None": {
+    "size": 94,
+    "degree": 8742,
+    "samples": 16384,
+    "gcd_degree": 0,
+    "sha256": "4297bdaa0d5959fbcdd5a614c698d9ea9b918dfd7c92861bd12b83d6aa3ba5b7"
+  },
+  "2,None": {
+    "size": 93,
+    "degree": 8556,
+    "samples": 16384,
+    "gcd_degree": 0,
+    "sha256": "6be7cb305758c2f12d96c17961e446d8c3b7263e15f539e7cac09c826f0713e9"
+  },
+  "1,None": {
+    "size": 85,
+    "degree": 7140,
+    "samples": 8192,
+    "gcd_degree": 0,
+    "sha256": "f14046903d3a222de8f477973c4fbe9337e89d6bd33d0d3062dd842f7711269f"
+  }
+}
