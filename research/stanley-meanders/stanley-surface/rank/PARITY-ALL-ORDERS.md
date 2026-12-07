@@ -1,0 +1,37 @@
+# Every sector has a growing singularity at the parity vertex in odd orders
+
+Let $n=2m+1$ and let $K_m=\binom{2m}{m}/(m+1)$. For every odd $n\ge9$ **every geometric dihedral sector** has $\dim\ker B\ge2$, where $B=T_{(n-1,1)}$. In every sector, uniformly as $n$ runs through odd orders,
+$$ \dim\ker B\ \ge\ (1/4-o(1))K_m . $$
+For each nonreal rotation eigenspace the leading constant improves to $1/2$. On the full matching space the nullity is at least $nK_m$. These are multiplicity lower bounds for the singular point $[0:0:1:0]$ of each three-shape surface. At orders 9 and 11 those singularities are isolated, so this statement does not in itself refute or prove finite singularity. [Local proof and finite certificates](PARITY-VERTEX.md)
+
+## The signed character on rotations
+
+Let $R$ be rotation by one, $J$ reflection $i\mapsto-i$, and define $S_{u,u}=(-1)^{r(u)}$ with $r(u)$ the transposition rank of the partner permutation. Rotation interchanges $r$ with $n-1-r$, as does the reflection $J$. Thus $S$ commutes with the dihedral action. The matrix $B$ exchanges the two sign spaces; on any sector its nullity is at least the absolute trace of $S$. We compute that trace exactly by Fourier decomposition.
+
+The Dyck word of a matching on the line $0,1,\ldots,2n-1$ has $r$ openings in odd positions (zero-based). Indeed deleting an internal short arch with even left endpoint removes a fixed point and preserves rank, while deleting one with odd left endpoint reduces rank by one. The latter follows either by removing a fixed point relative to the opposite adjacent matching and using the complementary rank identity, or by deleting one letter of a nonsingleton partner cycle. Such a short arch exists in every nonempty matching. All remaining position parities stay the same. [Rank identities](RANK-AND-EARS.md)
+
+Let $F(z)$ count Dyck words of semilength $h$ with weight $(-1)^{r}z^h$, including the empty word. Decomposing at the first return gives $F(z)=1+zF(-z)F(z)$, since the interior starts at the opposite parity. Substituting $-z$ shows $F(z)+F(-z)=2$. Hence $T=F-1$ solves $T=z(1-T^2)$ and $T=z\sum_{j\ge0}(-1)^j K_jz^{2j}$. In particular $\operatorname{tr}S=(-1)^m K_m$.
+
+A half-turn invariant matching has exactly one diameter: at least one of the odd number of chords must be fixed, and two diameters cross. Choosing that diameter and a matching on one side gives $nK_m$ possibilities. Since the half-turn is an odd rotation the rank is necessarily $m$. Therefore $\operatorname{tr}(S R^n)=(-1)^m nK_m$. Already this implies $\dim\ker B\ge nK_m$ by summing the absolute sign imbalances on the two half-turn eigenspaces.
+
+For a rotation of order $d>2$, no invariant matching can contain a diameter. Orient each chord along its **shorter** circular interval, marking its start as an opening. All vertices strictly inside that interval pair inside it by noncrossing; that whole submatching also has its oriented intervals inside. The original matching is consequently recovered from the circular opening word by first-return pairing. Rotation invariance forces a period of length $2n/d$, and the count of openings forces $d\mid n$. Conversely, if $d\mid n$ and $h=n/d$, every balanced period of length $2h$, repeated $d$ times, gives such a matching: first returns have endpoint distance at most $2h-1<n$, and cutting at any minimum gives a concatenation of ordinary Dyck words. Thus this correspondence counts precisely the fixed matchings, including those with a shorter period.
+
+Here $h,d$ are odd. After cutting at a minimum, the full word is the concatenation of $d$ copies of a Dyck word of semilength $h$ and has the same sign as a single copy. All rotations preserve that sign at odd full order. Let $E(z)$ be the signed generating function of nonempty prime Dyck excursions, so $F=1/(1-E)$ by concatenation. If a length-$2h$ bridge period has $j$ cyclic minima, selecting one as a cut gives a Dyck word with $j$ excursions. Counting the bridge with a marked minimum is equivalent to counting this cut Dyck word with a choice of one of the $2h$ original positions for the cut, even for periodic words. Therefore the signed fixed count is
+$$ 2h[z^h]\sum_{j>0}\frac{E(z)^j}{j}=2h[z^h]\log(1+T(z))
+=2[t^{h-1}]\frac{(1-t^2)^h}{1+t}=2(-1)^{(h-1)/2}\binom{h-1}{(h-1)/2}. $$
+The middle equality is formal Lagrange inversion for $T=z(1-T^2)$. In particular the absolute signed count is at most $2^h$.
+
+## Reflections and the sector formula
+
+A reflection through two vertices fixes their joining diameter and has $K_m$ fixed matchings. Since it interchanges the two boundary matchings, the trace weighted by $S$ is $(-1)^mK_m$. All such reflections are $R^jJ$ for even $j$. For odd $j$ the axis passes through two gaps; it suffices to use $RJ:i\mapsto1-i$. Cut at the gap between 0 and 1, labeling the linear order $1,\ldots,2n$ with $2n$ representing 0. Mirror symmetry makes the second half of the Dyck word the sign-reversed reflection of the first, so these matchings correspond exactly to Dyck prefixes of length $n$. There are $\binom nk-\binom n{k-1}$ prefixes with $k$ down steps by the reflection principle, $0\le k\le m$.
+
+In the cut word the matching sign is $(-1)$ raised to the count of openings at even positions in the one-based word: this is the odd-position rule above and sign is invariant under rotation of the cut at odd order. Each mirrored pair includes one opening. An even first-half position contributes if it is an up step, an odd first-half position if it is a down step. The parity of the count is therefore $m+k$. The signed reflection trace is $\sum_{k=0}^m(-1)^{m+k}(\binom nk-\binom n{k-1})=\binom nm-2\binom{n-1}{m-1}=K_m$.
+
+Write $t_k$ for the trace of $S$ on the rotation eigenspace of frequency $k$, and $c_d(k)=\sum_{1\le a\le d,\ (a,d)=1}e^{2\pi i ak/d}$. The rotation projector and the signed fixed counts give the exact formula
+$$2n t_k=(-1)^m K_m(1+(-1)^k n)+
+\sum_{d\mid n,\ d>1} c_d(k)\,2(-1)^{(n/d-1)/2}\binom{n/d-1}{(n/d-1)/2}.$$
+For $k=0,n$ put $r=1,-1$ respectively. Projection to reflection sign $s$ gives trace $(t_k+s\beta_r)/2$, where the preceding two reflection classes give $\beta_r=K_m(({-1})^m+r)/2$. The nullity in each sector is bounded below by the absolute value of its signed trace. This formula requires no maximal-rank hypothesis on $B$.
+
+The error sum in $2n t_k$ has magnitude at most $(n-1)2^{n/3}$, since each $d>1$ dividing odd $n$ is at least three, and $\sum_{d\mid n, d>1}\varphi(d)=n-1$. Thus every nonreal sector has nullity at least $(n-1)(K_m-2^{n/3})/(2n)$. Since $\beta_r$ is $0$ or $\pm K_m$, the signed sectors have lower bound $(n-1)(K_m-2^{n/3})/(4n)$: the distance from the main term of $t_k$ to each of $0,\pm K_m$ is at least $K_m(n-1)/(2n)$. At $n=9$ the latter bound is $4/3$, giving integer nullity at least two. Thereafter the bound increases, because $K_{m+1}/K_m=2(2m+1)/(m+2)\ge3$ for $m\ge4$, whereas $2^{n/3}$ grows by $2^{2/3}$ on each step. This proves the claimed finite threshold and asymptotic bounds. The multiplicity equals kernel dimension by Hermitian diagonalizability of $B$ and the presence of the variable $xI$.
+
+As a finite cross-check, `python -B review_character.py` enumerates partner permutations and computes the trace of $S$ directly at every rotation and reflection in orders 3, 5, 7, 9 and 11. All 140 signed character values agree. The all-orders assertion rests on the counting proof above. [Exact checker](review_character.py)

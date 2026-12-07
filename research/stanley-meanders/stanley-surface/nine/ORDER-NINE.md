@@ -1,0 +1,35 @@
+# The three-shape surface and Stanley’s determinant at order nine
+
+Let $H_{u,v}=p_{\mu(u,v)}$ for the 4,862 noncrossing perfect matchings on 18 cyclically ordered vertices. Each part of $\mu$ is a half-length of an overlay component, including a doubled edge as a part of size one. At order nine, the surface in $\mathbf P^3_{\mathbf C}$ cut out by
+$$\det(xI-yA-zB-wC)=0$$
+has only finitely many singular points on every geometric dihedral multiplicity sector, where $A=T_{(9)}, B=T_{(8,1)}, C=T_{(7,1,1)}$. The same plane $w=2y+3z$ gives a smooth, geometrically irreducible section on each sector. Consequently every full block determinant is absolutely irreducible. Over the rational symmetric functions the full determinant has eight distinct monic irreducible factors, each Schur positive. The four simple factors have weighted degrees 1575, 945, 945 and 1449. The four double factors have weighted degrees 2385, 2511, 7452 and 7074. Their total with multiplicity is $43758=9\cdot4862$. The results also give coefficientwise Schur positivity for the associated irreducible factors of $\det(zI+H)$. The calculations concern the single order nine.
+
+## Finite certificates
+
+Write $R$ for a shift by one vertex and $J$ for reflection about vertex zero. At each real rotation character restrict to a fixed $J$ sign. At nonreal characters retain one member of each inverse pair. The sector basis and proof that its entries belong to $\mathbf Z[\zeta_{18}]$ use the orbit-sum construction from [the order-eight computation](../../stanley-eight/FACTORS.md). The new [checker](sector_nine.py) selects its three matrices from a relative permutation: if the number of fixed points is $j\in\{0,1,2\}$, the required type is present precisely when the cycle containing the first moved letter has length $9-j$. It tests selected pairs against explicit overlay traversal. The signed and unsigned orbit sums specialize at $\zeta_{18}\mapsto19^{(p-1)/18}$ modulo the prime $p=1179649$. The integer 19 generates the multiplicative group, verified by exponent tests at the prime divisors 2 and 3 of $p-1$.
+
+Put $U=A+2C$, $V=B+3C$. For each of the eight Galois representatives of dimension $d$, form
+$$h(x,t)=\det(xI-tU-V),\qquad D(t)=\operatorname{Res}_x(h,\partial_xh).$$
+All eight $D$ have degree exactly $d(d-1)$ and $\gcd(D,D')=1$ over $\mathbf F_p$. The actual degrees and their polynomial fingerprints appear in [the transcript](certificates.txt). The proof of the degree bound is homogeneity of the binary discriminant. To avoid computing a matrix characteristic polynomial at every resultant evaluation, use $\deg_t[x^i]h\le d-i$. The finite inverse Fourier transform at a power-of-two grid of length greater than $d$ recovers every coefficient polynomial in $t$. Forward transforms evaluate them on the larger grid of length greater than $d(d-1)$. Univariate resultants at that grid and a final inverse transform recover $D$ exactly. The code checks the triangular degree bounds, a second computation at three test arguments, and the degree and gcd assertions. Intermediate integer-array operations stay below $2^{63}$. SHA-256 values identify the saved polynomials by the little-endian 32-bit array of coefficients in increasing order.
+
+The nonzero leading discriminant coefficient and its nonzero resultant with the derivative lift to characteristic zero. The plane curve is smooth: over a simple zero of the discriminant there is one double root with simple quadratic branching, elsewhere the implicit function theorem applies, and the leading degree excludes a branch value at infinity. A smooth plane curve of positive degree is irreducible, since different components must meet. Every projective curve in the surface meets the test plane. A positive-dimensional singular locus would therefore yield a singular point of the plane section, which proves finiteness. For details of the discriminant argument see [the plane proof](../../stanley-eight/SPARSE.md).
+
+The direct [second checker](direct_review.py) uses a different prime and the rotation $+1$, reflection $-1$ sector. It enumerates the balanced parenthesis words, constructs the disjoint signed orbit sets, and explicitly traverses the overlays. It computes a fresh characteristic polynomial on each of 16,384 grid points modulo 65537. This independent replay tests one of the eight representatives.
+
+## Irreducibility, descent and positivity
+
+The full power-sum specialization $p_1=1$, $p_9=y$, $p_8=z$, $p_7=w$, with the other variables zero, gives $I+yA+zB+wC$. Nonsingularity of the full connected-overlay matrix implies that in the full block determinant the leading $p_9$ coefficient is a nonzero constant. Hence any nontrivial factorization survives the first specialization. Passage to the plane preserves total degree $d$ because its projective form is irreducible and has degree $d\ge2$. Each nonconstant factor would survive this second restriction as well, contradicting irreducibility of the plane section. The argument and nonsingularity source are given in [the three-shape transfer](../../stanley-eight/THREE-SHAPE.md).
+
+All geometric factors are monic in $p_1$. For the four signed sectors and eight inverse-pair representatives, the values of $\det(I-B-3C)$ at one common split prime are pairwise distinct, checked in [descent.py](descent.py). This value comes from the actual full specialization $p_1=1,p_8=-1,p_7=-3$ and all other $p_j=0$ for $2\le j\le9$. Reflection identifies inverse characters. Galois conjugacy acts on the frequencies by the units modulo 18, yielding the four inverse-pair orbits $\{3\},\{6\},\{2,4,8\},\{1,5,7\}$. Products over these transitive orbits are rationally irreducible by uniqueness of the absolutely irreducible monic factorization. Each occurs twice. Each signed sector gives one rational simple factor. The dimensions of the signed sectors are $175,105,105,161$ in $(+,+),(+,-),(-,+),(-,-)$ order; the four nonreal orbits have individual dimensions $265,279,276,262$. A sector of dimension $d$ contributes weighted degree $9d$.
+
+The character Gram argument, credited on the problem board to @SantaDemolisher, gives $H=\sum_{\lambda\vdash9}s_\lambda G_\lambda$ with positive semidefinite $G_\lambda$. Orthogonal compression preserves positive semidefiniteness. Cauchy–Binet makes each block determinant a nonnegative combination of Schur products; the Littlewood–Richardson rule and rational descent preserve Schur positivity. The rational factors are integral since they have integral cyclotomic coefficients before descent. The same argument with an added identity matrix gives the positive coefficients in $z$ for $\det(zI+H)$; a new factorization would survive setting $z=0$ by monicity in $p_1$. See [the full Gram and descent argument](../../stanley-eight/FACTORS.md).
+
+## Reproduction
+
+Keep the adjacent `stanley-eight` and `stanley-six` directories under their original names. From this directory use Python 3, NumPy, SymPy and python-flint 0.8.0 with assertions enabled.
+
+```sh
+python -B sector_nine.py
+python -B descent.py
+python -B direct_review.py
+```

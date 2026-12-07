@@ -1,0 +1,43 @@
+order sector dimension, sign imbalance, modular nullity: 9 0 1 175 11 11 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 110 0 59666 45878
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 0 -1 105 3 3 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 6 0 46104 18972
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 9 1 105 3 3 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 6 0 28559 40595
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 9 -1 161 3 3 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 6 0 35655 53471
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 1 None 262 6 6 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 30 0 27755 55834
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 2 None 276 8 8 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 56 0 36309 31585
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 3 None 265 7 7 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 42 0 32377 16885
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 9 6 None 279 7 7 prime 60013
+discriminant degree, gcd degree, leading and constant coefficients: 42 0 8752 2434
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 0 1 1473 11 11 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 110 0 44092 34406
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 0 -1 1221 11 11 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 110 0 33239 8053
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 11 1 1221 11 11 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 110 0 55962 17258
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 11 -1 1431 31 31 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 930 0 39045 530
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 1 None 2651 19 19 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 342 0 6271 20193
+ordinary isolated point
+order sector dimension, sign imbalance, modular nullity: 11 2 None 2693 23 23 prime 60017
+discriminant degree, gcd degree, leading and constant coefficients: 506 0 17086 1118
+ordinary isolated point
+Independent unsigned sector 175 nullity 11 prime 1009 discriminant degree 110 gcd degree 0 leading 819 constant 661
