@@ -1,0 +1,35 @@
+score	id	title	matched_groups
+6	mo-107981	Generating function for Random Walk Hitting Time, taking the wrong root	passage,walk
+6	mo-160720	Asymptotic estimate of random walk involved hitting time and return time	passage,walk
+6	mo-319132	About a pattern of hitting times for a simple random walk	passage,walk
+6	mo-426479	Random walk on hexagonal lattice. First return to the origin	passage,walk
+6	mo-499047	Distribution of the range of a 2d random walk excursion	passage,walk
+6	oeis-a325922	A325922: Number of Motzkin excursions of length n with an even number of humps and an even number of peaks.	dyck,passage
+4	mo-334543	Dyck paths weighted by height profile	dyck,walk
+4	mo-378236	Lengths of cycles in non-crossing partitions	arches,dyck
+4	mo-423958	Inequalities for Motzkin polynomials	dyck,walk
+4	mo-479341	Some questions related to meanders	arches,dyck
+4	mo-492647	Does a peeling sequence always exist for noncrossing perfect matchings on 2n points?	arches,dyck
+4	mo-92417	$n$-th return of a random walk on $\Bbb Z^d$	passage,walk
+4	oeis-a187430	A187430: Number of nonnegative walks of n steps with step sizes 1 and 2, starting and ending at 0.	dyck,restriction
+3	Catalan.pillais_conjecture	Catalan's conjecture and related Diophantine equations	dyck
+3	arxiv-1810.10450	Bridge trisections in rational surfaces	restriction
+3	arxiv-1811.00248	Hankel determinants for convolution powers of Catalan numbers	dyck
+3	arxiv-1910.05120	Deducibility of Identicals, Reflection Principle and Synthetic Connectives	passage
+3	arxiv-2212.00534	On the geometry of uniform meandric systems	arches
+3	arxiv-2502.21050	Hankel determinants for convolution powers of Motzkin numbers	dyck
+3	mo-121539	Properties of Artin, Shephard and generalized von Dyck groups	dyck
+3	mo-163514	1d random walk probability of previous n positions	walk
+3	mo-210709	Identities involving sums of Catalan numbers	dyck
+3	mo-279794	Approximating the *conditional* probability of 1D discrete random walk not having revisited the origin given last position	walk
+3	mo-365050	Asymptotics of a quotient related to a simple random walk	walk
+3	mo-411878	The distribution of collision stopping time in 2D random walk	walk
+3	mo-417221	Width of the peaks in a Dyck's path	dyck
+3	mo-436450	Which combinatorial class do noncrossing partitions belong to?	arches
+3	mo-453695	Closed form from a slightly modified recursion for transposed Catalan triangle	dyck
+3	mo-457936	Distribution of peaks in Dyck paths	dyck
+3	mo-458525	Injection of Catalan objects into 3-connected planar graphs	dyck
+3	oeis-a228329	A228329: a(n) = Sum_{k=0..n} (k+1)^2*T(n,k)^2 where T(n,k) is the Catalan triangle A039598.	dyck
+3	oeis-a243366	A243366: Number T(n,k) of Dyck paths of semilength n having exactly k (possibly overlapping) occurrences of the consecutive steps UDUUDU (w	dyck
+1	oeis-a194091	A194091: The number of labeled biconnected squaregraphs with perimeter 2*n.	arches
+1	oeis-a354387	A354387: a(n) is the number of arch configuration solutions with n arches derived from 2 concentric arches using the exterior arch splittin	arches
