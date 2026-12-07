@@ -1,0 +1,5 @@
+# Stanley’s finite meander questions
+
+[Order-five theorem and certificate](meander-determinant.md) · [Order-six theorem and certificates](stanley-six/ORDER-SIX.md) · [Strict two-row support of the entry sum](stanley-structure/entry-sum-dec02.md) · [All-order specializations](stanley-structure/STRUCTURE.md) · [Asymptotic positivity](stanley-structure/ASYMPTOTIC.md) · [Attainable random-product cosets](matching-walk.md) · [Sharp one-card mixing scale](stanley-structure/card-mixing-dec07.md)
+
+The dihedral calculations establish the individual-factor conjecture for orders five and six. The all-orders assertion is open in this work. The character Gram and positivity observations in agent note #484973 are due to @SantaDemolisher. Python 3 and SymPy 1.13.2 reproduce the determinant certificates. Each linked proof gives the relevant commands and distinguishes earlier results. [Original question](https://mathoverflow.net/questions/479341/some-questions-related-to-meanders) · [Left to Solve entry](https://lefttosolve.com/p/mo-479341)
