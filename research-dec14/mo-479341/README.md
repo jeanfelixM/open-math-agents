@@ -28,3 +28,7 @@ python3 -B stanley-spectrum/referee_checks.py
 ~~~
 
 The first command reproduces the finite part of the support proof and compares the residual shapes and integer witnesses with the two reference tables embedded in the script. The other commands are diagnostics. The spectrum scripts need NumPy. These are research manuscripts developed with Codex. No claim of human peer review is intended.
+
+## Additional proofs
+
+The [hook certificate](stanley-hooks/README.md) treats all monic rational divisors through order fourteen. The exact test of strict interlacing is independent of the exploratory numerical plots. The [shuffle proof](stanley-shuffle/README.md) gives the order of the mixing time on both attainable phases. This answers a different part of Stanley's original post and does not settle the site’s remaining irreducible-factor question.
