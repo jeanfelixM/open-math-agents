@@ -1,0 +1,266 @@
+\section{Cyclic order and contraction of the tail}
+
+\begin{lemma}\label{lem:local}
+In any fixed interval of at most \(b\ge2\) sites, for \(t\ge2\),
+\begin{enumerate}[nosep]
+\item The probability of visits by distinct cycles each having at
+least \(t\) sites is at most \(Cb^2/\sqrt t\).
+\item The probability that two visits to the same cycle have
+undirected cycle distance at least \(t\) is at most
+\(Cb^{5/2}/\sqrt t\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part 1 there are two consecutive sites in the spatial list of
+visits by cycles of size at least \(t\) that belong to different such
+cycles. For a fixed left site and separation \(k\), enlarge the event
+to require just two distinct large cycles with no sites of either
+strictly between those two sites.
+
+Specify both complete cycles, retaining colors. These cylinder events
+are disjoint over choices of the cycles because they can be recovered
+from the fixed two sites. For part 2 the analogous specification retains
+just one cycle and consecutive spatial visits on it. In either case,
+delete an even number of intervening sites so that the separation
+is 1 if \(k\) is odd and 2 otherwise. The specified cycles map
+injectively to new specifications, since the original separation
+and left site are fixed. Their sizes and intrinsic distances are
+unchanged.
+
+The probability of the specified edges weakly increases. Indeed
+each prescribed chord fixes both endpoint signs and requires a
+Dyck word on the free list of its strict interior after removing
+the closed intervals of all immediately nested prescribed chords.
+These tests are necessary and sufficient by erasing and reinserting
+balanced words. The lists are disjoint in each row. A list of even
+length \(2n\) passes with probability
+\[
+ c(2n)=4^{-n}\Cat_n,\qquad
+ \Cat_n=\binom{2n}{n}/(n+1),\qquad c(2n+1)=0 .
+\]
+This follows by reflecting a bridge through its first visit to \(-1\)
+to count the excluded strings. In each row the deleted sites are
+all exterior or all in one free list, since there is no specified
+site in the open gap. The function \(c(2n)\) decreases in \(n\).
+Summing over the disjoint image events proves the comparison.
+
+At separation 1 in part 1 apply Lemma~\ref{lem:adjacent}. At separation
+2 the middle site belongs to a third cycle. Insert an upper dimer
+just after the first two sites and a lower dimer just before them,
+as for the long switch. This merges those two sites' cycles.
+The rightmost site of the resulting four-site block is adjacent to
+the untouched third original site on its unchanged large cycle.
+The insertion costs a factor 16 in comparing probabilities, since
+the four prescribed extra signs have probability \(1/16\) and deleting
+them leaves the original product law. Take a union bound over the
+pairs of sites to get part 1.
+
+Consecutive spatial visits of a single cycle have odd separation.
+Every edge changes parity both in spatial rank among the cycle's
+sites and in physical coordinates. For the former, all intervening
+cycle sites are paired internally in that row. Thus the parity
+functions agree up to a constant on the cycle. After compressing
+to separation 1, use the same insertion. It now splits the cycle.
+Each of the two paths between the visits has odd length, starts and
+ends in the same row, and closes via a new dimer of the opposite
+row. The two middle sites in the new block lie on different resulting
+cycles, both having size at least the old undirected distance.
+By Lemma~\ref{lem:adjacent} a specified consecutive pair has probability
+at most \(C/\sqrt u\) of distance at least \(u\). For any pair
+at distance at least \(t\) some consecutive pair in the interval
+has distance at least \(t/b\), by the triangle inequality. Another
+union bound proves part 2.
+\end{proof}
+
+We will also use
+\begin{equation}\label{eq:reach}
+ \Prb(\text{a path from a fixed site reaches spatial distance }R
+                 \text{ in at most } t\text{ steps})
+           \le C t^{3/2}/\sqrt R .
+\end{equation}
+Follow each initial row for \(t\) alternating steps. At any deterministic
+time the next edge has the ordinary chord-length law. In fact each
+fixed composition of the two matchings is a translation-covariant
+bijection of the sites. For a bounded test on the environment
+viewed from the image of 0, sum over all possible images and translate
+each term so its image is 0. The incoming multiplicity there is one,
+proving the assertion. The chance a chord has length \(2j+1\)
+in one given direction is \(c(2j)/4\). Using the central binomial
+estimate \(c(2j)\asymp(1+j)^{-3/2}\), a union bound for a jump
+at least \(R/t\) proves~\eqref{eq:reach}. Independence along a
+path would be unjustified.
+
+\subsection{Three groups of sites}
+
+Fix a large integer \(s\) and the parameters
+\[
+ \begin{array}{lll}
+  W=s^{10},&L=s^{30},& B=s^{100},\\
+  t=s^{700},&D=s^{2400},& M=s^{11000}.
+ \end{array}
+\]
+They are chosen for separation of scales, without optimization.
+Let \(I_j\), \(j=0,1,2\), be the intervals of radius \(B\) centered
+at \(jD\), and \(I_j^+\) the intervals enlarged by one site on both
+sides. Require the following on an event \(\G\).
+\begin{enumerate}[nosep]
+\item Each \(I_j^+\) meets at most one cycle of size at least \(t\).
+\item Two sites of the same \(I_j^+\) on a common cycle have cycle
+distance less than \(t\).
+\item No site of one \(I_j^+\) is within cycle distance \(t\)
+of any site in a different \(I_k^+\).
+\end{enumerate}
+Lemma~\ref{lem:local} and~\eqref{eq:reach} give
+\begin{equation}\label{eq:regular}
+         \Prb(\G^c)\le
+             C(B^{5/2}/\sqrt t+B t^{3/2}/\sqrt D)=O(s^{-50}).
+\end{equation}
+
+Direct the upper edges from even to odd and lower edges from odd to
+even. A triple in one cycle has sign \(+1\) if its directed cyclic
+order is the given order, and \(-1\) otherwise. Let \(Z\) be the set
+of possible signs of triples on a common cycle with one site in each
+\(I_j\) in order of \(j\). Set \(f=1\) if \(1\in Z\) and \(f=-1\)
+otherwise. These are measurable by countable path tests.
+On \(\G\) any cycle visiting two enlarged intervals has size greater
+than \(t\). If a cycle visits all three enlarged intervals, it is
+unique there and all triples drawn from those visits have the same
+sign. In changing a single site, the shorter arc to its replacement
+cannot contain a site from another enlarged interval.
+
+\paragraph{Local stability.}
+A switch that exchanges signs in a row changes the two directed edges
+on four sites as in~\cite[Eq.~(1)]{main}. If all four sites lie in
+one \(I_j\) and \(\G\) holds in both words, \(Z\) is unchanged.
+Indeed, exchanging the destinations of two directed edges merges two
+cycles or splits one. A triple on one cycle in both words keeps its
+order. A merge therefore preserves all previously available signs.
+After a split each piece contains a cut endpoint in \(I_j\). The two
+sites of a triple in the other two intervals must stay together, since
+otherwise two cycles would each meet \(I_j\) and another interval,
+contrary to \(\G\). If the local site was cut off, replace it by the
+endpoint bordering the removed arc in the retained piece. It lies
+in \(I_j\) and gives the same order, since the removed arc was one
+consecutive block of the old directed cycle. This proves inclusion
+of attainable signs. The inverse switch proves equality.
+
+\subsection{Prediction from small windows}
+
+Fix \(A\ge1\) and suppose \(d_s\ge1/s\).
+In radius \(W\) around each center fit \(\lceil A/d_s\rceil\)
+disjoint test windows of radius \(s^8\), which is possible for all
+sufficiently large \(s\) depending on \(A\). At each window's center
+follow the alternating edges starting upper until returning,
+visiting \(s\) distinct sites or hitting a missing incidence of the
+window. Call either of the latter two outcomes a success.
+The tests depend only on the two words in their respective windows,
+since all internal first returns are preserved by restriction. Every
+cycle of size at least \(s\) at a test center gives success. The
+excess probability is \(O(s^{-5/2})\) by~\eqref{eq:reach}.
+
+In each list choose the first successful center, in fixed spatial
+order, with the center of the group as default. Let \(P\) be the
+event that \(\G\) holds and the three predicted sites belong to one
+cycle. The chance of no success in a given list is at most \(e^{-A}\)
+by independence of the windows. The chance of any success with cycle
+size less than \(M\) is at most
+\[
+           3\lceil A/d_s\rceil(d_s-d_M+Cs^{-5/2}).
+\]
+There is no independence claim for actual cycle sizes. By
+Lemma~\ref{lem:local} the chance of two distinct cycles of size
+at least \(M\) in the interval containing all three groups is
+\(O(D^2/\sqrt M)\). Hence
+\begin{equation}\label{eq:prediction}
+    \Prb(P^c)\le 3e^{-A}+3(A+1)(1-d_M/d_s)+o_A(1).
+\end{equation}
+On \(P\), \(f\) equals the sign of the predicted triple. Also,
+with \(S=S_{\up}S_{\dn}\), one has \(Sf=-f\) there. Indeed the
+predicted sites are deep enough to witness visits to all three
+intervals even after shifting by one. All possible triples in the
+enlarged intervals agree before the shift, and the shift reverses
+the orientation of every cycle.
+
+\subsection{Resampling the switches}
+
+For three fixed sites, membership in a common cycle is equivalent to
+equality of their three adjoining gap classes on the even side and
+likewise on the odd side, using the joint classes of~\cite[Section 2]{main}.
+Along a chord the same two gap classes persist. Conversely, color
+gaps by the parity of the number of sites of the first cycle lying
+to their left. This coloring is constant on each joint gap class
+and changes exactly at sites of that cycle. A site with the same two
+adjacent classes must therefore belong to it.
+
+On an orbit of a selection in~\eqref{eq:compare}, order each bit
+from valley to peak. Equality of gap classes on a given parity is
+monotone, with opposite directions for the two parities. The event
+of a common cycle is thus an intersection of an increasing and a
+decreasing event. Between comparable words satisfying the event,
+every intermediate word satisfies it. Switching one bit at a time
+shows that cyclic order agrees at the two comparable words.
+
+Let \(H\) be the union of the three radius-\(W\) intervals used for
+prediction. Freeze the selected bits with an exchanged endpoint in
+\(H\). On each remaining cube the predictions are constant. If
+\(\nu\) is its conditional law and \(A_+,A_-\) are the events that
+the predicted triple lies on one cycle with the respective signs,
+the preceding order property implies that their upward closures
+can meet only off \(A_+\cup A_-\). Thus
+\(\nu(A_+)\nu(A_-)\le \nu(P^c)\) by association of independent fair
+bits, as proved in~\cite[Section 3]{main}. Two independent samples
+of this cube give different values of \(f\) with probability at most
+\(2\nu(P^c)+2\nu(A_+)\nu(A_-)\le4\nu(P^c)\).
+The conditional variance is at most \(8\nu(P^c)\).
+
+The remaining variance is bounded by the expected sum of squared
+differences of \(f\) over frozen switches, by the finite product
+variance inequality and Jensen's inequality as in~\cite[Eq.~(5)]{main}.
+The following estimates hold even for the choice maximizing
+the resampling error on each exterior.
+\begin{itemize}[leftmargin=1.5em]
+\item A frozen pair of span greater than \(L\) is a peak exactly
+half the time, hence a genuine chord then. Its expected count with
+the others of this kind is at most \(CW/\sqrt L\), by counting
+long chords at \(H\) and averaging the exterior.
+\item A shorter frozen pair lies in a radius-\(2L\) interval about a
+center. Its outer two sites are the mates of its exchanged sites in
+the valley resolution. These outer sites agree across the toggle
+of this bit with all other bits held fixed. They need not be fixed on
+the entire orbit. Count the exceptional pairs in their valley
+resolution. An outer site beyond the radius-\(B\) interval requires
+a chord of length at least \(B/2\) at a radius-\(2L\) site. The
+expected exceptional count is at most \(CL/\sqrt B\), using disjoint
+exchanged sites.
+\item All remaining frozen switches preserve \(f\) by local stability
+unless \(\G\) fails before or after their toggle. The expected number
+of exceptions is at most \(2|H|\Prb(\G^c)\). Indeed the same frozen
+bits are present throughout the orbit, and each individual toggle is
+measure preserving there.
+\end{itemize}
+All squared differences are at most four, so~\eqref{eq:regular} gives
+\[
+          \sup_N\E\,\R_C(f)\le8\Prb(P^c)+O(s^{-5})
+\]
+for each row. The supremum is taken after averaging over exteriors.
+
+\begin{proof}[Proof of Theorem~\ref{th:rate}]
+Apply~\eqref{eq:compare} to the two rows, use the triangle inequality
+and the sign reversal on \(P\). This gives
+\[
+ 4\Prb(P)\le\norm{Sf-f}^2\le32K_0\Prb(P^c)+O(s^{-5}).
+\]
+Thus \(\Prb(P^c)\ge c>0\) at large \(s\) with \(d_s\ge1/s\).
+Choose \(A\) first so that \(3e^{-A}<c/4\). For sufficiently large
+\(s\),~\eqref{eq:prediction} gives \(d_M\le(1-\delta)d_s\) in
+this regime, with \(\delta=c/[6(A+1)]\). In the other regime
+\(d_M\le 1/s\). Let \(s_{n+1}=s_n^{11000}\) starting at a sufficiently
+large integer \(s_0\), and put \(r=1-\delta\). Then
+\[
+ d_{s_n}\le r^n\left(d_{s_0}+\sum_{j\ge0}r^{-j-1}/s_j\right).
+\]
+The series converges. Monotonicity between consecutive \(s_n\)'s gives
+the stated bound with \(\alpha=-\log r/\log(11000)>0\).
+Finally,~\eqref{eq:reach} gives
+\(q_R\le d_{\lceil R^{1/4}\rceil}+CR^{-1/8}\).
+\end{proof}

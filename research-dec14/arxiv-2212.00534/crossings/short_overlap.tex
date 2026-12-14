@@ -1,0 +1,204 @@
+% Intended after the disk section of crossing-dynamics/main.tex.
+\section{Two walls with a short overlap}\label{sec:shortoverlap}
+
+\begin{theorem}\label{th:shortoverlap}
+Fix one global coloring. Let $I=[a,b]$ and $J=[c,e]$ be two proper boxes
+with $a\le c\le b\le e$. If $b-c\le8$, their top-to-bottom orange crossing
+events have nonnegative covariance. This holds under the literal edge rule,
+the inclusive rule, or a mixture. There is no upper bound on the two
+box lengths. Moreover any finite family of boxes of lengths at least three
+with pairwise overlaps of at most two sites has positively associated
+crossing indicators under the same choices of rules.
+\end{theorem}
+
+The proof through two shared sites is elementary. For three to eight sites
+the proof uses a finite certificate on boundary partitions. In particular
+it averages over the arbitrarily long parts of the boxes, which can matter
+for the literal rule.
+
+\paragraph{Orange stubs.}
+In each row place a left stub at an orange gap when the sign entering it
+is minus, and a right stub when the sign leaving it is plus. All stub
+bits are independent and fair, since each site borders just one orange
+gap. Pair each left stub to the most recent unpaired right stub in its
+row if there is one. Pairing is performed before the right stub of the
+same gap is considered. This is precisely the row of orange links.
+Indeed an opening immediately after an orange gap has its paired closing
+immediately before another orange gap, since the total chord length in
+sites is even. Ignoring the other openings and closings preserves this
+stack order. These links join the consecutive visits of each Dyck class.
+
+For an upper-left to lower-right test wire a source $S$ to all unmatched
+upper left stubs and a target $T$ to all unmatched lower right stubs.
+Wire a left orange corner to $S$ and a right orange corner to $T$.
+An unmatched stub at the opposite orange corner is omitted for the literal
+rule. Other unpaired stubs are irrelevant. Connectivity of $S,T$ gives
+exactly the test in Section~\ref{sec:disk}. In particular an upper left
+stub arriving at the right corner may still use an actual interior edge
+for either rule.
+
+\paragraph{The family assertion.}
+Call a site incoming when its right gap is orange, outgoing otherwise.
+For an incoming end site only the upper stub matters, and adding it can
+only help. At a first site it gives a source contact. At a last site it
+connects the target to an available upper stub or possibly to the source.
+A lower stub there merely changes a lower target contact into an edge to
+the target. At an outgoing end site the analogous variable is the lower
+stub, by reflection and row exchange. For an incoming site next to an
+outgoing end site the upper stub is again favorable. At the second site
+it either joins the first orange gap, already wired to $S$, or supplies a
+source contact. With the first gap wired to $S$, its outgoing upper stub
+only acts as an extra copy of $S$. At the penultimate site no subsequent
+upper left stub can be displaced. The outgoing analogue follows by
+reflection. These comparisons also preserve the omitted-port rule.
+
+A sign shared by the tests of two boxes meeting in at most two sites
+must therefore be a favorable upper incoming or lower outgoing stub.
+Here one can discard end signs on which a test does not depend, and a
+site influencing both tests is within two sites of each end facing the
+overlap. Every box of length at least three in this family has no smaller
+box of the family in its interior. Given all shared bits, the different
+tests use independent private bits and have conditional probabilities
+increasing in the shared bits. Generate each test by comparing its
+conditional probability with a separate uniform variable. This makes the
+joint law an increasing image of a product law after reversing the
+uniform variables. It proves association. A single shared site between
+two ordered boxes works also for length one, when the literal test is
+empty and the inclusive test reads the relevant stub.
+
+\subsection{The boundary calculation}
+
+Let $k=b-c>0$. First consider the left box, whose suffix consists of
+the $k$ shared sites. Put $p=1$ if its final gap is orange, $p=0$
+otherwise. Write $q=1$ if the initial gap of the suffix is green.
+Thus $q=p$ for $k$ odd, $q=1-p$ otherwise. There are
+$u=\lfloor(k+q)/2\rfloor$ incoming positions in the suffix. Only
+$v=u-p$ of the lower incoming positions need be processed, since a lower
+stub at a right orange corner has no effect.
+
+After the preceding sites have been exposed, retain the following labels
+in circular order along the cut.
+\begin{itemize}
+\item Label 0 is $S$. Labels $1,\ldots,u$ represent the last $u$ pending
+upper right stubs, most recent last. Pad on the far side by copies of $S$
+when necessary.
+\item If $q=0$, retain the current orange gap with label $u+1$.
+\item The next $v$ labels represent pending lower right stubs, most
+recent first. Pad the far side by distinct isolated vertices. The final
+label $k+1$ is $T$.
+\end{itemize}
+Here $u+v+1-q=k$. A lower stub deeper than those retained is already
+wired to $T$ because it remains unconsumed in the reduced process,
+subject to the far-corner omission below. The reduced process skips the
+last lower pop when the final gap is orange, since an actual pop there
+gives exactly the same contact with $T$. The preceding portion induces a
+noncrossing partition of these labels. Indeed draw the upper and lower
+outstanding stubs up to the cut in their stack order, wire together the
+source contacts on the upper left and the permanently surviving target
+contacts at the far end of the lower stack. The labels occur on the
+boundary of this disk in the listed order. Dummy source copies at the
+start and isolated lower labels at the end preserve this property.
+
+With inclusive ports these data suffice. Starting with the two retained
+stacks, read the suffix, popping at incoming occupied stubs and pushing
+at outgoing occupied stubs. Join a popped label to the current gap.
+At the end join $T$ to every remaining lower label and, if $p=1$, to
+the last gap. When no genuine previous upper stub remains, the next
+upper pop supplies a contact with $S$. A dummy lower label contributes
+nothing. Take the equivalence generated by these joins and the preceding
+partition, and test whether $S$ and $T$ coincide.
+
+For the literal rule the following two modifications suffice.
+\begin{enumerate}
+\item If $p=1$, mark the initial consecutive upper labels which pad the
+stack. If the last incoming upper stub pops a marked label, omit that
+join. Each marked label belongs to the source block. Use all possible
+lengths of this initial segment.
+\item If $p=0$ and the preceding portion is nonempty, its leftmost gap
+is orange. Its lower right stub, if still pending, is the oldest genuine
+one. If it lies deeper than the retained stack, omit its permanent
+contact to $T$ when constructing the preceding partition. If it lies
+among the $v$ retained labels, mark that label. It belongs to the source
+block and all subsequent lower labels are isolated dummies. Omit the
+marked contact to $T$ if this stub survives. If popped it does join
+its new partner as usual. Call the latter type of boundary data, with a
+marked retained lower label, exceptional.
+\end{enumerate}
+The case of empty preceding portion occurs only for odd $k$. Use the
+initial empty stacks and wire the initial orange gap to $S$ when present.
+For $p=0$ in this case suppress its own outgoing lower stub's final
+contact with $T$ if it survives. Include this whole-box test as ordinary.
+
+Each preceding state now gives a Boolean function, called a profile, of
+the $2k$ independent shared bits. All noncrossing partitions meeting the
+stated requirements are allowed in the certificate. Allowing extra states
+costs nothing. A function also admitting an ordinary description may be
+treated as ordinary. To obtain the profiles of the right box, reverse the
+axis, negate signs and exchange rows. Its new end parameter is $1-q$.
+The shared bits, written upper then lower at successive sites, occur in
+the opposite order, with exactly the same occupancy values.
+
+\paragraph{A compensation for the missing corner.}
+For a side with $p=0$ and nonempty preceding portion of length $s$,
+let $h$ be the profile with every upper label, and the current orange gap
+if present, joined to $S$ and every lower label isolated, with no mark.
+This profile occurs whenever both preceding walks end at their respective
+minima. Its mass is therefore at least $p_s^2$, where
+$p_s=2^{-s}\binom{s}{\lfloor s/2\rfloor}$. This event is disjoint from
+exceptional states. Indeed the first lower sign can persist as a pending
+right stub only when the lower walk stays strictly positive after time
+zero. At final height $j>0$ in this case there are $\lceil j/2\rceil$
+pending orange openings, because the unmatched openings start at
+successive heights $0,1,\ldots,j-1$. Thus the total exceptional mass is
+at most
+\[
+ B_s=2^{-s}\!\!\sum_{\substack{1\le j\le\min(2v,s)\\j\equiv s\pmod2}}
+     \frac{j}{s}\binom{s}{(s-j)/2}.
+\]
+The count follows by removing the first up step and applying the
+reflection principle. For $k\le8$ one has
+\[
+ p_s^2\ge\alpha B_s,\qquad
+ \alpha=\begin{cases}7/16& k\text{ odd},\\3/8& k\text{ even}.
+ \end{cases}
+\]
+Indeed $s$ has opposite parity to $k$. When $s$ is even, $v\le3$, and
+when $s$ is odd, $v\le4$. Hence $B_s\le16p_s/s$.
+The inequality $p_s\ge1/(2\sqrt s)$ follows by induction from the
+central binomial ratios, and proves the assertion for $s\ge256$.
+The remaining integer comparisons are included in the certificate.
+
+Consequently the mean profile over the preceding portion is a
+nonnegative linear combination of ordinary profiles and the functions
+$f+\alpha h$ for exceptional profiles $f$. In fact allocate $\alpha$
+times each exceptional state's mass from the displayed ordinary event.
+This is the only probabilistic constraint on exterior states used below.
+
+\paragraph{Finite certificate.}
+The two exteriors are independent of each other and of the $k$ shared
+sites. It suffices by bilinearity to verify nonnegative covariance of
+all the preceding generators on one side against all generators on the
+other. The accompanying \texttt{short\_overlap.py} performs precisely
+these integer comparisons. For Boolean functions $f,g$ stored as sets of
+assignments it uses
+\[
+      \Delta(f,g)=4^k |f\cap g|-|f|\,|g|.
+\]
+It expands bilinearly for the compensated functions and clears the
+positive common denominator. Its noncrossing partition enumeration splits
+at the next element of the first block, or at the end if that block is a
+singleton. The two subintervals are independent noncrossing partitions,
+with the first vertex of the second, if present, restored to the first
+block. This lists each partition exactly once. The numbers of distinct
+left and right Boolean profiles before compensation are as follows.
+\[
+\begin{array}{c|rrrrrrrr}
+ k &1&2&3&4&5&6&7&8\\\hline
+ p=1\text{ left}&3&5&13&37&127&426&1500&5260\\
+ p=1\text{ right}&3&5&16&37&139&426&1589&5260\\
+ p=0\text{ either side, even }k&-&7&-&45&-&467&-&5561
+\end{array}
+\]
+For odd $k$ the remaining orientation follows by reflection with row
+exchange. All the compensated comparisons are nonnegative. This proves
+Theorem~\ref{th:shortoverlap}, with disjoint boxes independent.

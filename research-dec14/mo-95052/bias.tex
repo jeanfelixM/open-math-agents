@@ -1,0 +1,391 @@
+\section{Extinction at large bias}\label{sec:rare}
+
+Now take independent marks of fixed black probability $p$,
+independent of the lines. Hirsch's comments also discuss
+unequal color proportions. There are two natural conventions
+for an all-white cell. In the first one a cell with empty
+black part is deleted, as in Section~1. In the second one
+such a cell is kept, as in the proposed formal statement
+in~\cite{formal}. All nonempty black parts are tested as before.
+Let $S_N$ be survival at step $N$ for the convention in question,
+and let $m=\min(p,1-p)$.
+
+\begin{theorem}\label{th:rare}
+In the first convention, for every $0<\eta<1$ there is
+$m_\eta>0$ such that
+\[
+             \PP_p(S_N)\le C_\eta N^{-\eta}
+             \qquad(0\le m\le m_\eta,\ N\ge2).
+\]
+For absolute $c,C>0$ one has
+\[
+             \PP_p(S_N)\ge c m N^{-1-Cm}
+             \qquad(0<m\le1/2,\ N\ge2).
+\]
+Both bounds apply also to the second convention when $p\ge1/2$.
+\end{theorem}
+
+In particular the first convention has almost-sure termination
+for sufficiently rare black or sufficiently rare white.
+In this convention, as $m\downarrow0$ through positive values
+on either branch, the lower and upper limits in $N$ of
+$-\log\PP_p(S_N)/\log N$ both tend to one. The conclusion
+also holds in the second convention as $p\uparrow1$. For
+$p<1/2$ in that convention the exponent is zero, by
+Theorem~\ref{th:white}.
+At $m=0$ itself the first convention gives an exponential upper
+bound. Every survivor must then meet both initial sides of the
+absent color, and a line joining the other two sides strictly
+separates them and ends the process. Such lines have fixed
+positive probability.
+
+\subsection{Looking near a random point}
+
+Call a color of probability $m$ rare, the other common. The
+initial sides of the rare color can be taken horizontal by a
+rotation. In a mixed cyclic list the numbers of runs of the two
+colors agree. Under the first convention any surviving polygon
+has at least two separated rare runs. Under the second when $p\ge1/2$
+we take white to be rare. The additional possible survivors
+are entirely rare-colored, and have at least three distinct
+supporting lines of that color. In either case every survivor
+needs at least two rare supports, and if it has exactly two
+then their edges are disjoint, including their endpoints.
+
+Use times $2^j$ for $j_0\le j\le n$. Take a small constant
+$\varepsilon>0$ to be fixed, $A=\varepsilon^{-2}$,
+$R_j=A2^{-j}$ and $j_0\ge2$ large enough that $4R_{j_0}<1/4$.
+Set $h=2^{-n}$. Let $x$ be independent uniform on $[-1,1]^2$.
+Let $E_n$ be the event that some survivor at time $2^n$
+meets the closed ball of radius $h$ about $x$. Given a configuration
+with any such survivor, a disk of radius $h$ about any point of it
+lies in the sampling square. Hence
+\begin{equation}\label{eq:randomcenter}
+ \PP(E_n)\ge(\pi/4)2^{-2n}\PP_p(S_{2^n}).
+\end{equation}
+We will bound the left side by $O_\eta(2^{-(2+\eta)n})$.
+
+Call $j$ good if every cell of the unpruned arrangement at time
+$2^j$ meeting this ball lies in $B(x,R_j)$. Conditional on $x$,
+goodness is guaranteed by four tests using only the fresh block
+$2^{j-1}<i\le2^j$ of line indices. We may assume the ball meets
+$Q$, since otherwise $E_n$ is impossible. For each of the four
+coordinate unit vectors $e$ with either sign, use the cone
+\[
+            \langle z-x,e\rangle\ge |z-x|/\sqrt2 .
+\]
+If the cone contains some $z\in Q$ at distance at least $R_j$
+from $x$, ask for a line whose unit normal, with sign chosen
+toward the cone, is within $1/20$ of $e$ and whose offset
+from $x$ is in $[R_j/4,R_j/3]$. Every such line strikes $Q$
+by convexity and separates the small ball from the distant
+part of this cone. Each test fails with probability at most
+$e^{-cA}$ for an absolute $c>0$, by the fixed angular
+aperture, offset range and $D(Q)=4$. Test failures for distinct
+blocks are independent given $x$. Consequently for small enough $\varepsilon$,
+\[
+ \PP\big(E_n\cap\{\#\text{ bad scales}>\varepsilon n\}\big)
+ \le 2^n(4e^{-cA})^{\varepsilon n}=O(2^{-3n}) .
+\]
+
+\subsection{Intervals for rare supports}
+
+A rare line available by time $2^j$ is present at scale $j$
+if it is within $R_j$ of $x$. Include the supporting lines
+of the two initial rare sides. Each line is present for a
+single integer interval $[b,d]$ of scales, if any. Here $b$
+is the first inspected scale by which the line is available
+and $d$ the last scale passing the distance test. At most one
+initial rare support can be present at any inspected scale.
+Write $k$ for the number of nonempty rare intervals, $H$ for
+their total length counting both endpoints, and $a_j$ for
+their occupancy. Thus $H=\sum_j a_j$.
+
+Given $x$, a sampled line available first at scale $b$ has
+probability at most $C m A2^{-d}$ to be rare and present
+through $d\ge b$. Its angle measure under these restrictions
+is bounded by $C m A2^{-d}\,\dd\phi$, by integrating offsets.
+There are at most $2^b$ possible sample indices at that birth,
+including $b=j_0$. An initial rare line present through $d$
+costs at most $C A2^{-d}$ upon integrating the second coordinate
+of $x$.
+
+Up to probability $O_\eta(2^{-(2+\eta)n})$ we may impose
+\begin{equation}\label{eq:rare-totals}
+                      k\le\varepsilon n,\qquad H\le3n
+\end{equation}
+if $m$ is sufficiently small. In fact for the sampled lines
+the conditional exponential moments satisfy
+\[
+ \E[2^{u k_{\rm samp}}\mid x]\le \exp(C_u A m n),\qquad
+ \E[2^{v H_{\rm samp}}\mid x]\le \exp(C_v A m n)
+\]
+for each $u>0$ and $0<v<1$. Multiply the one-line bounds,
+using the tail $C m A2^{-b-\ell+1}$ for length at least
+$\ell\ge1$, and sum over birth groups. The boundary contribution
+has bounded moment in each case after integration over $x$.
+Choose $u\varepsilon>3$ and $3v>2+\eta$, then $m$ small
+and apply Markov's inequality.
+
+On $E_n$ the survivor meeting the ball has at each earlier
+inspected scale a surviving ancestor meeting the ball. That
+ancestor is a cell of the full unpruned arrangement, since
+each step intersects it with the chosen half-plane. Each
+good scale therefore has $a_j\ge2$. If there are $g$ good
+scales, at least $3g-H$ of them have $a_j=2$.
+
+\subsection{The geometric cost of two persistent lines}
+
+For each distinct pair realized at good scales of occupancy
+exactly two, take the interval $[u_i,v_i]$ from its first to
+its last such scale. Both lines are present throughout that
+interval. No different pair of occupancy two can occur in it.
+These intervals are disjoint and listed in increasing order.
+
+Each successive pair has a member not used in any earlier
+pair. Otherwise consider the later of the two members' last
+previous occurrences. Both must have been present then by
+the interval property, so the pair already occurred, a
+contradiction. The graph of distinct pairs, on the rare lines,
+is thus a forest. With $r$ the number of its edges and
+$L_i=v_i-u_i$ we have
+\begin{equation}\label{eq:pair-occupancy}
+              r\le k,\qquad H+\sum_{i=1}^r L_i\ge3g-k .
+\end{equation}
+
+At scale $u_i$ both lines of the pair must carry edges of
+the ancestor and cannot meet inside that closed polygon.
+Write $s_i$ for the absolute sine of the angle between them.
+If $s_i\le 2^{-L_i}$ impose no further test. Otherwise their
+intersection $P$ lies within $2R_{v_i}/s_i$ of $x$ by solving
+the two line equations. Since $P$ lies outside the ancestor,
+it strictly violates one of the half-planes of its actual edges.
+This edge must have the common color, since $P$ lies on
+both rare supports. Its line meets the segment from $P$ to
+a point of the ancestor within $h$ of $x$. Thus a common
+line, possibly an initial side, available by time $2^{u_i}$
+must be within $2 A 2^{-w_i}$ of $x$, where
+\[
+                  w_i=v_i+\log_2 s_i\in[u_i,v_i] .
+\]
+
+\subsection{One common line can witness many pairs}
+
+Fix as combinatorial data the rare intervals, their actual
+sample indices, any initial rare side and the list of bad
+scales. These determine the forest and pair intervals. We
+bound the probability of necessary tests only, dropping all
+absence and good-scale constraints. In particular we do not
+condition the line distribution on a realized history of
+successes. Fix the rare angles in the integration.
+
+Group the required common-line tests according to equal
+witnesses. A sampled witness for a group $S$ must arrive
+by time $2^{u_{\min S}}$ and lie within
+$2 A 2^{-w_{\max S}}$ of $x$. Summing over its possible
+indices and dropping the color test gives a bound
+$C A 2^{u_{\min S}-w_{\max S}}$. An initial common side
+gives the same upper bound by integration over the first
+coordinate of $x$. At most one such side can witness,
+by the choice of $j_0$. We first bound assignments with all
+distinct groups using distinct indices disjoint from the
+specified rare indices. Conditional on $x$ the sampled lines
+then factor. All their offset estimates are uniform in $x$.
+Next integrate the two coordinates for the possible vertical
+and horizontal boundary constraints, one per coordinate.
+Only then enlarge the label counts by ignoring exclusions.
+The choices of boundary options cost at most an absolute
+factor per group.
+
+To sum over partitions, join consecutive members in each
+group by arrows. Then
+\[
+  2^{u_{\min S}-w_{\max S}}=
+  \prod_{i\in S}2^{u_i-w_i}
+   \prod_{i\to j}2^{-(u_j-w_i)} .
+\]
+By disjointness of integer intervals $u_j-w_i\ge j-i$
+for $j>i$. Partitions inject into assignments of at most
+one outgoing arrow per index. Allowing all assignments,
+the sum of products of arrow factors is at most
+$\prod_i(1+\sum_{j>i}2^{-(j-i)})\le2^r$.
+Thus the cost in addition to the rare offset bounds is
+at most
+\[
+             (C A)^r\prod_i\min(1,2^{-L_i}/s_i)
+\]
+with value one for the minimum when $s_i=0$.
+
+Integrate the rare angles on the forest from the leaves
+inward, rooting at the initial rare line if present and
+arbitrarily on all other components. For any angle $\psi$,
+\[
+ \int_0^\pi\min\left(1,\frac{2^{-L}}{|\sin(\phi-\psi)|}\right)
+                 \,\dd\phi \le C(1+L)2^{-L} .
+\]
+This follows by splitting at distance $2^{-L}$ from a multiple
+of $\pi$ and using the linear lower bound on sine up to
+$\pi/2$. Only one rare angle can be fixed. Integrating each
+free root costs at most $\pi$.
+
+
+\subsection{Summing the possibilities}
+
+For fixed $k$, order the rare intervals by birth, breaking
+ties by sample index, with a possible initial side first. Their
+starts have at most $\binom{n+k}k$ possibilities and lengths
+at most $\binom{3n}k$ by~\eqref{eq:rare-totals}. There are
+at most three initial rare-side options and at most
+$\sum_{\ell\le\varepsilon n}\binom n\ell$ choices of bad
+scales. Thus the number of patterns excluding sample labels is
+\[
+                  2^{O(\varepsilon\log(1/\varepsilon))n+o(n)} ,
+\]
+using $\binom Nr\le(eN/r)^r$ and summing over $k$.
+Each sampled rare interval has at most $2^b$ labels.
+After summing, its offset bound is at most
+$C A 2^{-(d-b+1)}$, even dropping the factor $m$.
+The same upper bound holds for the possible initial rare
+side. Together with the angle estimate this gives at most
+\[
+     (C A)^{k+r} 2^{-H-\sum L_i}\prod_i(1+L_i)
+\]
+per pattern. For $r>0$ the product is at most
+$(1+n/r)^r\le 2^{O(\varepsilon\log(1/\varepsilon))n}$,
+since the intervals are disjoint and $r\le\varepsilon n$.
+For $r=0$ it is one. By~\eqref{eq:pair-occupancy} and
+$g\ge n-j_0+1-\varepsilon n$, the sum over patterns is at most
+\[
+  2^{-3n+O(\varepsilon\log(1/\varepsilon))n+O_A(1)+o(n)} ,
+\]
+where $A=\varepsilon^{-2}$. First choose $\varepsilon$
+small depending on $\eta<1$, then $j_0$, the moment parameters
+and the threshold $m_\eta$. Adding the exceptional probabilities
+and using~\eqref{eq:randomcenter} proves the upper bound at
+dyadic times. Monotonicity in time fills the gaps. No
+monotonicity in the bias has been assumed.
+
+\subsection{A protected pair of short segments}
+
+For the lower bound it suffices to use the first convention
+and $p=m>0$, by symmetry and inclusion. Take a first black
+cut clipping the upper left square corner through the interiors
+of the incident sides, in a small fixed open neighborhood of
+the line through their midpoints. The large pentagon remains
+active with a black edge adjacent to the top edge at a vertex
+$P$. Take a white second cut clipping just $P$, with both
+intersections within $a/(2N)$ of it, where $a>0$ is a small
+absolute constant. This has conditional line probability at
+least $c_a/N$, uniformly on the first neighborhood. Indeed use
+normals in a fixed small cone around a strictly exposing
+direction for the central configuration, at offsets into the
+body from $P$ in $[c'a/N,2c'a/N]$ for $c'$ small. The two
+incident directions have projections bounded away from zero
+and the other vertices are bounded away in projection.
+The large child $K_2$ contains portions of two distinct black
+components in the closed ball $U$ of radius $a/N$ about $P$.
+
+Ask that lines 3 through $N$ miss $U$. The failure probability
+is at most $(N-2)2\pi a/(4N)$ by the line measure of a disk.
+Take $a$ so this is below $1/4$. For an auxiliary chain start
+with $Q$ after step two and intersect successively with the
+half-planes of lines 3 through $N$ containing $P$, ignoring
+colors and the first two cuts. Let $J$ count hits of this
+auxiliary cell, without conditioning on missing $U$.
+
+Given the first two cuts, $\E J\le C(1+\log N)$ uniformly.
+After $t$ further lines the probability that the auxiliary
+cell extends a distance $r$ from $P$ is at most
+$4e^{-c tr}$ for $0<r\le\sqrt2$. Use the four cone tests
+above centered at $P$ with offsets in $[r/4,r/3]$, now
+separating $P$ from the distant part. Every required test
+line strikes $Q$ since $P\in Q$. Thus the mean radius is
+$O(1/(t+1))$ by integrating, and the next hit probability
+is bounded by a constant times the mean radius. Sum over $t$.
+
+By Markov's inequality and the union bound, with probability
+at least $1/2$ all later lines miss the disk and
+$J\le C'(1+\log N)$. Ask that the $J$ hits all be white,
+at conditional cost $(1-p)^J$ given the geometry.
+Although $P$ itself has been cut away, intersecting $K_2$
+with the successive auxiliary cells gives an actual line
+of descent. Both protected black subsegments remain and
+every hit is white. The black set can only shrink inside
+its step-two value, so the two components cannot become
+connected. Multiplying the costs and using
+$\log(1-p)\ge-2p$ proves the lower bound of
+Theorem~\ref{th:rare}.
+
+\section{If an all-white cell is kept}\label{sec:white}
+
+\begin{theorem}\label{th:white}
+With the second convention, the descendants of a single
+all-white convex polygon of positive area inside $Q$ survive forever with
+positive probability if and only if $p<1/2$.
+Starting from the original square the second convention
+therefore gives positive survival probability for all $p<1/2$.
+For $p\ge1/2$ the two conventions have almost surely identical
+events of perpetual survival.
+\end{theorem}
+\begin{proof}
+A white hit of an all-white cell gives two all-white children.
+A black hit deletes both because each has just one connected
+black chord. If $p\ge1/2$, the size of this family has
+conditional mean increment at most zero. With $h$ hit
+members it jumps by $+h$ or $-h$ with probabilities $1-p$
+and $p$. Stop at zero or on first reaching at least $B$,
+an integer greater than one. Its expected count at every
+bounded truncation of the stop is at most one by conditioning
+directly. The chance of ever reaching $B$ is at most $1/B$.
+
+While the count is between 1 and $B-1$, another hit occurs
+almost surely since the family is unchanged until that hit
+and some member has positive area. At successive hit times
+the marks have the original law, by independence from the
+hitting line. The probability of absorption within $B$ hits
+is at least $p^B$ by successive black outcomes or earlier
+absorption. Iterating in blocks forces absorption almost surely.
+Thus the chance of nonextinction is at most $1/B$ for
+every $B$. Each all-white cell arising at a finite step has
+this extinction property given the past, simultaneously by
+countability. Such cells never produce surviving nonempty-black
+children. If the population with nonempty disconnected black
+parts becomes empty, only finitely many all-white families
+then remain and all terminate. This proves the equivalence.
+
+If $p<1/2$, put $q=1-p$ and give each all-white descendant
+mass $(2q)^{-j}$ where $j$ counts its ancestral hits. Given
+any hitting line, mean child mass sum is unchanged and the
+absolute raw change per hit cell is at most its mass.
+The tagged history identity of Lemma~\ref{lem:tag} now uses
+a white mark and selects either child with probability $1/2$
+after drawing the original hit geometry. The thin-cell
+bound~\eqref{eq:excess} is unchanged. For normals with first
+coordinate at least $3/4$ in the unit-diameter coordinates
+and $t\in[2/5,3/5]$, both children have
+$D'/D\le3/5+O(f)$. At least one has area fraction at least
+$1/2$ and is chosen with probability at least $1/2$.
+Thus for small $f$ a fixed positive probability of improving
+$f$ by a fixed factor gives~\eqref{eq:thin} without any
+restriction on $W$. Consequently $L=f^{-h}$ has the drift in
+Corollary~\ref{cor:drift}. The mass decays exponentially in
+hits deterministically. The clock estimates, pruning and
+second moment argument apply with this mass as the last
+test in~\eqref{eq:tests}. The global line normalization
+is still $D(Q)$ for any given starting polygon inside
+$Q$. This proves positive survival from each such all-white
+polygon.
+
+Finally, from the square take two white cuts in a positive
+measure set. Clip the upper left corner, keeping the large
+active pentagon. The new white edge meets the remaining
+white vertical side. Clip only this monochromatic corner to
+obtain an all-white triangle, which is kept. Conditional on
+these two steps its chance of perpetual survival is positive.
+Integration proves the assertion for the square.
+\end{proof}
+
+The argument does not locate all transitions as a function
+of $p$. In particular no claim of a unique critical value
+on a half interval, or of monotonicity in $p$, is needed.
+

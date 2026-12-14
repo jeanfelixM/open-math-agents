@@ -1,0 +1,62 @@
+\paragraph{Conditional association by exposing internal matchings.}
+Take any finite family of proper boxes and disjoint deterministic finite intervals of sites
+$W_j$. Condition on the two internal black matchings of each $W_j$,
+forgetting the terminal directions, and all signs outside these intervals.
+For the inclusive rule suppose that no box extends beyond both ends
+of any $W_j$ that it meets. For each literal test require in addition
+that its orange corner gap belongs to the closed gap interval of every
+$W_j$ it meets. Then the top-to-bottom orange crossing indicators are
+conditionally positively associated. In particular with one interval
+containing the whole family this holds under either rule, with no
+restriction on the positions of the boxes.
+
+To see this, increase the upper cut in one $W_j$ by one. At the changed
+site the old sign is the first unmatched opening. Its starting gap is
+a prefix minimum and after that site the old path stays strictly above
+that level up to the end of $W_j$. For any box containing this site,
+these facts persist in the intersection with $W_j$. If the box ends
+in $W_j$, no upper Dyck identification can straddle the changed site,
+and no upper prefix minimum is lost. If it extends to the right,
+the intersection is a prefix of the box and
+Lemma~\ref{lem:prefix} applies. Here the literal hypothesis places
+the orange corner on the left, so the upper left test has no omitted
+far-corner port and that argument still applies. By reflection with
+row exchange decreasing a lower cut can only help as well.
+Lemma~\ref{lem:cut} supplies independent uniform cuts, proving the claim.
+
+\paragraph{Why the literal corner condition matters.}
+For example, color gap 0 orange and take $W=[0,3]$ with both internal
+matchings empty. Write the two words on $W$ as $\texttt{-}^{i}\texttt{+}^{3-i}$ and
+$\texttt{-}^{j}\texttt{+}^{3-j}$, using powers for repetitions of signs. Fix the exteriors
+as follows. The orange corner of $[-4,3]$ is $-4$, outside $W$,
+so the literal hypothesis above fails.
+\[
+\begin{array}{c|cc}
+ &[-4,0]&[3,7]\\\hline
+ U&\texttt{-+++}&\texttt{+---}\\
+ D&\texttt{+++-}&\texttt{---+}
+\end{array}
+\]
+For $[0,7]$ and $[-4,3]$ respectively, the literal top-to-bottom orange
+tests give the following pairs of indicators by the minimum test, with
+rows $i=0,\ldots,3$ and columns $j=0,\ldots,3$.
+\[
+\begin{pmatrix}
+10&00&01&00\\
+10&00&01&00\\
+10&10&11&10\\
+10&10&11&10
+\end{pmatrix}
+\]
+In other words the events are $\{i\ge2\}\cup\{j=0\}$ and $\{j=2\}$.
+The sixteen entries are equiprobable. Their conditional covariance is
+$2/16-(10/16)(4/16)=-1/32$. The inclusive tests instead give covariance
+$1/32$ under this conditioning.
+
+Even when only the displayed exterior signs are fixed, the literal
+covariance is negative. Over the $4^3=64$ words on $W$ the counts of
+the two events and their intersection are $54,8,6$ for the literal rule
+and $54,56,48$ for the inclusive rule. Thus the respective covariances
+are $-3/256$ and $3/256$. These finite enumerations can be reproduced
+with \texttt{check\_cuts.py}. They do not give a negative unconditional
+covariance.

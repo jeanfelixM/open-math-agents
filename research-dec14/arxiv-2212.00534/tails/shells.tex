@@ -1,0 +1,220 @@
+\section{Exterior chords of a simple segment}
+\label{sec:exteriorsegments}
+The following estimate uses only finite edge specifications. We
+give the argument here to make the uniformity in the path length
+explicit. In particular we will need to take a supremum in that
+length \emph{before} summing over the spatial scales.
+
+Fix $m\ge 2$. Give each simple unoriented path of $m$ vertices
+one unit of mass at its spatial minimum. Distinguish parallel edges.
+Write $\rho_m$ for the expected measure received at zero, on paths
+specified by their integer positions and edge colors, translated to
+minimum zero. Sending half a unit instead to each endpoint gives
+\[
+ \rho_m(1)=\Prb(|C(0)|\ge m)=d_m.
+\]
+Indeed there are two possible initial directions at the origin and
+both give simple segments exactly on this event. This argument also
+identifies the normalized measure with the translated shape seen from
+a uniform initial direction conditional on simplicity.
+
+Let $e_i=(u_i,v_i)$, $u_i<v_i$, be the upper edges on a segment
+whose closed intervals are maximal under inclusion among the upper
+edges used. List them from left to right, $1\le i\le N$. Delete
+those intervals, endpoints included, and let $F_i$ count remaining
+sites from the spatial minimum up to $u_i-1$. In particular
+$F_{i+1}-F_i=u_{i+1}-v_i-1$. Set $F_0=0$ and
+\[
+ c(2b)=4^{-b}\Cat_b,\quad c(2b+1)=0,\qquad
+ K(t)=\sum_{j\ge t}c(j)\asymp (1+t)^{-1/2}.
+\]
+Here $K(0)=2$ by the almost sure first descent of a fair walk.
+Define the contributions by spatial scale and their total by
+\[
+  Y_h=\sum_{i:\,2^h\le 1+F_i<2^{h+1}}K(F_i),\qquad
+  X=\sum_{h\ge0}Y_h=\sum_i K(F_i).
+\]
+
+\begin{theorem}\label{thm:segment-exterior}
+There are absolute $c_0,C>0$ such that for every $m\ge2$,
+every integer $h\ge0$, and $T\ge2$,
+\begin{align*}
+ \rho_m(\exp(c_0X))&\le 2\rho_m(1),\\
+ \rho_m\left(\sum_{2^h\le 1+F_i<2^{h+1}}K(F_i)\right)
+ &\le \frac{C\rho_m(1)}{1+h},\\
+ \rho_m\big(\#\{i:F_i\le T\}\big)
+ &\le \frac{C\sqrt T}{\log(2+T)}\rho_m(1).
+\end{align*}
+The same holds for the lower row or after reflection.
+\end{theorem}
+
+\begin{proof}
+A given shape has mass equal to the probability of just its required
+edges. There is no condition on the outgoing unused incidences.
+We first prove, for $k\ge1$ and $i_0=0$,
+\begin{equation}\label{eq:segmentdetours}
+ \rho_m\left(\sum_{i_1<\cdots<i_k}
+ \prod_{j=1}^k K(F_{i_j}-F_{i_{j-1}})\right)
+ \le 16^k\rho_{m+2k}(1)\le16^k\rho_m(1),
+\end{equation}
+where the indices in the sum are positive.
+For a chosen edge $(u,v)=e_i$ and current minimum $w$, use sites
+$a,a+1$ with $l=w-a-2\ge0$. Replace the edge by upper edges
+$(a,v),(a+1,u)$ and lower dimer $(a,a+1)$. This gives a path with
+two more vertices. Its mass relative to the old one is
+$c(l+F_i)/16$. Indeed the four new signs cost $1/16$, the sign
+at $u$ flips, and the same Dyck word with the same required edges
+is needed in $(u,v)$. Inside $(a+1,u)$ the earlier maximal upper
+intervals are already balanced. The other $l+F_i$ signs are free,
+so their Dyck test gives precisely the displayed factor. Removing
+the two spatially smallest sites and rejoining their upper neighbors
+recovers the old path, the choice of edge and the offset $l$.
+
+All later maximal edges persist with new counts $F_j-F_i$.
+Iterate in increasing order and undo in reverse order. For fixed $k$
+the resulting map is injective on the positive-mass choices after
+translation to minimum zero. Summing the offsets gives
+\eqref{eq:segmentdetours}. Since $K$ decreases, the left side dominates
+the integral of the elementary symmetric polynomial of degree $k$ in
+the $K(F_i)$. Sum with weights $t^k$, including the zeroth term,
+at $t=1/32$. The inequality
+$\log(1+tx)\ge x\log(1+2t)/2$ on $[0,2]$ proves the first assertion.
+
+\paragraph{Conditional gaps.}
+Retain the ordered ranks, the colored edges, and the omitted-site counts
+in all gaps except those between consecutive path vertices with no used
+upper edge crossing their cut. Include empty gaps. Each omitted-site
+count has fixed parity since the path is connected and edges reverse
+physical parity. Each unfrozen gap has an innermost used lower edge
+covering it, by connectivity. Two such gaps cannot have the same
+innermost edge. Otherwise the sets of edges crossing their cuts agree
+in both colors, isolating the nonempty block of vertices between them.
+
+Under each prescribed edge its free list, obtained by deleting the
+closed intervals of its directly nested prescribed edges, must be
+Dyck. These tests are necessary and sufficient by induction. The
+lists within a row are disjoint, and the two rows are independent
+before the tests. Unused endpoint incidences are free sites in their
+respective rows. Thus each unfrozen gap $G_j=\epsilon_j+2k_j$
+affects just one different Dyck factor, where $\epsilon_j$ is its parity.
+Let $2b_j$ be the length of that list when $k_j=0$, and set
+$\ell_j=\sqrt{1+b_j}$. Given the retained data the $k_j$ are
+independent with probabilities
+\[
+ \frac{c(2b_j+2k)}{\sum_{r\ge0}c(2b_j+2r)}
+ \asymp \frac{\ell_j}{(\ell_j^2+k)^{3/2}},\qquad k\ge0.
+\]
+There is no fixed span conditioning.
+
+Write $A_i=1+\sum\ell_j$, summed over the unfrozen gaps preceding
+$e_i$. Then $A_{i+1}\ge A_i+1$. The corresponding $F_i$ is the sum
+of those gaps plus at most two path endpoints. For $V=F_i$ take
+$A=A_i$, and for $V=F_j-F_i$, $j>i$, take $A=1+A_j-A_i$.
+In both cases, with bars denoting conditional quantities,
+\begin{equation}\label{eq:segmentgap}
+ \overline{\Prb}(1+V>t)\le CA/\sqrt t,\quad
+ \overline{\Prb}(1+V\le t)\le Ct/A^2,\quad
+ \overline{K(V)}\asymp 1/A,\qquad t\ge1.
+\end{equation}
+For the upper tail use $\overline{\min(k_j,t)}\le
+C\ell_j\sqrt t$ from the displayed masses and apply Markov's
+inequality to the sum of truncated widths. For the lower tail, if the scales
+$\ell_j\le\sqrt t$ have total at least $(A-1)/2$, each has chance
+at least $c\ell_j/\sqrt t$ to exceed $t$ in its variable $k_j$.
+Independence gives an exponential upper bound in $(A-1)/\sqrt t$.
+Otherwise the larger scales have total $B\ge(A-1)/2$. If there are
+$r$ of these, the largest is at least $B/r$. Its chance of $k_j\le t$
+is at most $Ctr^2/B^2$. The other $r-1$ chances are bounded by
+a common constant strictly below one. This proves the second estimate,
+with bounded $A$ immediate. The third follows by taking $t$ a large
+multiple of $A^2$ in the first estimate and summing the second one
+dyadically below $A^2$.
+
+\paragraph{The logarithmic gain.}
+Normalize $\rho_m$ to a probability, the zero-mass case being trivial. Fix $M=2^d$ and let $b$ count
+the $A_i$ in $[M,2M)$. Set $z=b/M\le1$. For all integers $k\ge2$
+with $M\ge(2k)^4$ we claim
+\[
+ \E[(1+d)^{k-1}z^k]\le C^k.
+\]
+For $b<\sqrt M$ this follows from $z<M^{-1/2}$. Otherwise take
+chains of $k$ indices in the bin in \eqref{eq:segmentdetours}.
+The successive free-width increments use disjoint gap groups. By
+\eqref{eq:segmentgap} their expected kernel product is at least
+\[
+ \frac{c^k}{M}\prod_{a=2}^k(1+A_{i_a}-A_{i_{a-1}})^{-1}.
+\]
+For each of the $k-1$ successive index lags choose independently any
+integer $h_a$ from 1 through $\lfloor b/(2k)\rfloor$. There are at
+least $b/2$ starts. Over these starts the mean increase of $A$ for
+lag $h_a$ is at most $2h_aM/b$ by telescoping. Jensen's inequality
+for the convex function (in fact log-convex) $\prod_a(1+x_a)^{-1}$ bounds the sum
+of the products over starts below by
+$(b/2)\prod_{a=2}^k b/(3h_a M)$. The harmonic sum over available
+lags is at least $c(1+d)$, since $b/(2k)\ge M^{1/4}$.
+These chains are counted once each. Applying
+\eqref{eq:segmentdetours} proves the claim with an absolute
+exponential constant.
+Take $k=d$ for all sufficiently large $d$. It follows that
+$\E z\le C/(1+d)$, adjusting $C$ for bounded $d$.
+
+For $2^h\le1+F_i<2^{h+1}$ set $t=2^{h/2}$. The expected weight
+of an index, given the retained data, is bounded by
+$Ct^{-1}\min(1,A_i/t,t^2/A_i^2)$ by \eqref{eq:segmentgap}.
+Summing in each bin $[2^d,2^{d+1})$ and then taking expectations
+gives at most $C\sum_{d\ge0}2^{-|d-h/2|}/(1+d)\le C'/(1+h)$.
+This proves the second assertion. Dividing by the minimum weight
+in each shell and summing through $T$ proves the third.
+\end{proof}
+
+
+\subsection{Uniform summability}
+
+Put \(L(p)=\log(2+1/p)\) for \(0<p<1\). Define two subprobability
+measures on the disjoint union of path shapes of all lengths by
+\[
+  \mu_p=\sum_{m\ge2} p(1-p)^{m-2}\rho_m,\qquad
+  \eta_p=\sum_{m\ge3} p(1-p)^{m-3}\rho_m .
+\]
+The exponents in these two definitions differ because the joining
+operation in the next section sometimes adds an extra vertex.
+
+\begin{theorem}\label{th:uniform}
+For \((\nu,L)\) any of
+\((\rho_m,L_m),(\mu_p,L(p)),(\eta_p,L(p))\), we have
+\begin{align}
+  \nu(1)+\nu(X)&\le C L^{-\alpha},\label{eq:total}\\
+  \nu(Y_h)&\le \frac{C}{(1+h)(1+h+L)^\alpha}, \qquad h\ge0.
+       \label{eq:shell}
+\end{align}
+In particular the sum from \(h\ge H\) of the supremum of
+\(\nu(Y_h)\) over all these measures is at most \(C(1+H)^{-\alpha}\).
+For \(0\le\beta<\alpha\),
+\[
+ \nu\left(\sum_{h\ge0}(1+h)^\beta Y_h\right)
+          \le C_\beta L^{\beta-\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+The first detour in~\eqref{eq:segmentdetours} gives
+\(\rho_m(X)\le16d_{m+2}\le16d_m\). Apply Theorem~\ref{th:rate}.
+For the mixtures,
+\[
+ \eta_p(1)\le\mu_p(1)\le\sqrt p+C L(p)^{-\alpha},
+\]
+by monotonicity and a split at \(m=p^{-1/2}\). The smaller
+lengths have total geometric weight at most \(\sqrt p\),
+which is absorbed by the second term.
+
+The second estimate of Theorem~\ref{thm:segment-exterior}
+already gives \(C L^{-\alpha}/(1+h)\) in all cases. To obtain
+an envelope uniform in the length, first take \(m\ge2^{h/4}\).
+Then \(L_m\ge c(1+h)\), giving \(C(1+h)^{-1-\alpha}\).
+For smaller \(m\), the deterministic estimate
+\(Y_h\le C m2^{-h/2}\) gives the same conclusion. The mixtures
+inherit the uniform bound. Take the smaller of the two bounds
+to get~\eqref{eq:shell}. For the weighted estimate, use
+\eqref{eq:total} through \(h\le L\), then sum
+\eqref{eq:shell} above \(L\).
+\end{proof}
+

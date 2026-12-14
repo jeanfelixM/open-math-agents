@@ -1,0 +1,113 @@
+\section{Finite systems and the refined meander matrix}
+\label{sec:finite}
+
+Let \(U,V\) be independent uniform noncrossing perfect matchings
+of \(1,\ldots,2n\). Let \(X_{n,k}\) count loops of \(2k\) sites,
+and put
+\[
+  \widehat P_{n,k}=kX_{n,k}/n,\qquad
+  P_k=\Prb(|C(0)|=2k),\quad k\ge1 .
+\]
+These are probability vectors. The second assertion uses the
+whole-line theorem, including for the total sum over unbounded
+sizes. Define the spatial radius at a site \(i\) of the finite
+system as \(\max_{j\in C(i)}|j-i|\) in the given labeling.
+
+\begin{theorem}\label{th:finite}
+Set \(R=\lfloor n^{1/4}\rfloor\). With probability at least
+\(1-C\exp(-c\sqrt n)\), simultaneously
+\[
+\begin{split}
+ (2n)^{-1}\#\{i:\text{radius at }i>R\}
+               &\le q_R+Cn^{-1/8},\\
+ \sum_{k\ge1}|\widehat P_{n,k}-P_k|
+               &\le C(q_R+n^{-1/8})\le C' L_n^{-\alpha},\\
+ \max_i |C(i)|/(2n)&\le q_R+Cn^{-1/8}.
+\end{split}
+\]
+Consequently all three quantities tend to zero almost surely in
+any coupling of the finite systems. More generally, for each
+fixed \(0<\gamma<1\), the fraction of all sites on loops with
+more than \(n^\gamma\) sites is \(O_\gamma(L_n^{-\alpha})\)
+except with probability at most \(C_\gamma\exp(-c_\gamma
+n^{(1-\gamma)/2})\).
+\end{theorem}
+\begin{proof}
+Begin with two unconditioned independent sign words. At every
+center \(i\) with its radius-\(R\) window contained in the
+words, use only those window signs. Match all internal pairs and
+declare an exit precisely when the component at the center has
+a missing incidence. The alphabet of outcomes consists of
+\(\ast\) for exit and \(1,\ldots,R\) for the half-support
+size of a closed loop. Internal pairs agree with every
+whole-line completion because the return test is internal.
+On a perfect completion an exit really leaves the window.
+The unconditioned outcome law \(\nu\) is the corresponding
+stationary truncated law, with \(\nu(\ast)=q_R\).
+
+Let \(b=2R+1\). Partition interior centers by their residue
+modulo \(b\). In one class the outcomes use disjoint sign sets,
+so are independent with law \(\nu\). Each class has at least
+\(cn/b\) centers for large \(n\). For any subset of outcomes,
+the deviation probability of its empirical frequency by more
+than \(u\) is at most \(2\exp(-c n u^2/b)\). Indeed the
+centered indicators are bounded by one, so their exponential
+moments are at most \(\cosh t\le e^{t^2/2}\) by convexity.
+Use the exponential moment bound for either sign of the sum
+and optimize. A union bound over the \(b\) classes and at most
+\(2^{R+1}\) subsets gives the same accuracy for the empirical
+law over all interior centers. This is total variation accuracy
+\(u\), or \(\ell^1\) accuracy \(2u\).
+
+Take \(u=n^{-1/8}\). The cost of the union bound is absorbed
+by \(\exp(-c\sqrt n)\). Now condition both words to be Dyck.
+This costs at most \(C n^3\) since
+\(\Cat_n/4^n\asymp n^{-3/2}\) for each. Each uniform Dyck
+word gives a uniform noncrossing matching bijectively.
+Independence of disjoint windows was used only before this
+conditioning.
+
+Under the conditioned law, the fraction of exterior centers
+is \(R/n\). Omitting them and renormalizing costs at most
+\(2R/n\) in \(\ell^1\). On interior centers the empirical exit
+mass is at most \(q_R+u\). Replacing the exit symbols by their
+true sizes changes the empirical law by at most \(2(q_R+u)\)
+in \(\ell^1\), and the corresponding stationary change costs
+at most \(2q_R\). This proves the first two claims. A loop with
+more than \(2R+1\) sites exceeds radius \(R\) at every one of
+its sites. Smaller loops already satisfy the third bound.
+
+For the last assertion use \(R=\lfloor n^\gamma/4\rfloor\)
+and \(u=n^{-(1-\gamma)/4}\), testing just the exit symbol.
+For large \(n\), \(2R+1\le n^\gamma\), the omitted fraction
+is \(O(n^{\gamma-1})\), and the conditioning and union over
+classes leave the stated bound. The exceptional probabilities
+are summable. Only \(q_R\to0\) is needed for the qualitative
+convergence in the theorem.
+\end{proof}
+
+Stanley's refined meander matrix~\cite{Stanley} has normalized
+sum of entries
+\[
+ W_n(\mathbf p)=\Cat_n^{-2}\sum_{u,v}
+     (\mathcal H_{2n})_{u,v}=\E\prod_{k\ge1}p_k^{X_{n,k}} .
+\]
+In fact the permutation \(uv\) on a loop on \(2k\) sites
+has two cycles of length \(k\), on alternate sites. The theorem
+implies
+\[
+ \sum_{k\ge1}
+ \left|\frac{k}{n}\,\partial_{p_k}W_n(\mathbf1)-P_k\right|
+       \le C L_n^{-\alpha}.
+\]
+It also gives, uniformly over \(|f(k)|\le1\) and \(|z|\le B\),
+\[
+ W_n\!\left(p_k=\exp(zk f(k)/n)\right)
+       = \exp\left(z\sum_k P_k f(k)\right)+O_B(L_n^{-\alpha}).
+\]
+Indeed the arguments of the two exponentials before averaging
+have modulus at most \(B\), so use the integrated derivative
+along their connecting segment and the expected \(\ell^1\)
+bound. These estimates concern the entire distribution weighted
+by site mass. They do not address irreducible factors of the
+determinant.

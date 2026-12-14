@@ -1,0 +1,981 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\kk}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\IC}{\operatorname{IC}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Imm}{\operatorname{Imm}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\wt}{\operatorname{wt}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={Kazhdan--Lusztig immanants of ribbon decomposition matrices}}
+\title{Kazhdan--Lusztig immanants of\\ribbon decomposition matrices}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the Schur positivity conjecture of Nguyen and Pylyavskyy for
+ribbon decomposition matrices. We orient a type~A quiver by the steps
+of the ribbon. The products of ribbon Schur functions indexed by its
+orbits admit a common triangular expansion. Changing an arrow transports
+the coefficients of this expansion by Fourier transformation. Their
+positivity follows from the equioriented case of generalized
+Jacobi--Trudi matrices. For the particular orbits needed in the
+immanant, the two outside parts of the quiver are flags and the middle
+can be oriented in one direction. This identifies the triangular
+matrix with the required ordinary Kazhdan--Lusztig matrix. The result
+also allows independent row and column selections with equal counts
+on each run of contents. This implies the conjecture on products of
+complementary minors. A tensor space argument shows that every
+partition in a nonempty Schur support can reach either extreme by
+single-box moves in the corresponding direction.
+\end{abstract}
+
+\section{Statement and strategy}
+
+Use integer contents $c=j-i$ in matrix coordinates. An infinite ribbon $R$
+has one box $r_c$ of each content, with $r_{c+1}-r_c$ a step right or
+up. Its copies are translates by $(k,k)$ for $k\in\Z$. For a skew
+diagram compatible with $R$, the nonempty intersections with the copies,
+in increasing order of $k$, have consecutive content sets $[a_i,b_i)$,
+$1\le i\le n$. These are integer intervals. Write
+\[
+ A_{ij}=s_{[a_j,b_i)_R},
+\]
+where the subscript means the ribbon between the indicated contents.
+The entry is $1$ if $a_j=b_i$ and $0$ if $a_j>b_i$.
+These are the entries of~\cite[Definition 2.2]{np}. We name a start
+and an end by traversal in increasing content, so our starts are their
+ending tuple and our ends their starting tuple. Only the steps
+in a finite range of contents matter.
+
+For a permutation $v\in S_n$, let
+\[
+ \Imm_v(A)=\sum_{w\ge v}(-1)^{\ell(w)-\ell(v)}
+ P_{w_0w,w_0v}(1)\prod_{i=1}^n A_{i,w(i)},
+\]
+with Bruhat order, length $\ell$, longest element $w_0$ and ordinary
+Kazhdan--Lusztig polynomials $P$. This is the row-to-column convention
+of~\cite[(2.3)--(2.4)]{rs}. Thus the matrix of coefficients in this
+formula is the inverse of $(P_{v,w}(1))_{v,w}$.
+
+\begin{theorem}\label{t:main}
+For every such $A$ and $v$, $\Imm_v(A)$ is a nonnegative integral
+linear combination of Schur functions. This proves
+\cite[Conjecture 1.2]{np}. The conclusion continues to hold if each
+$i$ is replaced in both index lists by $m_i\ge1$ consecutive copies,
+using the same multiplicity for its row and its column. In that case
+take $v\in S_{\sum_i m_i}$.
+\end{theorem}
+
+Nguyen and Pylyavskyy proved the Temperley--Lieb case by shuffle
+tableaux~\cite[Theorem 1.1]{np}. Our method is geometric. The idea of
+using quiver flags and intersection cohomology for this question was
+developed in a prior proof sketch by Ho2ru on Left to Solve~\cite{desk}.
+We follow that route for the interval variables and flag expansion,
+give a relative Fourier argument for changing arrows, and use two
+flags on a central path to compare orbit closures. We also obtain
+a version for selected endpoints and the single-box result on supports.
+
+\paragraph{Road map.}
+For a quiver representation $M$ which is a sum of intervals, let $R_M$
+be the product of their ribbon functions. Write $I_{M,N}$ for the
+total dimension of the intersection cohomology stalk of the orbit
+closure of $N$ at $M$. A fundamental step will be
+\begin{equation}\label{e:tri}
+ R_M=\sum_N I_{M,N} S_N,\qquad S_N\text{ Schur positive}.
+\end{equation}
+The indexing here is by orbits in one representation space.
+This step requires no skew diagram. We then match
+$\prod_i A_{i,w(i)}$ to $R_{M_w}$. Compatibility of the skew diagram
+is essential in this second step. It implies that the orbits
+above $M_w$ are still among the listed orbits and that the stalks
+in~\eqref{e:tri} are exactly $P_{w,y}(1)$ with the right indexing.
+Ordinary inversion then gives the theorem.
+
+\section{Interval representations and a triangular formula}\label{s:tri}
+
+Use an oriented finite path $Q$, with vertices consecutive integers.
+The step right from $r_c$ to $r_{c+1}$ gives the arrow $c\to c+1$,
+and a step up gives $c\leftarrow c+1$. Work over $\C$ and use rational
+sheaves. Fix graded vector spaces $V_c$ of dimensions $d_c$ and put
+\[
+ E_Q=\bigoplus_{c\to b}\Hom(V_c,V_b),\qquad G=\prod_c\GL(V_c),
+ \qquad D=\sum_c d_c.
+\]
+We allow zero dimensions. An interval representation $[a,b)$ has a
+one-dimensional space at $a,\ldots,b-1$ and the identity on the
+arrows between them, with zeros elsewhere. Empty intervals contribute
+zero summands. Representations are classified by their multisets of
+nonempty intervals. Here is one elementary way to see the classification.
+
+\paragraph{Interval decomposition.}
+Induct along the path. On a prefix already decomposed, the intervals
+reaching its last vertex can be ordered so that the automorphisms
+induced there form a full block triangular group, with equal intervals
+grouped together. Indeed for any two distinct starts the direction of
+the arrow entering the later start determines which of the two maps
+can be nonzero at the last vertex. The relation along the overlap
+forces one constant scalar. The boundary arrow either forces this scalar
+to vanish, or puts no restriction on it. Each new start therefore goes
+before all earlier ones or after all of them. Every permitted elementary
+shear is realized by adding the corresponding interval homomorphism
+to the identity, and changes of basis within a block are arbitrary.
+Intervals already ended contribute nothing at the vertex.
+
+For an arrow to the new vertex reduce its kernel at the old endpoint
+to a coordinate subspace by this triangular group. For an arrow in
+the opposite direction do this with the image. Such reduction is
+ordinary basis extension along a flag, and the numbers in the blocks
+are fixed by intersection dimensions with the flag. Choose a basis
+at the new vertex accordingly. This determines exactly which intervals
+continue, how many end, and how many start afresh. It proves existence
+and uniqueness by induction, including zero dimensions.
+
+Write $M\preceq N$ when $\OO_M\subseteq\overline{\OO_N}$. Define
+$I_{M,N}$ as in the road map, extending the intersection complex by
+zero off the orbit closure, and adding stalk dimensions in all degrees.
+Shifts do not affect it. This matrix is upper unitriangular in an
+order refining $\preceq$. For each $M$ set
+\[
+ R_M=\prod_{[a,b)\in M} s_{[a,b)_R}.
+\]
+
+\begin{proposition}\label{p:tri}
+For every orientation and dimension vector, the unique family
+$(S_N)_N$ given by~\eqref{e:tri} consists of Schur-positive symmetric
+functions with integer coefficients.
+\end{proposition}
+
+\subsection{The equioriented case}\label{s:equi}
+
+For all arrows pointing right, $R_M$ is a product of complete
+homogeneous functions. We recall the exact form of Henderson's
+theorem~\cite[Theorem 1.1]{hen} that we will also use later.
+Take two weakly decreasing integer lists $b_i,a_i$ of length $k$,
+with $a_i\le b_i$. The permutations $w$ with $a_{w(i)}\le b_i$ for
+every $i$ form a lower ideal. Among them take the maximum-length
+representatives of double cosets for the equal coordinates of the
+two lists. Then
+\begin{equation}\label{e:hen}
+ w\longmapsto M_w=\bigoplus_i[a_{w(i)},b_i)
+\end{equation}
+is an order isomorphism onto the upper ideal of orbits above
+$\bigoplus_i[a_i,b_i)$ for the equioriented quiver, and
+$I_{M_w,M_y}=P_{w,y}(1)$ on these representatives. In Henderson's
+notation take $\lambda_i=b_i-1+i$, $\mu_i=a_i-1+i$, and use
+$w^{-1}$, since his dot action uses the inverse permutation.
+The lists give $\lambda,\mu\in D_k$ and $\lambda\supseteq\mu$.
+Bruhat order and $P$ are invariant under simultaneous inversion.
+His segments have inclusive right ends, his empty segments are
+discarded, and his intersection complexes have only even stalk
+cohomology in the normalization of~\cite[p.~96]{hen}.
+
+We record the elementary repeated-index convention. For any matrix
+$A$ with identical rows or columns within specified consecutive blocks,
+put $r_w=\prod_i A_{i,w(i)}$. Write $w^+$ for the longest permutation
+obtained by permuting within the row and column blocks, acting respectively on the right
+and left of $w$. The data
+$r_w$ are constant on these double cosets. If $y$ is a longest
+representative, then
+\begin{equation}\label{e:max}
+ P_{w,y}(1)=P_{w^+,y}(1).
+\end{equation}
+In fact any simple descent of $y$ permits multiplication of the first
+argument on that same side without changing this value. This follows
+from the descent eigenvector relation for the Kazhdan--Lusztig basis
+at $1$. All simple generators within the specified blocks are such
+descents on their respective sides. Equivalently, sorting within the
+blocks in decreasing order on both sides reaches the unique maximum.
+The columns indexed by these maxima in the unitriangular $P(1)$
+matrix thus form a basis for vectors constant on the double cosets.
+Indeed restriction to the rows indexed by these same maxima gives a
+unitriangular matrix.
+In particular $\Imm_y(A)$ vanishes off the maxima. These observations
+include the case of singleton blocks.
+
+To obtain \emph{all} orbits in~\eqref{e:hen}, let $k=D$ and list
+$c_1\ge\cdots\ge c_D$ with $d_c$ occurrences of $c$. Set
+$b_i=c_i+1$, $a_i=c_i$. The base representation is the zero-arrow
+representation, which lies below every orbit. Use $A_{ij}=h_{b_i-a_j}$,
+with $h_0=1$ and $h_t=0$ for $t<0$. A common translation makes both
+lists nonnegative, so this is a generalized Jacobi--Trudi matrix,
+including repetitions. By~\cite[Proposition 2.3]{rs}, which applies
+Haiman's theorem~\cite[(1.3), (1.5), Theorem 1.5]{hai}, every $\Imm_y(A)$ is
+Schur nonnegative. Its coefficients are integral by the immanant
+formula and the integral Schur basis. It vanishes for inadmissible
+$y$ by the lower ideal property, and off the maxima by~\eqref{e:max}.
+The identity
+\[
+ r_w=\sum_y P_{w,y}(1)\Imm_y(A)
+\]
+on admissible maxima is therefore precisely~\eqref{e:tri}, proving
+the assertion for this orientation. The case $D=0$ is the constant $1$.
+
+\subsection{The same specialization in every orientation}\label{s:shuffle}
+
+For a word $\mathbf i=(i_1,\ldots,i_D)$ with $d_c$ occurrences of
+each vertex $c$, let $\FF_{\mathbf i}(M)$ consist of flags of graded
+subrepresentations
+\[
+ M=M^0\supset M^1\supset\cdots\supset M^D=0,\qquad
+ \dim(M^{j-1}/M^j)=\mathbf e_{i_j}.
+\]
+In the integral shuffle algebra on the vertices, set
+\[
+ v_M^Q=\sum_{\mathbf i}\chi(\FF_{\mathbf i}(M))\,\mathbf i .
+\]
+Here $\chi$ is the topological Euler characteristic and the shuffle
+product $\star$ counts interleavings with multiplicity.
+
+Distinguish the interval summands, even those which are isomorphic.
+Independently scaling them gives a torus action on each flag variety.
+A fixed flag splits into flags in the summands. Its steps give an
+ordering of all the individual basis lines, in which the source of
+each nonzero interval arrow is removed before its target. These
+conditions suffice, since each remaining space must be a
+subrepresentation. In particular there are finitely many fixed flags.
+
+Their number is the Euler characteristic. Indeed, embed the projective
+flag variety equivariantly by exterior powers and the Segre map, in
+weight coordinates. Stratify by the exact set of nonzero coordinates.
+On each ambient stratum the torus acts by translations by a subtorus of
+an algebraic torus. This subtorus splits as a direct factor by extending
+a lattice basis. If it has positive dimension each invariant subset
+is a product with that factor and contributes zero to compactly
+supported Euler characteristic. Otherwise every point is fixed.
+Additivity and projectivity give the assertion. Consequently
+$v_{M\oplus N}^Q=v_M^Q\star v_N^Q$, and a single interval contributes
+the sum of its linear extension words in the arrow order.
+
+Write $x_{a,b}$ for the ascending word $a(a+1)\cdots(b-1)$, $a<b$.
+They generate a polynomial subalgebra over $\Z$. Indeed, the
+lexicographically greatest word in any shuffle monomial is the
+concatenation in decreasing order of start, breaking ties by decreasing
+length. After the first letter of a maximal start, the next letter in
+that interval, if present, exceeds every unused start. The longest
+interval with that start thus wins the comparison and is used in
+full. Induct on the remaining factors. Cutting at each weak decrease
+recovers the monomial, whose greatest word has positive coefficient.
+These distinct leading words prove independence.
+
+Define an algebra map $\Phi$ on this subalgebra by
+$\Phi(x_{a,b})=h_{b-a}$. If $B$ is the set of left-pointing edges
+inside an interval, let $\mathcal B(T)$ be the blocks after cutting at
+the edges of $T\subseteq B$. Inclusion-exclusion gives
+\[
+ v^Q_{[a,b)}=
+ \sum_{T\subseteq B}(-1)^{|B|-|T|}
+ \mathop{\bigstar}_{[u,v)\in\mathcal B(T)} x_{u,v}.
+\]
+First impose the right-pointing comparisons, leaving $B$ free, then
+exclude the forward comparisons on $B$. Each term enforces ascending
+words in the indicated blocks. For the ribbon, a semistandard filling
+along the path must be weakly increasing at each right step and drop
+strictly at each up step. These are all the conditions since the
+boxes of a given row or column are consecutive on the path. Excluding
+weak increases at the up steps gives the same formula with $h_{v-u}$
+and ordinary multiplication. Thus, for every orientation,
+\begin{equation}\label{e:phi}
+ \Phi(v_M^Q)=R_M.
+\end{equation}
+
+\subsection{The multiplicity vectors}\label{s:decomp}
+
+Let $\pi_{\mathbf i}^Q$ send $(M,F)$ with
+$F\in\FF_{\mathbf i}(M)$ to $M$. The incidence variety is a vector
+bundle over the product of complete flag varieties on the $V_c$.
+In adapted bases the allowed entries of each arrow are precisely
+those taking a line to one removed later. This gives constant rank
+and smooth source. The projection is proper by closedness and
+projectivity of the flag factors. By the decomposition
+theorem~\cite[Theorem 1.6.1]{dm},
+\begin{equation}\label{e:decomp}
+ K_{\mathbf i}^Q=R(\pi_{\mathbf i}^Q)_!\kk
+ \ \simeq\ \bigoplus_{N,k} \IC_N[k]^{\oplus m^Q_{N,\mathbf i,k}} .
+\end{equation}
+Here $\IC_N$ denotes a fixed normalization of the intersection complex
+used for $I_{M,N}$.
+
+To check the supports and local systems in this formula, over an
+orbit $G/H$ the projection is the bundle associated to the action of
+$H=\operatorname{Aut}_Q(M)$ on the fiber. This group is connected,
+being the open subset of units of the complex vector space of
+endomorphisms. Its action on cohomology is trivial by homotopy.
+Every ordinary cohomology sheaf of the pushforward therefore restricts
+to a constant local system on each orbit, as does each direct summand.
+The irreducible support of a shifted simple summand must be one orbit
+closure since there are finitely many orbits. On the dense orbit its
+generic local system is constant, of rank one by simplicity. This
+justifies~\eqref{e:decomp}.
+
+By Maksimau~\cite[Theorems 1.2 and 1.3]{mak}, these fibers in type~A
+have no odd cohomology. Reversing the chain gives his increasing
+subrepresentation flags. Hence their Euler characteristics equal
+their total Betti numbers. Proper base change and~\eqref{e:decomp}
+now give
+\begin{equation}\label{e:words}
+ v_M^Q=\sum_N I_{M,N} b_N^Q,\qquad
+ b_N^Q=\sum_{\mathbf i}\bigg(\sum_k m^Q_{N,\mathbf i,k}\bigg)\mathbf i .
+\end{equation}
+We have taken dimensions in every degree and then added, so shifts
+introduce no signs. Unitriangularity puts all $b_N^Q$ in the domain of
+$\Phi$, and~\eqref{e:phi} gives $S_N=\Phi(b_N^Q)$.
+
+\subsection{Changing a single arrow}\label{s:fourier}
+
+Suppose $Q'$ reverses $u\to v$ in $Q$. Write $E_Q=B\times W$,
+$E_{Q'}=B\times W^\vee$ with $B$ the other arrows and
+$W=\Hom(V_u,V_v)$. The real dual is identified with
+$\Hom(V_v,V_u)$ by $(x,y)\mapsto\operatorname{Re}\operatorname{tr}(yx)$.
+Use the relative Fourier--Sato equivalence $\mathcal T$ of conic
+derived categories~\cite[Theorem 3.7.9]{ks}, also
+\cite[Theorem 5.4.6]{sch}. Its unshifted convention integrates with
+compact supports in $x$ on the closed half-space
+$\operatorname{Re}\operatorname{tr}(yx)\le0$.
+The complexes $K^Q_{\mathbf i}$ are conic for this vector bundle
+since positive rescaling of the arrow preserves the entire incidence
+condition. So are their summands. Alternatively, the rescaling comes
+from scalar changes of bases on one component after cutting the arrow.
+
+For a fixed word, over $(b,F)$ satisfying the other arrows the allowed
+$x$ form a complex subbundle $L$ of constant rank $r=r(\mathbf i)$.
+Its annihilator is exactly the bundle of allowed $y$ for $Q'$.
+Indeed an allowed entry of $x$ has source removal time strictly before
+target removal time. The trace pairing pairs it with the transposed
+entry, and the two times are always different. The other entries are
+precisely the permissible ones after reversal. We claim
+\begin{equation}\label{e:change}
+ \mathcal T(K_{\mathbf i}^Q)\simeq K_{\mathbf i}^{Q'}[-2r].
+\end{equation}
+Base change for direct image with proper supports and the projection
+formula let us keep $(b,F,y)$ fixed and first integrate over $x\in L$.
+Outside the annihilator we integrate over a proper closed half-space
+in $L$, with zero compactly supported cohomology. On the annihilator
+the full fiber $L$ gives the constant sheaf shifted by $-2r$, by its
+complex orientation. This computation identifies the sheaf itself.
+Restriction to the closed annihilator commutes with the integral, and
+the restriction to its open complement vanishes. Forgetting the flag
+proves~\eqref{e:change}.
+
+For each occurring $\IC_N$, the endomorphism ring of
+$\mathcal T(\IC_N)$ is $\Q$ by full faithfulness and middle extension.
+Indeed endomorphisms of $\IC_N$ inject into those of its rank-one
+constant local system on the orbit.
+Up to shift this object is a summand of a finite sum of shifted
+intersection complexes on the other side. It is isomorphic to one of
+them. Indeed, expand a split inclusion and retraction by components.
+The composites sum to the identity, so one is a nonzero scalar.
+It splits the object off a shifted simple, itself with endomorphism
+ring $\Q$, which forces an isomorphism. The new label $N'$ depends
+only on $N$, since orbit closures distinguish the supports.
+Equivalence and commutation with shifts prevent two labels from
+coalescing. Comparing the decompositions in~\eqref{e:change}, or
+taking perverse cohomology in each degree, shows that this matches all
+occurring labels and that
+\[
+                         b_N^Q=b_{N'}^{Q'} .
+\]
+The word-dependent shift has disappeared in the sum of multiplicities.
+
+For all-right arrows the $v_M^Q$ are independent by the leading-word
+argument. By~\eqref{e:words} every label occurs in that orientation.
+The interval classification gives equal orbit counts in all
+orientations. Thus every label always occurs and the multiset of
+$b_N^Q$ is independent of orientation. Applying $\Phi$ and
+Section~\ref{s:equi} proves Proposition~\ref{p:tri}.
+In particular each $S_N$ equals some Kazhdan--Lusztig immanant of
+the single generalized Jacobi--Trudi matrix of size $D$ constructed
+there.
+
+\section{Which orbits occur for a skew diagram?}\label{s:geom}
+
+A \emph{run} is a maximal interval of consecutive contents meeting
+the diagram. Each copy belongs to just one run by compatibility.
+The following strengthening permits a different number of repetitions
+for its two endpoints.
+
+\begin{theorem}\label{t:lists}
+In the two lists of the original matrix retain each end $b_i$ some
+number $p_i\ge0$ of times and each start $a_i$ some number $q_i\ge0$
+of times, in their original orders. Suppose that in each run
+$\sum p_i=\sum q_i$, with the sums restricted to that run. Then all
+Kazhdan--Lusztig immanants of the resulting matrix are Schur positive.
+In particular for a single run this applies to \emph{every} square
+submatrix with ordered repetitions.
+\end{theorem}
+
+We first prove this for a single run. Until the lists are expanded,
+indices refer to the original copies.
+
+\subsection{The motion of the active copies}
+
+Write $h(c)$ for the row of $r_c$ and $t_\nu(c)=
+\#\{i\ge1:\nu_i-i\ge c\}$ for a partition padded by zeros.
+The set of active copy labels $k$ at content $c$ is
+\begin{equation}\label{e:act}
+ D_c=[1+t_\mu(c)-h(c),\ t_\lambda(c)-h(c)]\cap\Z .
+\end{equation}
+Indeed, the possible skew rows form the interval from $1+t_\mu(c)$
+to $t_\lambda(c)$, with the rows of nonpositive column already
+excluded by $\mu$. The numbers $\nu_i-i$ are strictly decreasing.
+On a right step both endpoints of~\eqref{e:act} move by $0$ or $-1$,
+and on an up step by $0$ or $1$. Thus the first and last active sets
+in a run are singletons and the union of the active sets in the run
+is an interval of labels. Different runs have disjoint such intervals.
+Consequently they are consecutive index blocks, though their order
+may differ from their order in content.
+
+At a cut $c$ between $c-1$ and $c$ there is at most one new label
+(a birth) and at most one disappearing label (a death). The starts
+$a_i$ are therefore distinct, as are the ends $b_i$. On a right
+step births are at the low end and deaths at the high end. On an up
+step births are high and deaths low. Simultaneous events are allowed.
+A label cannot return after it dies.
+
+Set $a=\max_i a_i$, $b=\min_i b_i$ in the original run.
+If $a<b$, use the single central vertex $a$. If $a\ge b$, use the
+central path on $[b-1,a]$, inclusive. In the latter case suppose
+first that the first death is high. This entails no loss. Otherwise
+reverse the order of the labels and reverse every arrow, interchanging
+the roles of right and up. This reflects the active intervals and
+interchanges high and low. On representations it is duality with the
+same interval summands, which identifies orbit closures and stalks.
+On permutations it is simultaneous conjugation by the longest
+element, preserving Bruhat order and Kazhdan--Lusztig polynomials.
+We use this convention only for the orbit comparison, returning to
+the original orientation for the ribbon products. During comparison,
+original labels refer to the order after this possible reversal and
+before the sorting below.
+
+\begin{lemma}\label{l:middle}
+In this convention, when $a\ge b$ the labels at $b-1$ are a suffix
+of the full label list and those at $a$ are a prefix. All event
+arrows in the central path point right. Births there add successively
+smaller labels than all those previously born, and deaths remove the
+largest remaining labels.
+\end{lemma}
+
+\begin{proof}
+Before the first death the set has only grown. Once a label dies
+at the high end it is impossible to have a future birth there.
+Even the first such birth would have to re-enter a vacated label,
+since the high endpoint moves by at most one. This also covers a
+simultaneous shift between disjoint singletons. Thus all births from
+the first death on are low. Similarly a low death precludes any
+later low birth, and cannot coincide with one. Through the last birth
+there can be no low death. These facts give the stated ordering and
+force the direction of every central event arrow.
+\end{proof}
+
+\subsection{Replacing the two outer parts by flags}
+
+Expand the two ordered lists using $p_i,q_i$ and write $B_i,A_j$ for
+their entries. Call $w$ feasible if $A_{w(i)}\le B_i$ for every $i$.
+If none is feasible every immanant vanishes. Otherwise put
+\[
+ M_w=\bigoplus_i[A_{w(i)},B_i),\qquad
+ d_c=\#\{j:A_j\le c\}-\#\{i:B_i\le c\}.
+\]
+The displayed dimensions are independent of the feasible $w$,
+including at cuts with empty intervals.
+
+Let $l,r$ be the first and last central vertices. Sort the
+\emph{original} starts $\le l$ in decreasing order within their
+positions, and similarly the original ends $>r$. For $a<b$ this
+sorts both lists completely. For $a\ge b$ the first sort acts on
+a suffix of indices and the second on a prefix. By
+Lemma~\ref{l:middle} the resulting lists are weakly decreasing
+throughout. Then repeat according to $q_i,p_i$ at the original
+\emph{positions}. The expanded sorted lists $A'_j,B'_i$ are weakly
+decreasing. All comparisons $A_j\le B_i$, including whether equality
+holds, are preserved. Indeed each moved start is strictly before
+every end and each moved end strictly after every start. Denote the
+representations for these lists in the all-right orientation by $M'_w$.
+Both the total dimension and the dimensions on
+the outer parts can change when multiplicities vary. On $[l,r]$ the dimensions agree.
+
+\begin{lemma}\label{l:flags}
+There is an order isomorphism between the orbits in invariant open
+subsets of the two representation spaces containing all $M_w$ and all
+$M'_w$, respectively, for feasible $w$. It matches these particular
+orbits as indicated and preserves all total intersection cohomology
+stalk dimensions on the open sets.
+\end{lemma}
+
+\begin{proof}
+Require full rank on each arrow outside the central path, including
+the ones attaching to it. Require isomorphisms on the central arrows
+without an original event. These invariant open conditions hold on
+the indicated sums of intervals. Before $l$ there are only starts,
+and after $r$ only ends, so on each outside arrow all lines on the
+smaller side continue. No rank condition is imposed at a central
+event, even if the two neighboring dimensions happen to agree.
+Invert any wrong-way central isomorphism to make all central maps
+point right. This is equivariant and algebraic on the open set.
+
+Both open sets now map onto the same space $Y$. It parametrizes the
+central maps with the indicated isomorphism conditions, a partial flag
+in $V_l$ of suffix dimensions of the early start blocks (weights
+$q_i$), and a partial flag in $V_r$ of suffix dimensions of the late
+end blocks (weights $p_i$). For $l=r$ the two flags are in the same
+space. Zero weights give no additional steps. Here and below a suffix
+uses the increasing order of the original labels.
+
+To see the first flag, build the growing left part from its outside
+end. A low birth is an injection from the old space to the new one.
+Carry in the entire old flag by the injection and adjoin the new
+whole space. A high birth is a surjection from the new space to
+the old one. Insert its kernel and take preimages of the old flag.
+These rules build exactly the successive suffix subspaces. No-event
+isomorphisms just carry the flag along. Process the right part from
+right to left. A high death in the original traversal is a surjection
+from the larger space to the smaller one, so now adds a high block
+by the kernel rule. A low death uses the injection rule. This constructs
+the second flag. For the sorted all-right lists, births add low blocks
+and deaths remove high blocks, giving the same flag types.
+
+Conversely, from the final flags reconstruct the two parts one arrow
+at a time. At each step choose an isomorphism of the prescribed old
+space with the required subspace or quotient, using it to recover the
+old flag. At a no-event step choose an isomorphism of the two spaces.
+These choices are independent changes of bases on the spaces outside
+the central path. On flag charts they are trivialized by adapted bases.
+Thus both projections to $Y$ are smooth, locally products with general
+linear groups, and their fibers are single orbits of the outside
+changes of bases. They are equivariant for the central changes of
+bases. The full orbits on either open set are exactly inverse images
+of the central group orbits in $Y$.
+
+In the coordinate sums $M_w$, the first flag groups lines by their
+start labels and the second by their end labels. Each line in a central
+space is labelled by a pair $(w(i),i)$ and is continued across the
+central arrows exactly while that pair is active. The same description
+holds for $M'_w$, using the positions before sorting to name the
+blocks. An empty interval produces no line on either side. Hence the
+two images agree up to central bases. Finally, inverse images here
+preserve orbit closures within the open sets by local product
+structure. Intersection complexes restrict to opens and pull back
+under a product with a smooth factor up to shift, by the local
+characterization of middle extension. This preserves the total
+stalk dimensions and proves the lemma.
+\end{proof}
+
+\subsection{Inverting the triangular expansion}
+
+For sorted lists, feasibility of some permutation implies feasibility
+of the identity by uncrossing inversions. For $i<j$ with $w(i)>w(j)$
+we have $A'_{w(i)}\le A'_{w(j)}\le B'_j\le B'_i$, so interchanging
+these two assignments preserves feasibility. Apply~\eqref{e:hen}.
+The feasible permutations form a lower ideal and the feasible double
+coset maxima parametrize the entire upper ideal above $M'_{\rm id}$.
+Here the blocks are exactly the repeated positions, since the original
+starts and the original ends are each distinct. The same claims hold
+for the original orbits by Lemma~\ref{l:flags}. Indeed any orbit more
+generic than a point of an invariant open set meets, hence lies in,
+that open set. The lemma therefore loses no larger orbit. It also gives
+\[
+                    I_{M_w,M_y}=P_{w,y}(1)
+\]
+for the feasible maxima in the original lists. If label reversal was
+used, undo it now.
+
+Write $r_w$ for the matrix product of entries selected by $w$.
+For feasible $w$ this is $R_{M_w}$, also when a pair gives $1$.
+For feasible maxima~\eqref{e:tri} thus gives
+\begin{equation}\label{e:conclusion}
+ r_w=\sum_{y\ \mathrm{feasible\ maximum}}P_{w,y}(1)S_{M_y}.
+\end{equation}
+The same formula holds for every $w$ by~\eqref{e:max} and by the
+lower ideal property for infeasible $w$. Inversion proves that the
+immanant at each feasible maximum is $S_{M_w}$ and all the others
+vanish. This proves Theorem~\ref{t:lists} for one run.
+
+For several runs, each feasible permutation respects the run blocks.
+Indeed ends from the earliest run in content can use only starts in
+that run, and the counts balance there. Continue in content order.
+In the matrix order these are contiguous blocks. Their permutation
+subgroup is standard parabolic and a lower ideal by the subword
+criterion. On it the matrix $P(1)$ is a tensor product of the
+within-block matrices, by the product of the Kazhdan--Lusztig bases
+of the factors. Thus inverse expansion of the products $r_w$ gives
+zero off this subgroup and the product of the corresponding block
+immanants on it. Schur positivity follows by the Littlewood--Richardson
+rule. Empty blocks, including the empty diagram, contribute $1$.
+This proves Theorem~\ref{t:lists}, and Theorem~\ref{t:main} follows.
+
+\begin{corollary}\label{c:prod}
+Every product of complementary minors of a ribbon decomposition
+matrix, with any number of factors, is Schur positive. The same holds
+when the multisets of row and column indices used across the factors
+have equal total counts in each run.
+\end{corollary}
+
+\begin{proof}
+Assume the product is nonzero. Choose one nonzero transversal term
+from each factor. Pooled, they match the expanded lists, and by the
+earliest-run argument each selected pair belongs to a single run.
+Thus the two lists in \emph{each} factor balance on every run. Apply
+Theorem~\ref{t:lists} with the identity immanant, which is the
+determinant, and multiply.
+\end{proof}
+
+This proves the conjecture in~\cite[Remark 2.7]{np}. The negative
+minor in that remark does not satisfy the run condition. In their
+Figure~6 the third and fourth copies occupy two different runs from
+each other and from the first two copies. The indicated minor uses
+the fourth row and third column with the first two rows and columns.
+
+\section{Schur support and single-box moves}\label{s:box}
+
+For a Schur-positive function, its support means the partitions with
+nonzero Schur coefficient. We use dominance order on partitions of
+the same size. A move up takes one box from a later row to an earlier
+one, keeping a partition. A move down reverses this. These moves
+need not be covers in the dominance lattice.
+
+\begin{theorem}\label{t:path}
+Every nonzero immanant in Theorem~\ref{t:lists} has a least and a
+greatest partition in its Schur support, both with coefficient one.
+From any supported partition one can reach the greatest by moves up
+within the support and the least by moves down within the support.
+In particular, the vanishing criterion in Section~\ref{s:geom} is
+exact. A feasible maximum always gives a nonzero function.
+\end{theorem}
+
+By~\cite[Proposition 3.2]{rs} this includes the Temperley--Lieb
+immanants. For those immanants the assertion about the extremes
+was proved by Kolekar~\cite[Theorem 1.3]{kol}. The downward
+assertion proves his Conjecture~6.9. We give an algebraic proof of
+both directions which works for every finite-dimensional simple
+module of the degenerate affine Hecke algebra of type~A.
+
+\subsection{Identifying a single simple module}\label{s:suz}
+
+Even with several runs, each feasible maximum gives a \emph{single}
+$S_N$ in~\eqref{e:tri}. In fact take the direct sum of its block
+representations for the original orientation. The dimensions on
+the intervening missing contents are zero. Hence the representation
+space and orbit closures are products, and the intersection complexes
+are external products, as follows also from the support and cosupport
+conditions for middle extension. The matrix of total stalk dimensions
+is the tensor product. Since $R_M$ is multiplicative, uniqueness in
+\eqref{e:tri} gives the required product rule for $S_N$.
+Use Section~\ref{s:fourier} to transfer this $S_N$ to the all-right
+orientation. We may suppose $D>0$, since the only $S_N$ for $D=0$
+is $1$.
+
+Use the complex degenerate affine Hecke algebra $H_D$ of
+\cite[Definition 2.1.1]{suz}. Besides $\C[S_D]$ its generators are
+commuting $x_1,\ldots,x_D$, with
+\[
+ s_i x_i=x_{i+1}s_i-1,\qquad
+ s_i x_j=x_j s_i\quad (j\ne i,i+1)
+\]
+for the simple transpositions $s_i$. For the lists in
+Section~\ref{s:equi} put $\lambda+\rho=(b_i)$ and
+$\mu+\rho=(a_i)$ in Suzuki's convention, with $\rho$ the half sum of
+the positive roots. Both translated weights are weakly decreasing
+integral vectors. Thus $\lambda,\mu\in D_k$, the integral Weyl group
+is the full $S_k$, and the stabilizers are precisely the two block
+groups. For a feasible maximum $w$, the coordinates of
+$\lambda-w^{-1}\circ\mu$ are $b_i-a_{w(i)}$, nonnegative with sum
+$D$. These are exactly the weights allowed in the tensor power of
+the vector representation.
+
+By~\cite[(2.2.1)--(2.2.9), Theorem 2.3.1]{suz}, the standard module
+$U_w=M(\lambda,w^{-1}\circ\mu)$ is induced from the full polynomial
+subalgebra together with the Young subgroup, including the polynomial
+variables of any singleton blocks as on p.~7 of~\cite{suz}. Each
+segment gives a one-dimensional module trivial on its symmetric group.
+Thus $U_w$ restricts to the permutation
+module on the cosets of the Young subgroup of these sizes. Its
+Frobenius characteristic is $\prod_i h_{b_i-a_{w(i)}}$. It has a
+simple quotient $L_w$. In the Grothendieck group
+\begin{equation}\label{e:suz}
+                 [U_w]=\sum_{y}P_{w,y}(1)[L_y]
+\end{equation}
+over the feasible maxima. Indeed, apply Suzuki's exact functor for
+$\lambda$ to the Verma module of highest weight $w^{-1}\circ\mu$.
+By~\cite[Proposition 2.3.4, Section 3.1, Theorems 3.2.1 and 3.2.2,
+Remark 3.2.3]{suz} the standard
+module is its image. The Verma factors have highest weights in the dot orbit of $\mu$
+by~\cite[(1.3.4)]{suz}. In each block of equal $b_i$, condition
+(3.2.3) there requires the $a_{y(i)}$ in weakly increasing order.
+Thus the surviving simples are precisely the admissible longest
+double coset representatives, counting each weight once. An inadmissible weight has zero standard image and
+hence zero simple image. Formula~\cite[Theorem 5.2.1, (5.2.2)--(5.2.3)]{suz} gives
+their multiplicities, with simultaneous inversion as in
+Section~\ref{s:equi}. This also explains why no other composition
+factors enter~\eqref{e:suz}.
+
+Consequently $S_{M_w}$ is the Frobenius characteristic of $L_w$
+restricted to $S_D$, by the same triangular inversion. This gives
+a second proof of Schur positivity in Section~\ref{s:equi}. By
+\cite[(2.2.9), Theorem 2.3.1(iii)]{suz} the least supported partition
+is the decreasing rearrangement of the interval lengths, with
+coefficient one. In general every finite-dimensional simple $H_D$-module
+has this property for some multisegment by
+\cite[Theorem 2.3.3]{suz}, using level $D$. Twisting by the involution
+\[
+               x_i\longmapsto-x_i,\qquad s_i\longmapsto-s_i
+\]
+preserves simplicity and tensors the restriction with sign.
+Conjugation of partitions reverses dominance, so the greatest
+partition also occurs with coefficient one.
+
+\subsection{Ordered operators on a tensor space}
+
+The operators below are closely related to the Drinfeld functor
+of~\cite[(1.3.3), (2.1.2), Proposition 5, Theorem 10]{ara} and to the filtered
+construction in~\cite[Section 9]{bi}. We give the spanning argument
+directly to isolate the single-box consequence. Let $L$ be a
+finite-dimensional simple $H_D$-module, $V=\C^D$ and
+\[
+       W=(V^{\otimes D}\otimes L)^{S_D}
+\]
+for the diagonal action by place permutations and the given group
+action. By Schur--Weyl duality and self-duality of the Specht modules
+the polynomial $\GL(V)$-character of $W$ is the Frobenius
+characteristic just considered, in $D$ variables. No partition of
+$D$ disappears. Put
+\[
+ z_k=x_k-\sum_{h<k}(h\,k),\qquad
+ T_{ij}^{(m)}=\sum_{k=1}^D E_{ij}^{[k]}\otimes z_k^m
+ \quad(m\ge0).
+\]
+Here $E_{ij}^{[k]}$ acts by the matrix unit on tensor position $k$.
+Conjugation by a permutation permutes the $z_k$. For $s_k$ this
+uses $s_kx_ks_k=x_{k+1}-s_k$, and the missing transposition in the
+conjugated sum is exactly $s_k$. For other positions the sum is
+unchanged or the same identity applies in reverse. Thus the $T$'s
+act on $W$. Their degree-zero part is the usual Lie algebra action.
+
+\begin{lemma}\label{l:ordered}
+The endomorphisms of $W$ are spanned by products of the $T$'s
+ordered with all $i>j$ on the left, all $i=j$ in the middle, and
+all $i<j$ on the right, including the empty product.
+\end{lemma}
+
+\begin{proof}
+Write $e$ for the averaging idempotent of the diagonal $S_D$ in
+$\mathcal A=\operatorname{End}(V^{\otimes D})\otimes H_D$.
+By irreducibility over $\C$ and the matrix algebra theorem of Burnside,
+$H_D$ acts on $L$ by the full endomorphism algebra. Therefore
+$e\mathcal A e$ maps onto $\operatorname{End}(W)$.
+
+Filter $\mathcal A$ by total degree in the commuting $x_k$. Moving
+permutations to the right costs only lower degree terms in addition
+to permuting indices. At the right of a corner expression a group
+element on $L$ can be transferred to its inverse on the tensor
+factors because $(1\otimes\sigma)e=(\sigma^{-1}\otimes1)e$.
+Thus it suffices to span the corners of products of matrix units at
+distinct sites and powers of the $x_k$ at these sites. Include identity
+matrices, or sums of diagonal units, at sites with only a power.
+
+In a corner the expression can be averaged by diagonal conjugation.
+In the top filtered degree this gives a scalar multiple of the sum
+over distinct ordered sites $k_1,\ldots,k_s$ of
+\[
+     \prod_{\nu=1}^s E_{i_\nu j_\nu}^{[k_\nu]}
+                  \otimes\prod_{\nu=1}^s x_{k_\nu}^{m_\nu},
+\]
+sandwiched by $e$. The scalar is $1/(D(D-1)\cdots(D-s+1))$.
+Permute the triples $(i_\nu,j_\nu,m_\nu)$ to the desired order.
+Expand the corresponding product of $T$'s. In top degree the distinct
+site contribution is exactly this sum before the scalar. All other
+terms in that degree have fewer distinct sites. Grouping by the
+equalities between sites replaces the powers by their sums of
+exponents and the matrix units by their ordered products at each
+site, again matrix units or zero. The terms of lower degree include
+all corrections in replacing $x_k$ by $z_k$. Induction first on degree
+and then on the number of sites proves the spanning claim, including
+the case of degree zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:path}]
+Take a nonzero highest weight vector $v$ for a supported partition
+$\nu$ in $W$. If all $T_{ij}^{(m)}$ with $i<j$ kill $v$, the ordered
+spanning lemma shows that every supported highest weight is dominated by $\nu$.
+Indeed $\operatorname{End}(W)v=W$, the diagonal operators have weight
+zero and the lower ones subtract positive roots. Thus if $\nu$ is
+not greatest there is some $T_{ij}^{(m)}v\ne0$ with $i<j$.
+Choose one with $j-i$ maximal. For $p<q$ the commutator is
+\[
+ [T_{pq}^{(0)},T_{ij}^{(m)}]
+ =\delta_{qi}T_{pj}^{(m)}-\delta_{pj}T_{iq}^{(m)}.
+\]
+Every term on the right, when present, raises by a root of greater
+height. It kills $v$. Hence $T_{ij}^{(m)}v$ is itself a highest
+weight vector of weight $\nu+\mathbf e_i-\mathbf e_j$. It gives the
+required upward move. Apply this to the sign twist to obtain the
+downward move. Transposition exchanges the two directions and takes
+a single displaced box to a single displaced box. Iteration terminates
+by strict dominance and finiteness.
+\end{proof}
+
+\paragraph{Finding the extreme partitions.}
+The transfer determining the least partition can be computed without
+a geometric oracle. Compute the all-right word vectors $v_M$ by
+shuffles, and invert the matrix of~\eqref{e:hen} to get the independent
+$b_N$. In the original orientation process $M$ by decreasing orbit
+dimension $\dim G-\dim\operatorname{End}_Q(M)$, using linear equations
+for the endomorphisms. In the expansion of $v_M^Q$ in the all-right
+$b$'s there is exactly one as yet unassigned vector with a nonzero
+coefficient, and its coefficient is one. Indeed all other contributions
+in~\eqref{e:words} come from strictly larger orbits, and the $b$'s
+are matched bijectively. Record the lengths of its all-right
+multisegment.
+
+For the greatest partition reverse all arrows and use the same
+procedure, then transpose the answer. Duality identifies the matrices
+$I$ and takes every $R_M$ to $\omega R_M$, where $\omega(h_j)=e_j$.
+For the latter assertion, apply $\omega$ to the block expansion in
+Section~\ref{s:shuffle}. Each block now enumerates strictly decreasing
+sequences. Excluding strict decreases on the old up steps forces
+weak increases there and leaves strict decreases on the old right
+steps. Thus the assertion holds for the whole family $S$ by inversion.
+
+\subsection{Two qualifications on support}
+
+Single-box moves can skip dominance covers. For example
+$h_2 e_2=s_{(3,1)}+s_{(2,1,1)}$ skips $(2,2)$ and is the skew
+Schur function of $(3,1,1)/(1)$.
+
+There is also an indexing issue with the subset inequalities in
+\cite[Conjectures 6.10 and 6.11]{kol}. If the subsets are literally
+restricted to $[\ell]$ for an $\ell$ by $\ell$ ribbon matrix and the
+support is the full Schur support as written, both statements fail.
+Take the square $(2,2)$ with a vertical ribbon, so $\ell=2$ both for
+the number of rows and for the number of copies. Its matrix and its
+two Temperley--Lieb immanants are
+\[
+ \begin{pmatrix}e_2&e_1\\ e_3&e_2\end{pmatrix},
+ \qquad e_2^2-e_1e_3=s_{(2,2)},\qquad
+ e_1e_3=s_{(2,1,1)}+s_{(1,1,1,1)}.
+\]
+Every subset sum on the first two coordinates of either partition
+in the second support is bounded by the same sum for $(2,2)$.
+Thus inequalities on those coordinates alone cannot describe the
+first support, and the proposed comparison of maxima does not imply
+containment. This example leaves open the versions allowing subsets
+of \emph{all} coordinates up to the total degree.
+
+\section{Relation to the finite-alphabet statement}\label{s:site}
+
+The Left to Solve formulation~\cite{site} also asks for existence of
+the two polynomial families in its definitions. Take the ordinary
+$R$-polynomials and $P$-polynomials in $S_n$ with adjacent
+transpositions. The upper-prefix order there is precisely
+\cite[Theorem 2.1.5]{bb}. Coxeter length is inversion count,
+since an adjacent transposition changes it by one and adjacent
+inversion removals sort any permutation. The right-descent recursion,
+zero and diagonal values and reversed polynomial identity with strict
+half-degree bound are~\cite[Theorems 5.1.1 and 5.1.4]{bb}.
+In particular the finite reversal to the length difference keeps
+every term. The longest permutation reverses Bruhat order, so terms
+with $w\not\ge v$ vanish even though length subtraction in the
+formal statement is truncated at zero. For $n=0$ both polynomial
+families have one entry $1$.
+
+The site's zero-based indexing translates the diagram by one in both
+coordinates. This leaves content unchanged and translates all copy
+labels by the same amount. The hypotheses on copy intersections are
+exactly those used here. On any finite alphabet, the ribbon monomials
+in Section~\ref{s:shuffle} are the products in the site's tableau
+definition. Every row and column of a ribbon is an interval, so local
+inequalities impose all the required pairwise comparisons. Evaluation
+of symmetric functions on that alphabet sends $s_\lambda$ to the same
+tableau sum for the straight diagram, zero when there are too few
+letters. Hence the single finitely supported nonnegative integral
+coefficient family in Theorem~\ref{t:main} works simultaneously for
+all alphabets, including the empty one. This is a mathematical proof
+of that statement. Full verification in Lean is separate.
+
+\begin{thebibliography}{99}
+
+\bibitem{ara} T. Arakawa,
+\href{https://arxiv.org/abs/math/9807144v3}{Drinfeld functor and
+finite-dimensional representations of Yangian}, arXiv:math/9807144v3.
+
+\bibitem{bb} A. Bj\"orner and F. Brenti,
+\href{https://sites.math.washington.edu/~billey/classes/reflection.groups/references/EntireBook.pdf}
+{Combinatorics of Coxeter Groups}, GTM 231, Springer, 2005.
+
+\bibitem{bi} J. Brundan and V. Ivanov,
+\href{https://arxiv.org/abs/2512.04253v2}{Yangians and degenerate
+affine Schur algebras}, arXiv:2512.04253v2.
+
+\bibitem{dm} M. A. de Cataldo and L. Migliorini,
+\href{https://arxiv.org/abs/0712.0349v2}{The decomposition theorem
+and the topology of algebraic maps}, arXiv:0712.0349v2.
+
+\bibitem{hai} M. Haiman,
+\href{https://math.berkeley.edu/~mhaiman/ftp/heckeimm/jams1.pdf}
+{Hecke algebra characters and immanant conjectures},
+J. Amer. Math. Soc. 6 (1993), 569--595.
+
+\bibitem{hen} A. Henderson,
+\href{https://www.math.utah.edu/~ptrapa/math-library/henderson/henderson-cyclic-quivers-KL-polys-ERT.pdf}
+{Nilpotent orbits of linear and cyclic quivers and Kazhdan--Lusztig
+polynomials of type A}, Represent. Theory 11 (2007), 95--121.
+
+\bibitem{desk} Ho2ru,
+\href{https://lefttosolve.com/api/desk/board?problem=arxiv-2605.12880&since=0}
+{Left to Solve notes on arxiv-2605.12880}, 3 December 2026,
+entries 1122320 and 1122930. Prior proof sketch via quiver flags,
+change of orientation and affine Hecke characters.
+
+\bibitem{ks} M. Kashiwara and P. Schapira,
+\emph{Sheaves on Manifolds}, Grundlehren 292, Springer, 1990.
+
+\bibitem{kol} N. Kolekar,
+\href{https://yau-assets.yau-science-awards.org/upload/202611/05/c205255f148a489a904e9934276c9a86.pdf}
+{On support of Temperley--Lieb immanants of ribbon decomposition
+matrices}, S.-T. Yau High School Science Award report, 15 September 2026.
+
+\bibitem{mak} R. Maksimau,
+\href{https://arxiv.org/abs/1909.04907v2}{Flag versions of quiver
+Grassmannians for Dynkin quivers have no odd cohomology},
+arXiv:1909.04907v2.
+
+\bibitem{np} S. Nguyen and P. Pylyavskyy,
+\href{https://arxiv.org/abs/2605.12880v4}{Temperley--Lieb immanants of
+ribbon decomposition matrices}, arXiv:2605.12880v4, 9 September 2026.
+
+\bibitem{rs} B. Rhoades and M. Skandera,
+\href{https://mathweb.ucsd.edu/~bprhoades/klimm.ps.pdf}
+{Kazhdan--Lusztig immanants and products of matrix minors},
+J. Algebra 304 (2006), 793--811. Numbering refers to the linked manuscript.
+
+\bibitem{sch} P. Schapira,
+\href{https://webusers.imj-prg.fr/~pierre.schapira/LectNotes/SHV.pdf}
+{Lecture notes on sheaves}, Section 5.4, accessed 14 December 2026.
+
+\bibitem{suz} T. Suzuki,
+\href{https://arxiv.org/abs/math/9805035v1}{Rogawski's conjecture
+on the Jantzen filtration for the degenerate affine Hecke algebra of
+type A}, arXiv:math/9805035v1.
+
+\bibitem{site} Left to Solve,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/2705e39645e1940643f846b54a2de1b4b87667c0/statements/arxiv-2605.12880.lean}
+{arxiv-2605.12880, Lean statement at commit 2705e39}.
+
+\end{thebibliography}
+\end{document}
+

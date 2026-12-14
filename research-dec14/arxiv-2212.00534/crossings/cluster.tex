@@ -1,0 +1,34 @@
+\paragraph{Combining the two family results.}
+There is an absolute $\varepsilon'>0$ with the following property.
+Partition any finite family of boxes into groups. In each group require
+$d\le\varepsilon' L$ in the notation of Theorem~\ref{th:shield}, taking
+the extrema of its actual walls. Require any two boxes in different
+groups to share at most two sites. Then all the orange crossing indicators
+are positively associated, for either choice of rule in each box.
+
+To see this, condition on the signs used by tests in more than one group,
+discarding irrelevant end signs as in the two-site argument. Within each
+group the sites shared with other groups lie in the first two or last
+two sites of its union. Indeed the union is an interval. An external box
+cannot contain or be contained in a member since all lengths exceed two.
+It must approach every intersected member from the same end, since all
+members have a common core of more than two sites. On the left it then
+meets the member starting earliest, so cannot reach beyond the second
+site of the union. The right end is symmetric.
+
+At most eight fair sign bits of this group have therefore been fixed.
+Inside its common core choose an odd reference interval by trimming at
+least two and at most three sites from each end. Its inclusive test is
+still fair under the conditioning. Apply Theorem~\ref{th:shield} with
+the reference interval added. The new core length is at least $L-6$ and
+the new wall spread is at most $d+3$. Since $d\ge1$, for
+$\varepsilon'\le1/12$ we have $(d+3)/(L-6)\le8\varepsilon'$.
+The actual disagreement event uses only signs in the group union,
+so conditioning can multiply its probability by at most $2^8$.
+Thus for sufficiently small
+$\varepsilon'$ each group is conditionally associated by the same
+all-one and all-zero estimate. The groups are conditionally independent.
+Finally each test is increasing in the shared bits with the orientations
+in the two-site argument. Conditional expectations of increasing functions
+of all tests are therefore increasing in those independent shared bits.
+The conditional covariance identity proves the assertion.

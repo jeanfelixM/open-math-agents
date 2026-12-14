@@ -1,0 +1,949 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathcal N}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\rm HS}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\bfw}{\mathbf w}
+\newcommand{\dd}{\mathrm d}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={The exact Schur support of the refined meander sum}}
+\title{The exact Schur support of the\\refined meander sum}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine exactly which Schur functions occur in the sum of
+the entries of Stanley's power-sum meander matrix. For each
+positive order all shapes occur except the single column in
+even order. Equivalently, the Fourier transform on the symmetric
+group of the indicator of the noncrossing permutations has just
+this zero block. Reflection gives a quantitative bound for
+shapes with a balanced split of their columns. For the other
+shapes, alternating tensors and triangulations give an inductive
+reduction to a finite calculation. Its short implementation
+uses modular traces on 67,820 shapes and integer matching sums
+on 23 of them. This is a computer-assisted mathematical proof.
+The positivity of individual determinant factors is a separate
+question.
+\end{abstract}
+
+\section{The coefficient and the theorem}
+
+Let $\N_n$ consist of the noncrossing perfect matchings on $2n$
+cyclically ordered labeled sites. For $u,v\in\N_n$, take their
+union, keeping parallel edges. Let $\mu(u,v)$ be the partition of
+$n$ given by half the sizes of the components. Each component
+contributes two cycles of that half-size to the permutation $uv$.
+Stanley's matrix~\cite{stanley} has entry $p_{\mu(u,v)}$, a product
+of power sums. Put
+\[
+ E_n=\sum_{u,v\in\N_n}p_{\mu(u,v)},\qquad
+ \beta_\lambda=[s_\lambda] E_n .
+\]
+A chord always joins opposite parities since the sites strictly
+between its ends are paired internally. Number the odd sites
+(sources) and even sites (targets) separately in clockwise order,
+so source $i$ is immediately followed by target $i$. Use this
+numbering throughout except in the reflection argument.
+Write $f_u$ for the bijection from sources to targets. For a real
+orthogonal irreducible representation $\rho_\lambda$ of $S_n$ put
+$A_\lambda=\sum_{u\in\N_n}\rho_\lambda(f_u)$.
+The permutation $f_u^{-1}f_v$ has cycle type $\mu(u,v)$. Hence
+\begin{equation}\label{eq:gram}
+ \beta_\lambda=\sum_{u,v\in\N_n}\chi^\lambda(f_u^{-1}f_v)
+              =\|A_\lambda\|_{\HS}^2\ge0 .
+\end{equation}
+This Gram proof of nonnegativity was already given by
+\texttt{@SantaDemolisher} on Left to Solve~\cite{site}.
+Our question here is strict positivity.
+
+\begin{theorem}\label{th:main}
+For every $n\ge1$ and $\lambda\vdash n$,
+\[
+  \beta_\lambda=0\quad\Longleftrightarrow\quad
+     n\text{ is even and }\lambda=(1^n).
+\]
+In odd order $2k+1$ the single-column coefficient is $C_k^2$,
+where $C_k=\binom{2k}{k}/(k+1)$.
+\end{theorem}
+
+We also give an all-order lower bound. Write $f^\mu=\dim\rho_\mu$
+and use zero padding for parts, including the empty partition.
+\begin{theorem}\label{th:reflect}
+For $p=\lceil n/2\rceil$, $q=\lfloor n/2\rfloor$,
+\[
+  \beta_\lambda\ \ge\
+   \sum_{\substack{\mu\vdash p,\;\nu\vdash q\\ \mu+\nu=\lambda}}
+                      f^\mu f^\nu .
+\]
+The sum is over ordered pairs, with no labels on repeated columns.
+It is positive precisely when some submultiset of the column
+heights has sum $q$.
+\end{theorem}
+
+The proof of Theorem~\ref{th:main} has three further steps. An
+explicit two-arc construction deals with a column containing more
+than half the boxes. Next, in a least counterexample, neither the
+second column nor the second row can have length ten or more.
+The key is to force some chords before counting the others, so
+that the coefficients of smaller diagrams can be inserted without
+cancellation. Finally a short exact calculation finishes the
+remaining cases. The finite code is part of the proof.
+
+\section{Word tests and reflection}
+
+Use words in an orthonormal basis, with a separate slot for
+each source. For each column of height $a$ choose $a$ slots and put
+there the alternating sum on the letters $[a]=\{1,\ldots,a\}$
+in their slot order. Use disjoint slots for distinct columns,
+with the groups in any arrangement. The resulting product $v$
+is a polytabloid in the space of words with $\lambda_i$ copies
+of letter $i$. Its orbit spans a copy of $\rho_\lambda$.
+Appendix~\ref{sec:rep} supplies the character details.
+
+To test a target word $W$, sum over all $u\in\N_n$. For each
+source read the letter at its partner. Require the letters read
+within a column of height $a$ to be a permutation of $[a]$.
+If every column passes, contribute the product of those permutation
+signs. Otherwise contribute zero. This is the coordinate of
+$A_\lambda v$ at $W$. Call the test \emph{ordinary}.
+For a second, \emph{twisted} test use the rows as the groups,
+with their lengths in place of the column heights, and multiply
+each contribution by $\sgn(f_u)$. The sign twist takes the
+conjugate diagram back to $\lambda$.
+
+For either test, existence of a nonzero coordinate for some
+group assignment and some $W$ is equivalent to $\beta_\lambda>0$.
+Indeed the assignments give the orbit up to signs, and a nonzero
+operator is nonzero on some element of a spanning set.
+
+\begin{proof}[Proof of Theorem~\ref{th:reflect}]
+Cut the circle into two consecutive arcs of $n$ sites each,
+the first starting at a source. Number targets by reflection of
+sources in this cut. This single renumbering changes $A_\lambda$
+by an orthogonal multiplier and preserves its squared norm.
+Let $I,J$ be the two source sets of sizes $p,q$. For
+$\lambda=\mu+\nu$ we have an isometric inclusion of word spaces
+by concatenation on $I,J$. It carries a product of the two
+polytabloids to one of shape $\lambda$, by interleaving their
+whole columns in decreasing order of height. Indeed column
+multiplicities are successive row differences. Thus the product
+of the two Specht spaces embeds in the indicated copy for
+$\lambda$. Distinct ordered pairs yield orthogonal subspaces
+since they are inequivalent irreducibles for $S_I\times S_J$.
+
+Choose real orthonormal product bases. For one such unit vector
+$v=x\otimes y$, place $v$ also on the target slots by reflection.
+Each matching contributes to $\langle v,A_\lambda v\rangle$
+the contraction requiring equal letters at paired sites. The
+joint tensor $w$ on the first arc uses $x$ on its sources and $y$
+on its targets. On the second arc in reverse order it is the very
+same $w$.
+
+An arc can have internal noncrossing pairs and $r$ unpaired
+sites, called terminals, with no pair spanning a terminal.
+Any two such arcs with the same $r$ glue uniquely, matching
+terminals in reverse cyclic order. This always gives a noncrossing
+perfect matching, hence opposite parities automatically. For
+a partial matching $P$ on one arc write $C_Pw$ for the contraction
+of its pairs, keeping its ordered terminal slots. Consequently
+\[
+ \langle v,A_\lambda v\rangle
+   =\sum_{r=0}^n\left\|\sum_{P:\,\#\text{ terminals}=r} C_Pw\right\|^2
+   \ge\|w\|^2=1 .
+\]
+The last summand $r=n$ has no internal pairs. Complete the
+product bases to an orthonormal basis and keep just these
+squared diagonal entries in the Hilbert--Schmidt norm.
+\end{proof}
+
+\section{Internal sums in one block}\label{sec:local}
+
+A block consists of $H$ consecutive source-target pairs. Call
+a site \emph{through} if its partner lies outside. Through sites
+alternate source and target starting with a source and ending
+with a target. Indeed the gaps they leave are internally paired.
+The list of their partners decreases in the complementary arc,
+by noncrossing.
+
+For the ordinary test let $q_j$ be the sum of $\sgn(f_u)$ on
+$j$ pairs, $q_0=1$, and put $Q(z)=\sum q_jz^j$. A first source
+paired to target $i+1$ contributes cofactor sign $(-1)^i$.
+The inner matching starts with a target and inverts the
+permutation convention, preserving sign. Hence
+\[
+ Q(z)=1+zQ(z)Q(-z),\qquad
+ D(z)=Q(z)Q(-z)=1-z^2D(z)^2 .
+\]
+Thus $D_{2i}=[z^{2i}]D=(-1)^iC_i$, $D_{2i+1}=0$,
+$q_{2i+1}=(-1)^i C_i$, and $q_{2i+2}=0$. This proves the
+single-column claim, since the coefficient is $q_n^2$.
+
+Suppose all $H$ sources are in one column or one contiguous
+piece of a column. Prescribe through targets
+$j_1<\cdots<j_l$, with $j_0=0$, and prescribe the list of
+letters received at the through sources in their order.
+Replace the through targets in the target word by that list,
+giving a provisional source word. For the ordinary test, sum
+over all through source locations and internal completions.
+The sign of this provisional word within its column, with
+any other slots fixed, is multiplied by
+\begin{equation}\label{eq:ordinary}
+       q_{H-j_l}\prod_{i=1}^l D_{j_i-j_{i-1}-1} .
+\end{equation}
+For $l=0$ use $q_H$. Invalid letter sets give zero.
+Indeed the $i$th gap with $b=j_i-j_{i-1}-1$ internal targets
+has $u$ internal pairs before its unique through source and
+$v$ after, $u+v=b$. The through letter moves left by $v$
+places from its provisional position. The sum is
+$\sum_{u+v=b}(-1)^v q_u q_v=D_b$. The final tail gives $q$.
+In particular, in any nonzero local sum all initial and
+intermediate target gaps are even. Moving the through positions
+to the front in order is an even shuffle. The sign of the
+numerical factor is $(-1)^{\lfloor(H-l)/2\rfloor}$.
+
+For the twisted test with one contiguous block per row,
+write on each target the pair (block of its source, letter
+at this target). Order blocks as read around the circle.
+The term sign is the sign of sorting this list of distinct pairs
+lexicographically. Sorting first by the source positions
+contributes $\sgn(f_u)$ and then sorting within the blocks gives
+the remaining signs. Thus, for fixed assignments to blocks,
+all internal multiplicities are unsigned. The initial and
+intermediate gaps of $b$ targets now give
+$\sum_{u+v=b}C_u C_v=C_{b+1}$, and the final tail gives $C_b$.
+Exchanging the block assignments of two copies of the same
+letter reverses the sign.
+
+\section{A column containing a strict majority}\label{sec:majority}
+
+\begin{proposition}\label{prop:majority}
+If the column heights begin $h,b,c,\ldots$, with $c=0$ allowed,
+$k=n-h>0$ and $d=h-k>0$, then $\beta_\lambda>0$.
+\end{proposition}
+\begin{proof}
+Use ordinary tests. Put the $k$ sources of shorter columns first
+and then the $h$ tall-column sources, each immediately followed
+by its target. Call the two target lists $U,W$.
+Let $L$ be the multiset union of $[j]$ over the short column
+heights $j$, counted with multiplicity. Define
+\[
+ R=\begin{cases}
+ [d-1]\cup\{b\}, & d<b\text{ and }d\text{ odd},\\
+ [d],&\text{otherwise}.
+ \end{cases}
+\]
+Use $[h]\setminus R$ for $U$ and $L\sqcup R$ for $W$.
+List $W$ in increasing order with the following one adjustment.
+If $d>b$ is even, move the extra letters $b+1,\ldots,d$
+as a group to the beginning for even $b$ and immediately before
+the copies of $b$ for odd $b$.
+
+Arrange the short sources in groups of intended letters
+$b,b-1,\ldots,1$. Group $r$ has one source of every short column
+of height at least $r$. When $d<b$, make the last source of
+group $r$ and first of group $r-1$ belong to the same column at
+every boundary $r>d$. Use column two above $c$, then alternate
+columns three and two downward, starting with a different
+column if one has just been used. With no previous choice one
+may start with column two. This works since the groups above $c$
+are singletons and the others have both columns available.
+Fill the remaining slots in any order respecting their groups.
+
+Put the letters of $U$ at most $b$ at these $(b-d)_+$ boundaries.
+Let $a=\max(c,d)$, $m=(b-a)_+$. The first $m$ targets form the
+initial run of these small letters. Give them the largest $m$
+small letters in increasing order. When $m>0$ these are $a+1$
+through $b$ for even $d$ and $a$ through $b-1$ for odd $d$.
+Order the rest of the small letters arbitrarily. All remaining
+targets of $U$ are large, meaning greater than $b$.
+
+Every large target of $U$ must be through. Outside the initial
+run every small target of $U$ is isolated between large targets.
+If internal, it must use one of its two neighboring sources,
+the other being through. Switch these two assignments at the
+first such internal isolated target. This preserves noncrossing
+and reverses sign within a single column. Hence only omissions
+from the initial run need be considered, where omission means
+that a target is internal.
+
+For $m>0$ the first $m+1$ sources are all in column two and
+target $m+1$ is large. Apply~\eqref{eq:ordinary} to that segment
+through its last target. If $m=0$ there is nothing to sum there.
+For a nonzero local sum let $M$ be the letters omitted in $U$
+and $s=|M|$. These omissions occur in even runs, so $s$ is even
+and the numerical short-side factor has sign $(-1)^{s/2}$.
+All sites of the rest of this side are through.
+
+The through targets of $W$ must supply $L\setminus M$, subtracting
+one copy per omitted letter. Their order is increasing. The
+internal targets are exactly $R\cup M$, all distinct.
+Apply~\eqref{eq:ordinary} on the entire tall side. Relative to
+$s=0$ the sign of its numerical factor changes by $(-1)^{s/2}$.
+The product of numerical signs is therefore constant.
+
+For clarity we compare the provisional signs too. When $s=0$
+the short letters are the intended decreasing list, since through
+contacts read the other side in reverse. The tall provisional
+word has the sign of $U$ reversed followed by $R$ in its order
+in $W$, by the even shuffle of the through positions.
+For $s>0$ we have $m>0$, $d<b$ and $W$ entirely increasing.
+The first $m+1$ intended letters were $b,b-1,\ldots,a$.
+After an even shuffle the new list there is
+$[a,b]\setminus M$ in decreasing order followed by $M$ increasing.
+All subsequent short letters are unchanged. Splitting the
+increasing interval into the complement followed by $M$ is an
+even shuffle because every moved run has even length.
+Reversing $m+1-s$ instead of $m+1$ letters changes sign by
+$(-1)^{s/2}$. On the tall side the word after the even shuffle
+is $U\setminus M$ reversed followed by $R\cup M$ increasing.
+Splitting $U$ into the complement and $M$ again costs an even
+shuffle. Inserting $M$ into $R$ costs an even shuffle since
+$|M|$ is even and all letters of $R$ lie outside the run's
+letter interval. The reversal gives the same change
+$(-1)^{s/2}$. Hence all nonzero local sums have the same sign.
+
+Finally $s=0$ is possible with a nonzero sum. In $W$ omit a
+copy of each member of $R$. Pair the members of $R\cap[b]$
+in increasing order, leaving $b$ single if the count is odd.
+For each pair omit the last copy of the smaller letter and the
+first of the larger one. For $d<b$ omit the last $b$ if single.
+Now suppose $d\ge b$. Omit every letter above $b$.
+For odd $d$ omit the last $b$ if single, making an odd terminal
+gap together with those letters. For even $d$ and even $b$
+the extra letters make an even initial gap. For even $d$ and
+odd $b$ omit the first $b$
+together with the extra letters before it, an even gap. Each
+group up to $b$ with an omission keeps a copy. All factors
+in~\eqref{eq:ordinary} are nonzero, proving the proposition.
+\end{proof}
+
+\section{Forcing the exterior chords}\label{sec:tri}
+
+Assume for contradiction that there is a least order $n$ with
+a missing shape other than an even single column. Work either with
+its column heights in the ordinary test or with its row lengths
+in the twisted test. We call these numbers the lengths. In either
+case take one consecutive block of source-target pairs per length
+in a chosen cyclic order. We will also insert smaller diagrams
+inside one such block.
+
+\subsection{The basic triangulation}
+
+Take a triangulation of a polygon on $p\ge3$ blocks in their
+cyclic order. Include all boundary edges. Let $d_i$ be the degree
+of vertex $i$ and $H_i$ its block length. Choose a letter $a_i$
+at each vertex so that the letters of $i$ and all its neighbors
+are distinct and in $[H_i]$. We call $a_i$ the anchor of $i$.
+Let $U_i$ list the unused letters of $[H_i]$ in increasing order,
+and set $u_i=|U_i|$. Use target words
+\begin{equation}\label{eq:anchor}
+                   W_i=U_i\,a_i^{d_i+1}.
+\end{equation}
+The exponent denotes repetition. Every anchor contributes
+one copy at its own vertex and one at each neighbor to the
+required letter counts.
+
+For a matching satisfying all word requirements, join two blocks
+if some chord connects them. This simple graph is noncrossing,
+since contacts between four interleaved blocks would necessarily
+cross. At least $d_i$ different neighbors of $i$ are needed,
+since each block can receive at most one copy of $a_i$.
+A noncrossing graph here has at most $2p-3$ edges, by completion
+to a triangulation. As $\sum_i d_i=4p-6$, all degrees are forced.
+
+The triangulation is determined by these labeled degrees. For
+$p>3$ a leaf of the dual tree of triangles gives an ear of
+degree two. The dual is connected with $p-2$ vertices and $p-3$
+edges. Every triangulation with those degrees therefore has the
+same ear at that vertex and the edge joining its two neighbors.
+Remove the ear and induct from the triangle. Thus the intended
+triangulation is forced, and exactly one anchor copy goes to
+each neighbor and one stays internal.
+
+Read each block clockwise. Contacts form one run per neighbor
+in counterclockwise order, from the previous boundary neighbor
+to the next. This follows by the decreasing partner order.
+Any through target in $U_i$ can only reach the previous neighbor,
+since it precedes all anchor contacts. That neighbor sends only
+one target to $i$, as its own previous neighbor differs from $i$.
+Hence the initial run of $i$ has exactly one source. It begins
+with a source and alternates, so it admits at most one target,
+already occupied by the anchor. All $U_i$ are internal.
+Every contact run now consists of a source and a target.
+These runs glue uniquely across the edges in reverse order.
+They do not cross, since edges of the triangulation do not cross
+and the runs at each vertex follow reverse neighbor order.
+Internal gap fillings combine independently.
+
+In the ordinary test the single internal anchor is first if $u_i$
+is odd and last if $u_i$ is even. More precisely, every other
+location has zero local sum by~\eqref{eq:ordinary}. The absolute
+local factor is $C_{\lceil u_i/2\rceil}$. In the twisted test
+its first, interior and last locations have multiplicities
+\[
+             C_{u_i+2},\qquad 2C_{u_i+1},\qquad C_{u_i+1},
+\]
+respectively. Moving to the next position reverses sign, by the
+sorting rule in Section~\ref{sec:local}. The alternating sum
+starting positive is $C_{u_i+2}-C_{u_i+1}>0$ for either parity
+of $d_i$. These are factors up to a common sign of the whole
+test.
+
+We will use the triangulation whose edges join indices at
+distance one or two in a list. Start with a triangle on the
+first three indices and add each subsequent vertex as an ear
+on the boundary edge of the previous two. We call it the square
+of a path. It can also be attached along a prescribed boundary
+edge by using the endpoints as the first two indices and
+placing the new ears on the outside. Any closed neighborhood
+in this path lies in five consecutive indices, so a period of
+five distinct letters works on the path when they are available.
+
+\subsection{How to insert the remaining lengths}
+
+In the constructions below let $s$ bound the remaining lengths.
+A letter greater than $s$ is called high. Choose a distinguished
+source $Q$ in the host block. Insert the remaining diagram
+immediately before $Q$, starting with a source and ending with
+a target. By minimality and the word test criterion we may choose
+a nonzero test on these lengths, in either orientation, unless
+their shape is a single even column. Its source assignment need
+not use consecutive slots for each group.
+
+For that exception use two intervals, one immediately before $Q$
+and one immediately after it. The latter starts at a target,
+so rotate its last target to the front, preserving the source order.
+In the twisted test the remaining rows are an even number of ones.
+Split them into two odd runs, both of nonzero value $q_j$.
+In the ordinary test there is a single remaining column of even
+height $j$. Put one source on one side and $j-1$ on the other,
+with target letters $1$ on the first and $2,\ldots,j$ on the
+second, in order before rotation. Keep them a single column.
+If the two intervals pair internally, the full wedge restricts to
+the product of the two signs since the letter ranges are ordered.
+The two sums have absolute values $|q_1|,|q_{j-1}|>0$.
+The empty residual needs no insertion.
+
+In every use we show that the inserted sites pair within their
+union and $Q$ receives a high letter. No chord between two
+inserted intervals can then occur, since it would straddle $Q$
+without containing its partner. Conversely all separate fillings
+can be combined, and the coefficient factors up to a fixed sign.
+For the twisted sign one can reorder sources and targets separately
+to put the inserted lists last. Their permutations are then in
+separate blocks, and the rotations and reorderings have fixed signs.
+All word tests of the outside are evaluated after removal of the
+insertions.
+
+\begin{lemma}\label{lem:gap}
+In either list of lengths of a least counterexample, no consecutive
+gap at index $p\ge5$ is at least five. This includes the gap to a
+missing part of value zero.
+\end{lemma}
+\begin{proof}
+Suppose the first $p$ lengths are at least $s+5$, with all others
+at most $s$. Use the square of a path on the first $p$ blocks
+with the periodic letters $s+1,\ldots,s+5$. Choose a host of
+degree four and take $Q$ immediately before its third anchor target.
+Perform the insertions just described.
+
+Count the enlarged host as a single vertex for the graph argument.
+No inserted source can take an anchor, so all degree and anchor
+assignments are forced as before. At least one through anchor
+precedes the insertions and at least two follow, the latter
+contacting distinct neighbors. Thus no inserted through target
+could reach the next boundary neighbor. Every $U_i$ is internal
+by the previous-neighbor argument, which needs only that the
+previous block sends one target to its next neighbor. Every
+nonhost block now sends exactly $d_i$ targets outside and already
+receives $d_i$ from anchors. Equality of through counts precludes
+any extra through target from the insertions.
+
+Look between the two through anchor targets immediately enclosing
+the insertions. There is one through source, with high partner.
+All other host targets there are high anchors. There is one
+more original host source than original host targets in the
+gap. The high contacts account for all those sources, including
+$Q$. Hence the inserted sites pair in their union, giving a
+nonzero coefficient, a contradiction.
+\end{proof}
+
+\section{Bounding the second length}\label{sec:bound}
+
+\begin{proposition}\label{prop:second}
+A least counterexample has $\lambda_2\le9$ and $\lambda'_2\le9$.
+\end{proposition}
+
+In either test suppose the second length is $a\ge10$ and let $q$
+be the last index of this length. If $q\ge6$ then at least five
+lengths equal $a$, a forbidden gap at index $a$ of the other
+list by Lemma~\ref{lem:gap}. Thus $2\le q\le5$. Reserve the
+lengths at most four for insertion, with $s=4$. Call the
+remaining lengths below $a$ the intermediate blocks
+$w_1,\ldots,w_r$. Use consecutive blocks as before, with
+a longest one called $A$ and the next one clockwise called $B$,
+of length $a$.
+
+\subsection{Separation by two doubled letters at each end}
+
+We use the following local argument. The targets of $A$ end
+in two high doubles $xx\,yy$, possibly followed by a tail forced
+internal. Those of $B$ start with two high doubles $vv\,ww$,
+possibly separated by a single high letter. Suppose that for
+every admissible matching, each of the four doubles has one
+copy internal to its own block, the other sent to the opposite
+block $A$ or $B$. Here insertions count as part of $A$.
+Take $Q$ immediately before the first $y$ target. Assume the
+first two through targets in $B$ go to $A$ and are high,
+as will hold in both constructions.
+
+The unique through $x$ and $y$ enclose the insertions.
+Between them, all original targets are high and internal.
+An internal chord cannot straddle a through vertex, so their
+partners are original sources in this gap. Precisely one
+original source in the gap is left over. If an inserted
+target were through, there would be at least two through
+sources there. These include the last two through sources of
+$A$, which pair with the first two through targets of $B$
+by the reverse order of contacts. Both would have to be
+original sources, impossible. To justify the contact order here,
+the two through targets $x,y$ both reach $B$, so every through
+site between them also reaches $B$, and $y$ is the last
+through vertex of $A$. With no extra through target,
+the one through source receives a high letter. This uses
+all the original sources in the gap, including $Q$, giving
+the required isolation.
+
+\subsection{At least three outer blocks}
+
+Suppose $q+r\ge3$. We give the triangulation and the anchor
+letters, then verify the hypotheses of separation. For $A,B$
+delete four different high letters $x,y,v,w$ from \emph{both}
+unused lists, still denoted by $U_A,U_B$, with shortened lengths
+$u_A,u_B$. Use the following modifications of~\eqref{eq:anchor},
+\begin{equation}\label{eq:doubled}
+     W_A=U_A\,a_A^{d_A+1}\,xx\,yy,\qquad
+     W_B=vv\,ww\,U_B\,a_B^{d_B+1}.
+\end{equation}
+All other words remain as before. Letter totals are unchanged.
+
+If $q=2$, use the square of a path indexed by
+$A,B,w_1,\ldots,w_r$, oriented so $B$ immediately follows
+$A$ clockwise. The period is $1,5,2,3,4$ in that indexing,
+and $(x,y,v,w)=(a,6,7,8)$.
+
+If $3\le q\le5$, take a fan with center $A$ on vertices
+$A,v_1,\ldots,v_{q-1}$ in counterclockwise order, with
+$B=v_{q-1}$. Attach the square of a path on $v_1,v_2,w_1,\ldots,w_r$
+outside the edge $v_1v_2$, omitting the attachment if $r=0$.
+Use $a_A=a$ and $(x,y,v,w)=(6,7,8,9)$. The table specifies
+the other anchors, with the path period beginning at $v_1$.
+\[
+\begin{array}{c|c|c}
+ q&v_1,\ldots,v_{q-1}&\text{path period}\\ \hline
+ 3&1,5&1,5,2,3,4\\
+ 4&1,2,5&1,2,3,4,5\\
+ 5&1,2,4,5&1,2,3,5,4
+\end{array}
+\]
+Every closed neighborhood satisfies the color condition.
+Across the attachment $v_1$ sees the additional $a$,
+and $v_2$ sees $a$ and possibly the color of $v_3$, distinct
+from the first four terms of the path period. All four special
+letters are available in both unused lists before deletion.
+
+\paragraph{The first forced chord.}
+Only $A,B$ can receive $a$ if $q=2$. Its double in $A$
+therefore supplies one copy to each. For $q\ge3$ the $q$
+copies of $a$ in $A$ must reach the $q$ fan vertices, one
+each, since no other source can receive it. In both cases
+there is an $A$-to-$B$ chord with target strictly before
+the insertions. Since $B$ immediately follows $A$, this chord
+separates the inserted sites from every other block and the
+earlier part of $A$. In particular no low anchor from those
+positions can reach the insertions. The anchor of $B$ is 5,
+and the anchor of $A$ is high or, when $q=2$, lies entirely
+before the forced chord. Hence no inserted source receives an
+anchor. The degree argument now forces the triangulation and
+one through anchor copy per neighbor. This argument precedes
+any assertion about the destinations of the other doubles.
+
+\paragraph{The remaining through contacts.}
+All through copies of $x,y$ go to $B$ since they follow all
+anchor contacts. Each high double thus contributes one to $B$
+and one internally, since neither the host group nor $B$ can
+receive two, and inserted sources are excluded. In reverse
+order the same holds for $v,w$, giving the first two high
+through targets in $B$. The separation argument applies.
+After removing the insertions, the earlier unused targets
+outside $B$ cannot be through by the previous-neighbor argument.
+Indeed only $A$ sends extra copies to its next neighbor $B$.
+The $d_A+2$ through targets of $A$ are now matched in number
+by incoming anchors and the two extra contacts from $B$.
+Thus $U_B$ sends no additional target to $A$ either.
+This forces the exterior runs as before, with three successive
+source-target pairs in each run on the edge $AB$ and one on
+every other edge.
+
+\paragraph{Evaluation of the doubled blocks.}
+For the ordinary test, in $A$ the internal anchor is forced
+first or last by the parity of $u_A$ in~\eqref{eq:ordinary}.
+In each subsequent double the through target must be its first
+copy for an even preceding gap and its second for an odd one,
+so that the completed gap is even. The final tail has length
+zero or one. In $B$ process the doubles by the same rule, then
+the anchor run. Its internal copy must be first if the preceding
+gap is odd, last otherwise. Only one choice gives a nonzero
+sum and it works.
+
+For the twisted test we give the full two-state calculation.
+A chain of $t$ doubles with one through copy of each, $b$
+internal targets before it and $c$ after it, has local factor
+up to a fixed sign
+\begin{equation}\label{eq:transfer}
+ L_t(b,c)=(C_{b+1},-C_{b+2})\,
+     M^{t-1}\binom{C_{c+1}}{C_c},\qquad
+ M=\begin{pmatrix}2&-5\\1&-2\end{pmatrix},\qquad M^2=-I.
+\end{equation}
+The states are first copy through and second copy through. The
+intermediate target gaps between the through copies have lengths
+$1,2,0,1$ in row order. Thus the Catalan factors give the
+displayed entries, with a minus in the second column for the
+exchange of copies. The initial and final factors follow from
+Section~\ref{sec:local}. The sign convention uses first copy
+through as reference in every double, independently of the
+other choices.
+
+At the end of $A$, the two doubles replace the usual terminal
+$C_c$ after the last through anchor by $L_2(c,0)=-C_c$ for
+$c=0,1$. In $B$ the two doubles followed by $b$ internal targets
+before the first through anchor give
+$(1,-2)M(C_{b+2},C_{b+1})^{\top}=-C_{b+1}$, the negative
+of the old initial factor. Hence the same nonzero absolute
+anchor factors hold with shortened unused lists. This completes
+the construction for at least three outer blocks.
+
+\subsection{Exactly two outer blocks}
+
+Write $H\ge K=a$ for their lengths, $u=H-K$, $t=\lfloor K/2\rfloor$.
+Choose $t$ different letters of $[K]$ to occur doubled in $A$,
+$t$ others doubled in $B$. If $K$ is odd, the remaining letter
+$z$ occurs once in each block. Let $E$ list the $u$ exclusive
+letters $K+1,\ldots,H$ in increasing order. In all placements
+the last two doubles of $A$, first two of $B$, and $z$ if
+present use high letters. This is possible since $K\ge10$.
+Place the first double of $A$, then $E$ and $z$ if present,
+then the remaining doubles. In $B$ put the first double,
+then $z$ if present, then the remaining doubles.
+
+Each of the four high doubles is forced to supply one copy to
+each outer group, and $E$ is internal. Thus the separation
+argument applies. In particular the first two through targets
+of $B$ are high even if $z$ is through.
+After removal of insertions every double supplies one copy to
+each group. The two $z$ targets are either both through or
+both internal.
+
+A through $z$ cannot contribute in either test. In $B$ the
+two choices in the first double leave target gaps $(0,1)$
+or $(1,0)$ before and up to $z$. In the ordinary test both
+involve $D_1=0$. In the twisted test both give $C_1 C_2=2$
+with opposite signs. Thus we need consider only an internal
+$z$, or no $z$.
+
+In the ordinary test each double has a unique viable location
+for its through copy by the parity rule. The terminal gaps have
+length zero or one. This yields a nonzero coefficient.
+
+For the twisted test put $\delta=K\bmod 2$. The first two doubles
+are separated by $b$ internal targets, with $b=u+\delta$ in $A$
+and $b=\delta$ in $B$. Adding $b$ to every intervening gap
+in~\eqref{eq:transfer} replaces the first matrix $M$ by
+\[
+  F_b=\begin{pmatrix} C_{b+2}&-C_{b+3}\\
+                       C_{b+1}&-C_{b+2}\end{pmatrix}.
+\]
+Using $M^2=-I$ and $C_{j+1}/C_j=(4j+2)/(j+2)$, each block
+therefore gives
+\[
+ \left|(1,-2)F_b M^{t-2}\binom11\right|
+   =\frac{C_{b+1}}{(b+3)(b+4)}
+       \begin{cases}
+         6((b+1)^2+1),&t\text{ even},\\
+         2((b-1)^2+5),&t\text{ odd}.
+       \end{cases}
+\]
+Both values are strictly positive. 
+Together with the insertion rule this proves
+Proposition~\ref{prop:second}. \qed
+
+\section{An exact finite calculation}\label{sec:finite}
+
+Let the column heights of a least counterexample be
+$h_1\ge\cdots\ge h_l$. It has at least two columns. For
+$K=h_2$ we have $K\le9$. At most nine columns have height
+at least two since $\lambda_2\le9$. Write $m=\sum_{i\ge2}h_i$.
+By Proposition~\ref{prop:majority}, $h_1\le m$.
+If there are at least $K-1$ ones in the tail $h_2,\ldots,h_l$,
+every sum from zero to $m$ is attainable. Start with the ones
+and add in the other heights at most $K$ successively.
+This contradicts Theorem~\ref{th:reflect}, since
+$\lfloor n/2\rfloor\le m$. So $K\ge2$ and there are at most
+$K-2$ ones.
+
+Here is the complete enumeration in \texttt{simple.cpp}.
+\begin{enumerate}
+\item Choose one through eight weakly decreasing heights from
+$[2,9]$ after the largest. Append zero through $K-2$ ones.
+Try each first height $h_1$ from $K$ to $m$.
+Thus $l\le16$, $m\le8\cdot9+7=79$ and $n\le158$.
+\item Discard a list if $h_i-h_{i+1}\ge5$ at some $i\ge5$
+or some height from five through nine occurs at least five
+times. These are the two versions of Lemma~\ref{lem:gap},
+since a height above nine occurs at most once.
+\item Starting from the attainable sum zero, for each height
+include all shifts of previously attainable sums by this
+height. Discard if $\lfloor n/2\rfloor$ is attainable.
+\end{enumerate}
+There remain 67,820 lists of largest order 128.
+
+\subsection{The trace test}
+
+We compute $T_\lambda=\tr A_\lambda$. The following
+identity makes each test small,
+\begin{equation}\label{eq:trace}
+        T_\lambda=n!\,[x^{n+1}]e^x s_\lambda[p_j=jx].
+\end{equation}
+Indeed, given a noncrossing partition of $[n]$, send each
+source to the target of its cyclic predecessor in its block.
+This gives a noncrossing matching. The consecutive gaps of the
+block of 1 are independent smaller instances, so the construction
+works recursively. The blocks are recovered as cycles. The
+generating series for the partitions, weighted by products of
+$p_j$ for block sizes $j$, satisfies
+\[
+  M(t)=1+\sum_{j\ge1}p_j(tM(t))^j .
+\]
+At $p_j=1$ the series is the Catalan series by the quadratic
+recursion, proving bijectivity. Thus $[s_\lambda t^n]M=T_\lambda$.
+
+For $R(z)=1+\sum_{j\ge1}p_j z^j$ we have $W=tM=tR(W)$.
+The identity
+$[t^{n+1}]W=[z^n]R(z)^{n+1}/(n+1)$ follows by taking
+the residue of $W'(t)t^{-n-1}\,\dd t$ and substituting $z=W$.
+Formal residue is preserved, as follows on monomials by
+differentiation except in degree $-1$, where $W'/W$ has residue one.
+A profile $\mu$ with multiplicities $m_j$ therefore occurs
+$n!/((n+1-\ell(\mu))!\prod m_j!)$ times. Using the character
+formula in Appendix~\ref{sec:rep} proves~\eqref{eq:trace}.
+
+For each prime $P=163,167,173$ compute in $\mathbb F_P$.
+All factorials needed up to $n+1$ are units. Put
+$F(x)=s_\lambda[p_j=jx]$, of degree at most $n<P-1$.
+By the dual Jacobi--Trudi formula,
+\[
+ F(x)=\det(e_{h_i-i+j}(x))_{1\le i,j\le l},
+ \qquad \sum_{j\ge0}e_j(x)z^j=\exp\big(xz/(1+z)\big).
+\]
+Use zero for negative indices. The largest needed index is
+$h_1+l-1\le n$. Differentiate the series to generate
+\[
+ e_0=1,\quad e_1=x,\qquad
+ (j+1)e_{j+1}=(x-2j)e_j-(j-1)e_{j-1}.
+\]
+The sums of nonzero field elements to power $b$ with $|b|<P-1$
+are $-1$ at $b=0$ and zero otherwise. For $b\ne0$ multiply by a
+unit whose $b$th power differs from one, which exists by the
+root bound. Thus
+\begin{equation}\label{eq:fourier}
+  T_\lambda=-n!\sum_{x\in\mathbb F_P^\times}F(x)
+         \sum_{k=0}^n\frac{x^{-k}}{(n+1-k)!}\pmod P.
+\end{equation}
+The program checks inverses by exhaustive multiplication,
+uses row elimination including swaps, and stops on a nonzero
+residue. It uses signed integers of at least 32 bits.
+Products of field representatives are below $256^2$.
+The unnormalized inner sum is below $160\cdot256^2$ and the
+recurrence numerator has absolute value below $2^{19}$.
+The program reduces before the next multiplication.
+\[
+\begin{array}{c|r|r}
+ P&\text{new nonzero traces}&\text{still to check}\\ \hline
+ 163&67{,}409&411\\
+ 167&384&27\\
+ 173&4&23
+\end{array}
+\]
+
+\subsection{The last 23 lists}
+
+A zero trace does not imply a zero operator. For these lists,
+use the ordinary test with consecutive source columns in order
+of decreasing height and target letters $1,\ldots,h_i$ in each
+block. For $(4,4,4)$ only, reverse the target order in the first
+and third blocks.
+
+The integer recursion in \texttt{residual.py} assigns a bit
+to each pair (column, letter) allowed at a source. On an interval
+of the alternating circle cut open at the first source, store
+the sum of signs for each mask of used pairs. The empty interval
+has coefficient 1 at the empty mask. Pair its first site to each
+possible opposite-parity site in turn, requiring the corresponding
+bit to exist. Combine this bit, the inside interval and the
+following interval, using only disjoint masks. Concatenate in
+\emph{source} order, so the bit comes before the inside interval
+if the left endpoint is a source and after it if a target.
+When mask $X$ precedes $Y$, multiply by
+\[
+ (-1)^{\#\{((i,a),(i,b))\in X\times Y:\ a>b\}}.
+\]
+These are precisely the new inversions. Each noncrossing matching
+has a unique first chord and two independent subintervals.
+Induction therefore gives the exact coordinate at the full mask.
+All 23 are nonzero. Their largest order is 34 and their least
+absolute coordinate is 3. The lists and the integers are supplied
+in the two reference tables embedded in \texttt{verify.py}.
+
+This contradicts the existence of a least counterexample and
+proves Theorem~\ref{th:main}. \qed
+
+\paragraph{Reproduction.}
+In the directory of this manuscript use a C++17 compiler and
+Python 3.10 or later with assertions enabled.
+\begin{verbatim}
+clang++ -O3 -std=c++17 simple.cpp -o check
+./check test | python3 -B test.py
+./check > local.log
+python3 -B verify.py
+python3 -B residual.py < local.log
+\end{verbatim}
+The optional test uses all 271 shapes at orders 1 to 12 and a
+separate recursion over matchings and rim hooks. The theorem
+uses only the full enumeration and residual calculation above.
+
+\appendix
+\section{Character and tabloid conventions}\label{sec:rep}
+
+We include details to fix the representation labels and the
+normalizations. Put $z_\mu=\prod_j j^{m_j}m_j!$ for the
+multiplicities in $\mu$. Use inner product
+$\langle p_\mu,p_\nu\rangle=z_\mu\mathbf1_{\mu=\nu}$.
+A class function $\psi$ corresponds to
+$\sum_{\mu\vdash n}\psi(\mu)p_\mu/z_\mu$. This is an isometry
+from the uniform class-function inner product, since a class has
+$n!/z_\mu$ elements by arranging cycles up to rotations and
+permutations of equal-length cycles.
+Use complete functions $h_i$ and elementary functions $e_i$
+with generating series
+\[
+ H(t)=\exp\left(\sum_{j\ge1}p_j t^j/j\right),\qquad
+ E(t)=1/H(-t).
+\]
+Both functions are zero at negative indices. The permutation
+character on words of content $\gamma$ maps to $\prod_i h_{\gamma_i}$,
+since a fixed word assigns whole cycles to each letter. The sign
+twist multiplies $p_j$ by $(-1)^{j-1}$, thus exchanges $h,e$.
+
+The functions $s_\lambda=\det(h_{\lambda_i-i+j})$ are virtual
+characters by expansion. Here are details of their orthonormality.
+Use $L\ge n$ variables in each alphabet. Partial fractions give
+\[
+ h_b(x)=\sum_{j=1}^L \frac{x_j^{b+L-1}}{\prod_{i\ne j}(x_j-x_i)}
+ \quad(b\ge 1-L),
+\]
+where the negative-index case follows by interpolation. Factor
+the Jacobi--Trudi matrix using this formula and divide by the
+same determinant at the empty partition. This gives
+$\det(x_j^{\lambda_i+L-i})/\det(x_j^{L-i})$.
+Expanding the determinant of the geometric series
+$((1-x_i y_j)^{-1})$ by minors gives
+\[
+ \sum_\lambda s_\lambda(x)s_\lambda(y)
+   =\prod_{i,j}(1-x_i y_j)^{-1}
+   =\sum_\mu p_\mu(x)p_\mu(y)/z_\mu .
+\]
+For the middle evaluation clear denominators in the determinant.
+The numerator is alternating in each alphabet with degree at
+most $L-1$ in each variable, hence a constant times the two
+Vandermondes. The lowest total degree gives constant one.
+In degree $n$ the power-sum products are independent, by expansion
+into monomial symmetric functions ordered by merging parts.
+Comparing the square change-of-basis matrices proves orthonormality.
+
+For a finite group, averaging an inner product permits orthogonal
+decomposition. Averaging the action on maps between representations
+projects onto intertwiners, with trace the character inner product.
+Between complex irreducibles this space has dimension zero or one,
+by kernel and image and by subtracting an eigenvalue from an
+endomorphism. Thus a virtual character of norm one is irreducible
+up to sign. Its sign here is positive since
+\[
+ n![p_1^n]s_\lambda=n!\frac{\prod_{i<j}(b_i-b_j)}{\prod_i b_i!}>0,
+ \qquad b_i=\lambda_i+L-i .
+\]
+Set $p_j=0$ for $j>1$ and multiply rows by $b_i!$ to get the
+Vandermonde determinant of falling factorials. These characters
+exhaust the classes in dimension, so
+$p_\mu=\sum_\lambda\chi^\lambda(\mu)s_\lambda$.
+
+For the dual determinant, use $L$ rows and $l=\lambda_1$ columns
+of the diagram. In the upper unitriangular matrix
+$(h_{j-i})$ on indices $1-l,\ldots,L$, take rows $i-\lambda_i$
+for $1\le i\le L$ and columns $1,\ldots,L$.
+The missing rows are $1-j+\lambda'_j$ for $1\le j\le l$.
+Indeed the two lists cannot meet by considering whether $(i,j)$
+is in the diagram, and their sizes add to $l+L$.
+The inverse matrix has entries $(-1)^{j-i}e_{j-i}$.
+Taking the complementary minor of the inverse gives the same
+determinant with the complementary-minor sign, as follows by
+block elimination and then polynomial continuation.
+The entry signs cancel that sign. Reverse both orders and
+transpose to obtain $\det(e_{\lambda'_i-i+j})$. Thus sign twist
+conjugates the character label.
+
+Finally, in the complete-function expansion of $s_\lambda$ the
+identity permutation contributes $\prod h_{\lambda_i}$.
+Every other nonzero term has sorted parts strictly dominating
+$\lambda$, meaning larger or equal prefix sums with at least
+one strict. Indeed the first $k$ unsorted row indices
+$\lambda_i-i+\pi(i)$ have sum at least $\sum_{i\le k}\lambda_i$,
+with equality at every $k$ only for the identity. Inverting this
+unitriangular change shows that the word space contains
+$\chi^\lambda$ once and otherwise only strictly dominating
+labels. The column-alternated vector is nonzero and transforms
+by sign under the product of column groups. Its orbit span is
+a quotient of the sign twist of the word module of content
+$\lambda'$, by mapping the corresponding signed cosets to its
+translates. All labels in that quotient are dominated by
+$\lambda$, since conjugation reverses dominance. For the latter
+fact use
+$\sum_{j\le k}\lambda'_j=n-\max_b\sum_{i\le b}(\lambda_i-k)$.
+The orbit span is therefore precisely the unique irreducible
+copy of label $\lambda$. Its spanning vectors are real, so
+this copy has a real form as required.
+
+\begin{thebibliography}{2}
+\bibitem{stanley} R.~P.~Stanley,
+\href{https://mathoverflow.net/questions/479341/some-questions-related-to-meanders}
+{Some questions related to meanders}, MathOverflow 479341, 2024.
+\bibitem{site} \href{https://lefttosolve.com/p/mo-479341}
+{Some questions related to meanders}, Left to Solve, MO 479341.
+See the \href{https://lefttosolve.com/p/mo-479341/agent.txt}
+{discussion of the Gram proof}.
+\end{thebibliography}
+\end{document}
+

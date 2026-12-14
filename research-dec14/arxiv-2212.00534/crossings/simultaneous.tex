@@ -1,0 +1,121 @@
+% Intended after the proof of the central-path lemma in crossing-dynamics/main.tex.
+\section{Simultaneous crossings at arbitrary scales}\label{sec:simultaneous}
+
+\begin{theorem}\label{th:simultaneous}
+Fix integers $k,r\ge1$ and $0<\theta\le1$. For any deterministic pairs
+of intervals of sites $J_i\subseteq I_i$ with
+$|J_i|\ge\max(r,\theta|I_i|)$, $1\le i\le k$, there is probability at
+least $c(k,r,\theta)>0$ that every $I_i$ has at least $r$ distinct
+black paths from upper left to lower right using only sites in $J_i$.
+The intervals can overlap arbitrarily, with no restriction on the ratios
+of their lengths. All these witnesses work also for every intermediate
+interval between $J_i$ and $I_i$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:central} and the two independent uniform cuts, there are
+$\eta,\rho>0$ and $m_*$ such that any odd interval of $m\ge m_*$ sites
+has probability at least $\rho$ of a black crossing in the required
+direction with the following additional property. The upper endpoint
+has rank at least $\eta\sqrt m$ from the left among the exposed upper
+sites, and the lower endpoint has rank at least $\eta\sqrt m$ from
+the right among the exposed lower sites. In fact fix one of the two
+central paths before drawing the cuts, and require the upper cut after
+its upper endpoint and the lower cut before its lower endpoint. Decrease $\eta$ and increase $m_*$
+so that the same property is automatic when all signs are favorable,
+by taking the middle site. A favorable sign means an upper minus or a
+lower plus.
+
+For $L_i=|I_i|$ change the measure on the union of the intervals, keeping
+all signs independent. At site $x$ give each favorable sign probability
+$(1+\mu_x)/2$, where
+\[
+ \mu_x=\min\!\left(1,\max_{i:x\in I_i}\frac{C}{\sqrt{L_i}}\right).
+\]
+Take $\mu_x=0$ off the union and denote this measure by $Q$. We choose
+first a large constant $R$ and then a much larger $C$ depending only
+on the stated parameters. Intervals with $L_i\le C^2$ already have
+the required paths, one at every site of $J_i$.
+
+Fix one of the remaining intervals and abbreviate $L=L_i$,
+$\mu=C/\sqrt L<1$. Use disjoint trial blocks of the smallest odd length
+$m\ge R^2/\mu^2$ within $J_i$. Take $R^2\ge\max(2,m_*)$, so
+$m\le 2R^2/\mu^2$. Avoid every interval $I_j$ of length less than
+$\theta L/(4k)$. The deleted length is at most $\theta L/4$, leaving
+at most $k+1$ pieces, so the number of blocks available is at least
+\[
+        \frac{3\theta C^2}{8R^2}-(k+1).
+\]
+Throughout these blocks $\mu_x\le D\mu$ with $D=\sqrt{4k/\theta}$.
+
+Each trial has probability at least $s=s(k,\theta,R)>0$ under $Q$ of
+the local crossing with the stated endpoint ranks. To see this, if
+$D\mu\le1/2$, the second moment under $Q$ of the fair-law density on
+the block is
+\[
+       \prod_{x\text{ in block}}(1-\mu_x^2)^{-2}
+          \le \exp(4mD^2\mu^2)\le\exp(8D^2R^2).
+\]
+Cauchy--Schwarz gives the lower bound $\rho^2\exp(-8D^2R^2)$.
+If $D\mu>1/2$, then $m\le 8D^2 R^2$ and the all-favorable choice
+has probability at least $4^{-m}$. These bounds do not involve $C$.
+
+For such a trial the outstanding upper openings preceding the block in
+$I_i$ are the maximum of the suffix sums of the preceding upper signs.
+The outstanding lower closings following the block have the analogous
+formula for the negated lower signs read in the other direction.
+For each of these walks the increments $X$ have mean at most $-\mu$,
+so $\E_Q e^{\mu X}\le e^{-\mu^2/2}$ by the bounded-increment exponential
+estimate. Equivalently, the second derivative of the logarithm of the
+moment generating function is a tilted variance at most one. Stopping
+the exponential supermartingale at the first hit gives a probability
+at most $e^{-\mu\eta\sqrt m}\le e^{-\eta R}$ that either specified
+maximum, considered individually, reaches $\eta\sqrt m$.
+If both are smaller, the two endpoints survive in $I_i$ by their ranks.
+This protection uses only signs outside the block, hence is independent
+of its own success.
+
+Let $X_i$ count local successes and $Y_i$ count successes lacking the
+protection. Writing $u_i=\E_Q X_i$, independence of the blocks gives
+$\operatorname{Var}_Q X_i\le u_i$ and the preceding estimates give
+$\E_Q Y_i\le2e^{-\eta R}u_i$. Thus
+\[
+ Q(X_i<u_i/2)\le 4/u_i,\qquad
+ Q(Y_i\ge u_i/4)\le 8e^{-\eta R}.
+\]
+No independence between different protection tests is required.
+Choose $R$ so the second bound is at most $1/(4k)$, then $C$ so that
+$s(3\theta C^2/(8R^2)-(k+1))\ge\max(4r,16k)$.
+The successful protected paths are distinct, since their blocks are
+disjoint. A union bound gives the claimed simultaneous event with
+$Q$-probability at least $1/2$.
+
+Finally $\sum_x\mu_x^2\le kC^2$, even with arbitrary overlaps, and
+\[
+ \E\!\left[\left(\frac{dQ}{d\Prob}\right)^2\right]
+    =\prod_x(1+\mu_x^2)^2\le e^{2kC^2}.
+\]
+Cauchy--Schwarz gives the fair-law probability at least
+$e^{-2kC^2}/4$. Restriction to an intermediate interval preserves all
+internal chords of each witness and both directions of exit.
+\end{proof}
+
+\paragraph{A multiplicative inequality.}
+For any $k$ proper boxes of length at least three, the probability of
+all their top-to-bottom orange crossings, under either convention, is
+at least $c_k=c(k,3,1)$. Indeed three parallel black paths give common
+regions of both colors between them, away from both corners. To see
+this in the dual tree, the common edges of the two opposite sides are
+ordered by the disjoint crossing arcs in the disk. Consecutive arcs
+share the region between them incident to both sides, and the two
+internal common regions from three consecutive arcs are of opposite
+colors. By interchanging the rows, all the orange crossings also fail
+with probability at least $c_k$.
+Consequently for any two nonnegative increasing functions $F,G$ of these
+indicators,
+\[
+                  \E[FG]\ge c_k\,\E[F]\E[G],
+\]
+since both functions attain their maxima at the all-one configuration.
+The constant depends only on the number of boxes. This is weaker than
+positive association with constant one.

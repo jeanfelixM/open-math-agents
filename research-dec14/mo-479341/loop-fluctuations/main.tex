@@ -1,0 +1,994 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[2]{\left\lVert#1\right\rVert_{#2}}
+\newcommand{\up}{\mathrm U}
+\newcommand{\dn}{\mathrm D}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\osc}{osc}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Gaussian fluctuations of the loops of a uniform meandric system}}
+\title{Gaussian fluctuations of the loops of a\\uniform meandric system}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let two independent uniform noncrossing perfect matchings of \(2n\)
+labeled sites form an alternating system of loops. We prove a local
+central limit theorem with positive linear variance for the total
+number of loops. We also obtain joint local limits for prescribed
+shapes, for counts by support size with arbitrary spacings, and for
+the total together with these counts. The random polynomial whose
+coefficients count loops by size has a Gaussian limit after centering
+and scaling, in the uniform norm on the closed unit disk.
+The main step is to compensate for the missing incidences of a pair
+of finite sign words. Their number fluctuates on the central limit
+scale. The compensation uses a path estimate obtained by cutting the
+stationary infinite noodle. This manuscript gives mathematical proofs.
+Only the underlying whole-line finiteness theorem has a Lean proof
+in the companion work.
+\end{abstract}
+
+\section{Results}
+
+Let \(A_n\) consist of the \(\Cat_n=\binom{2n}{n}/(n+1)\)
+noncrossing perfect matchings of \(1,\ldots,2n\). Take
+\(U,V\) independently uniform in \(A_n\). Retain the two colors
+and all parallel edges. A loop is a component of this union. There
+are no horizontal edges. Write \(T_n\) for the number of loops,
+\(X_{n,k}\) for the number on \(2k\) sites and
+\(D_n(z)=\sum_{k\ge1}X_{n,k}z^k\).
+
+On \(\Z\) take two independent rows of independent fair signs.
+Pair each opening \(+1\) to its first subsequent inclusive sum
+zero, with inverse pairing for a closing \(-1\). This gives two
+perfect matchings almost surely, by walk recurrence in both
+directions. By the stationary finiteness theorem~\cite[Theorem 1]{noodle}
+all components are almost surely finite. Write
+\[
+ P_k=\Prb\big(|C(0)|=2k\big),\qquad
+ A(z)=\sum_{k\ge1}\frac{P_k}{k}z^k,\qquad \kappa=A(1)
+\]
+for the stationary law at a site, a series and the limiting mean
+number of loops per pair of sites. In particular \(\sum_kP_k=1\)
+and \(A'(1)=1\) from inside the disk.
+
+\begin{theorem}\label{th:total}
+There is a constant \(b>0\) such that
+\[
+ \E T_n=\kappa n+o(\sqrt n),\quad
+ \Var T_n\sim b^2n,\quad
+ \frac{T_n-\kappa n}{\sqrt n}\ \Longrightarrow\ \N(0,b^2).
+\]
+The convergence holds in every fixed moment. Uniformly in
+\(j\in\Z\),
+\[
+ \sqrt n\,\Prb(T_n=j)
+ =\frac{1}{\sqrt{2\pi}\,b}
+        \exp\left(-\frac{(j-\kappa n)^2}{2b^2 n}\right)
+   +O(n^{-1/20000}).
+\]
+\end{theorem}
+
+This proves the Gaussian behavior suggested in
+Kargin~\cite[Section 2.1]{Kargin} and asked for by
+Janson--Th\'evenin~\cite[Section 5, question 3]{JT}.
+F\'eray--Th\'evenin~\cite[Theorem 1 and (6)]{FT} give the law of
+large numbers and the formula for \(\kappa\). Our proof identifies
+the same constant directly. We characterize \(b^2\) by a converging
+sequence of corrected finite-word variances, without a numerical
+evaluation.
+
+Here are two other versions. A \emph{linear shape} specifies both
+rows of a connected component, retaining every distance between
+successive support sites in linear order, up to translation.
+Its half-length is half the length of its base interval, endpoints
+included. A \emph{cyclic type} is a realizable connected pair of row-labeled
+matchings on a cyclically ordered support, modulo simultaneous
+rotations. It retains orientation and forgets spacings. In particular a common chord
+has half-support size one whatever its half-length.
+
+\begin{theorem}\label{th:joint}
+Fix finitely many distinct positive integers \(k\) and count
+components of each half-support size \(k\). One may replace the
+size list by a finite list of distinct cyclic types. In either
+case one may also include the counts of any finite list of
+distinct realizable linear shapes, and the total. Alternatively,
+one may count distinct fixed half-lengths in place of the shapes.
+
+For any such nonempty vector \(W_n\) of dimension \(d\), there
+is a positive definite matrix \(\Sigma\) with
+\[
+ \frac{W_n-n a}{\sqrt n}\ \Longrightarrow\ \N(0,\Sigma)
+ \quad\text{in law and all fixed joint moments}.
+\]
+Here \(a\) has entry \(2\E[\one_{\{C(0)\text{ qualifies}\}}/|C(0)|]\)
+for each count, using one for the indicator of the total.
+Writing \(\phi_\Sigma\) for the centered normal density,
+\[
+ \sup_{j\in\Z^d}
+ \left| n^{d/2}\Prb(W_n=j)
+       -\phi_\Sigma\big((j-na)/\sqrt n\big)\right|
+                  =O(n^{-1/20000}).
+\]
+\end{theorem}
+
+In particular the first two extensions posed in
+\cite[Section 5]{JT} hold, including components on just two
+support sites at all separations. We use fixed-order moments
+and a characteristic function argument. We make no assertion
+about growing orders of mixed factorial moments.
+
+\begin{theorem}\label{th:analytic}
+As random continuous functions on \(\{z:|z|\le1\}\) with the
+uniform norm,
+\[
+       \frac{D_n(z)-nA(z)}{\sqrt n}\ \Longrightarrow\
+       \sum_{k\ge1}G_k z^k .
+\]
+The real centered jointly Gaussian coefficients have the
+covariances of Theorem~\ref{th:joint}. The series taken in dyadic
+blocks converges almost surely uniformly and in \(L^p\) of
+the uniform norm for every fixed \(p<\infty\).
+\end{theorem}
+
+\subsection{The sum of entries in the meander matrix}
+
+Consider Stanley's refined meander matrix~\cite{Stanley} and put
+\[
+  W_n(\mathbf p)=\Cat_n^{-2}\sum_{u,v\in A_n}
+        (\mathcal H_{2n})_{u,v}
+      =\E\prod_{k=1}^n p_k^{X_{n,k}} .
+\]
+Here and below the argument \(\mathbf p\) distinguishes the
+polynomial from a vector of counts. On a loop of \(2k\) sites,
+\(uv\) moves two steps in one direction on alternate sites and two
+steps in the opposite direction on the rest. There are exactly two
+permutation cycles of length \(k\), including the case \(k=1\).
+This proves the equality and fixes the normalization.
+Theorem~\ref{th:total} is a uniform coefficient estimate for
+\([q^j] W_n(q,q,\ldots)\). Theorem~\ref{th:joint} gives the
+multivariate version by retaining selected variables and setting
+the others to \(1\), or by replacing \(p_k\) by \(q p_k\) first
+to retain the total. For real \(t\), \(|z|\le1\), the specialization
+\[
+  e^{-it\sqrt n\,\Re A(z)}
+  W_n\big(p_k=\exp(it\,\Re(z^k)/\sqrt n)\big)
+\]
+tends to the characteristic function at \(t\) of
+\(\sum_k G_k\Re(z^k)\). The same holds for any fixed real linear
+combination of real and imaginary parts at several points.
+These are statements about the sum of entries. The question
+about irreducible factors of the determinant is separate.
+
+\subsection{A class of weights}
+
+Fix an integer \(L\ge1\). On a finite loop retain the row-labeled cyclic type
+and also the successive distances in cyclic order, replacing any
+distance \(d\) by \(\min(d,L)\). Distances count steps from site to
+site. On a linear interval or on \(\Z\) use \(L\) itself for the
+last-to-first distance. Identify simultaneous cyclic rotations.
+Let \(w\) be a bounded real function of these data. Denote by
+\(T_n(w)\) the sum of the weights on the circle, and put
+\[
+      \mu_w=\E\big[w(C(0))/|C(0)|\big].
+\]
+The case \(L=1\) covers arbitrary bounded weights of the cyclic
+type, including \(w=1\). We use constants uniform in
+\(\|w\|_\infty\le1\) at fixed \(L\), unless stated otherwise.
+Dependence on a fixed number of coordinates or a fixed moment is
+also allowed. Write
+\[
+                   \delta=1/1000 .
+\]
+
+A linear shape of base length smaller than \(L\) is recognized by
+requiring the corresponding ordered data with all its internal
+distances unchanged and its exterior gap clipped to \(L\).
+For \(2n\ge 2L\), this counts exactly its circular occurrences.
+The distinguished gap is unique. At the labeling cut at most
+\(L\) such occurrences wrap around the circle, since their initial
+sites lie among the last \(L\) sites. Thus the usual linear count
+differs by \(O_L(1)\). We will handle the full lattice for the
+linear count directly, since bounded errors alone do not preserve
+a local limit.
+
+\section{Cutting the stationary model}
+
+The stationary inputs are Theorem 1 of~\cite{noodle} and
+Lemma 4 and the reach estimate in Section 3 of~\cite{tails}.
+We state the particular bounds needed. For a fixed interval of
+\(B\ge2\) sites and \(t\ge2\), the probability of either of
+the following events is at most \(CB^{5/2}/\sqrt t\).
+\begin{enumerate}[nosep]
+ \item The interval meets two different loops of at least \(t\)
+ sites each.
+ \item Two sites of the interval on one loop have undirected
+ loop distance at least \(t\).
+\end{enumerate}
+Also, starting from a specified site, the probability of reaching
+spatial distance \(R\) in at most \(t\) alternating steps in
+either direction is at most \(Ct^{3/2}/\sqrt R\). These estimates
+are for the unconditioned independent two-row law on all integers.
+Only a single specified sign is conditioned on below, at probability
+cost two. The logarithmic tail theorem in~\cite{tails} is not needed.
+
+\subsection{A line with exposed sites}
+
+Fix one row \(r\in\{\up,\dn\}\). Cut between 0 and 1 and
+condition on an opening at 0 in row \(r\). Remove all edges
+of that row straddling this cut, marking their endpoints.
+Forget the signs of this row at the marks. The other row keeps
+its full matching.
+
+Read outwards from the cut, reversing order and negating signs
+on the left. The successive strict negative records on both
+sides are exactly the exposed sites. Indeed the first step to
+level \(-i\) on the right closes the opening corresponding to
+the first such step on the left. This follows by the first-return
+rule, or by reducing the two words separately and pairing the
+unmatched signs nearest the cut first. On the left the first
+record is at 0. Between successive marks in spatial order, the
+intervening row word is an independent random Dyck word. The law
+of each particular Dyck word of length \(2j\) is \(2^{-2j-1}\).
+In fact the walk runs until its next descent by one level, so we
+specify just that word and the final descending step. The walk
+descends eventually, and the unused increments are independent
+by conditioning on the time and prefix, then summing over
+all finite values of the stopping time. Reversal with negation preserves the Dyck law. The other
+row is still independent and fair, also at the marks.
+
+Consequently this is a two-sided sequence of independent
+identically distributed pieces in \emph{mark index}, where a
+piece consists of the gap followed by its ending mark, with the
+other row's signs included. Mark zero is at the origin. Put the
+chosen row's edges inside the gaps and leave the marks exposed.
+The description is an equality of marked graphs. The original
+chosen-row signs at the marks cannot be retained in that equality.
+Rerooting by one mark preserves the piece law even though the
+mean physical gap is infinite.
+
+Each mark now has degree one. Almost surely it starts a finite
+path to a different mark, by finiteness of the original cycles.
+Let \(P\) denote this path at the root, \(|P|\) its number
+of edges, and \(\rad P\) the largest absolute displacement of
+its sites from the root.
+
+\begin{lemma}\label{lem:boundary}
+For \(t,R\ge1\),
+\[
+ \Prb(|P|\ge t)\le C t^{-1/22},\qquad
+ \Prb(\rad P\ge R)\le C R^{-1/88}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(B=\lceil t^{2/11}\rceil\), \(m=\lfloor t^{1/22}\rfloor\)
+and take \(t\) large. The first \(m\) marks starting with zero and
+continuing to the right fit in \(0,\ldots,B-1\) except with
+probability \(O(m/\sqrt B)\). The right walk has to descend to
+\(-(m-1)\) by time \(B-1\). Reflection at that level bounds the
+exception by the mass of \(O(m)\) endpoint values, each
+\(O(1/\sqrt B)\) by the central binomial estimate.
+
+On the good event of the two interval estimates, at most two
+marks there start paths of length at least \(t\). All such starts
+are on one original loop. Give it either orientation. Two such
+starts in the same orientation would be at directed distance at
+least \(t\) from one another in both directions. Neither path
+can meet any other mark before its endpoint. This contradicts
+the undirected distance bound. There are only two orientations.
+
+Taking the expected fraction among the \(m\) marks and using
+index stationarity now gives
+\[
+ \Prb(|P|\ge t)\le 2/m+C(m/\sqrt B+B^{5/2}/\sqrt t)
+                       \le C t^{-1/22}.
+\]
+With \(t=\lceil R^{1/4}\rceil\), a path of smaller length that
+reaches distance \(R\) is covered by the reach estimate for the
+original loop. Its contribution is \(O(R^{-1/8})\). The first
+bound contributes \(O(R^{-1/88})\).
+\end{proof}
+
+\subsection{The cost per new edge}
+
+Take two independent copies of the exposed line for row \(r\).
+Join the two marks of index \(i\) by a new edge of row \(r\)
+for every \(i\in\Z\). Call the lines left and right. In cyclic
+order read the left one in decreasing order, the right one in
+increasing order. For a finite loop containing joining edges,
+use its physical distances within either line and \(L\) at
+each of the two transitions between lines in this order.
+
+Let \(F_i\) be the weight of the component of joining edge \(i\)
+divided by its number of joining edges, or zero on an infinite
+component. Set \(c_r=\E F_0\). This is a stationary construction
+in record index. We do not need to decide whether there are
+infinite components after joining the two lines.
+
+Start along joining edge \(i\) from left to right, following
+the onward edge until closing or seeing \(K\) distinct joining
+edges. If the cutoff is reached, count the test as a cutoff
+even in case of a tie. Use only marks from \(i-J\) through
+\(i+J\) and their intervening gaps on both lines. Follow an
+internal edge only if both endpoints and its first-return
+certificate lie there, and an explicit joining edge only if
+available there. Report failure if a necessary incidence is
+unavailable. On a certified closure before the cutoff set
+\(\widehat F_i=F_i\), and set \(\widehat F_i=0\) in all other
+cases. Write \(D_i\) for the failure indicator.
+
+\begin{lemma}\label{lem:test}
+If \(J\ge4K(R+1)+4\), then
+\[
+ p:=\E D_i\le CK R^{-1/88},\qquad
+       |\E\widehat F_i-c_r|\le p+1/K .
+\]
+For \(U_i=\widehat F_i\) or \(D_i\), \(H\ge 2J+3\), and
+every fixed \(a\ge 2\),
+\begin{equation}\label{eq:max}
+ \norm{\max_{k\le H}\left|\sum_{i=1}^k(U_i-\E U_i)\right|}{a}
+ \le C_a\sqrt{H(J+1)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The path partners on either exposed line are covariant
+bijections of the mark indices. Rerooting the pair of lines at
+the image of 0 by any such bijection \(D\) preserves the law.
+Indeed with \(\tau_j\) denoting rerooting at \(j\), stationarity
+and covariance give, for bounded \(f\),
+\[
+ \E f(\tau_{D(0)}\omega)
+  =\sum_j \E[f(\omega)\one_{\{D(-j)=0\}}]=\E f(\omega).
+\]
+Continue around a closed loop repeatedly for this argument.
+The start of the \(l\)-th intervening path is selected by a
+fixed composition of the two bijections. Thus for every
+deterministic \(l\) its radius obeys Lemma~\ref{lem:boundary}.
+This argument avoids conditioning on having survived \(l\)
+tests. If the first \(K\) radii are at most \(R\), mark-index
+displacements total at most \(KR\), as distinct marks occupy
+distinct sites. The intervening visits and the intervals needed
+to certify all traversed edges fit in the stated windows.
+The union bound proves the failure estimate. A successful cutoff
+has \(|F_i|\le1/K\), which proves the mean estimate.
+
+Both tests depend on piece indices within \(J+1\) of \(i\).
+Partition indices into residue classes modulo \(2J+3\).
+Within a class the variables are independent. For \(l\) independent
+centered variables bounded by two, the maximum absolute partial
+sum has \(a\)-norm \(O_a(\sqrt l)\). For completeness, convexity
+bounds the individual exponential moments by
+\(\cosh(2u)\le e^{2u^2}\). On the event of ever reaching \(x>0\),
+conditioning at the first such time gives expected final
+exponential at least \(e^{ux}\) for \(u>0\) by independence
+and Jensen's inequality. Optimizing \(u\) and using both signs
+gives tail \(2e^{-x^2/(8l)}\). Integrate and sum the norms over
+the residue classes to obtain~\eqref{eq:max}.
+\end{proof}
+
+\section{Compensation at block boundaries}
+
+In two unconditioned independent sign words of length \(N\) keep
+all first-return pairs internal to the words. These are precisely
+the restricted whole-line edges with both endpoints inside, since
+each return is decided on its endpoint interval. Let \(Y_N\) be
+the sum of \(w\) on the closed components, with the linear exterior
+gap convention. Let \(B_N^r\) be the number of unpaired incidences
+in row \(r\), and put
+\begin{equation}\label{eq:Z}
+            Z_N=Y_N+\tfrac12\sum_r c_r B_N^r .
+\end{equation}
+We use a superscript or a subscript interval to specify which
+signs define a statistic. In either row, with partial sums \(S_i\)
+and \(S_0=0\), the unmatched symbols in order are
+\(-\min_i S_i\) closings and \(S_N-\min_i S_i\) openings.
+Thus \(\norm{B_N^r}{a}\le C_a\sqrt N\) by the random walk maximum
+bound, also proved by the exponential argument above.
+
+\begin{proposition}\label{prop:comp}
+The following estimates hold for each fixed \(2\le a<\infty\).
+\begin{enumerate}[label=(\roman*)]
+\item On splitting an unconditioned word pair into consecutive
+nonempty blocks \(I_1,I_2\),
+\[
+ \norm{Z_N-Z_{I_1}-Z_{I_2}}a\le C_{a,L}N^{1/2-\delta}.
+\]
+\item Let \(N=2n\) and condition both words independently to
+have sum zero. Complete the matchings on the circle. For a
+fixed number \(v\ge2\) of deterministic consecutive blocks
+partitioning the circle, each of whose complements has at least
+\(L\) sites,
+\[
+ \norm{T_n(w)-\sum_{j=1}^v Z_{I_j}}a
+                       \le C_{a,L,v}N^{1/2-\delta}.
+\]
+Here the block statistics are evaluated on the conditioned
+restrictions, without any claim of independence.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every loop closed already in one block keeps its weight, including
+the clipped gap outside the block. The assumption on circular
+complements guarantees this for the circle as well. Split each
+newly closed loop's weight equally among \emph{all} new edges
+on it, counting both rows. A new edge on a path still open has
+score zero. If \(k_r\) new edges of row \(r\) are added, exactly
+\(2k_r\) missing incidences of this row disappear. We must show
+that the sum of the actual scores of the new edges of this row
+differs from \(c_r k_r\) by \(O(N^{1/2-\delta})\) in the stated
+norm.
+
+Use throughout
+\[
+ K=\lceil N^\delta\rceil,\quad R=\lceil N^{1/4}\rceil,\quad
+ J=4K(R+1)+4,\quad H=\lceil N^{2/3}\rceil,\quad
+ D=J+L+3 .
+\]
+In particular \(p+1/K=O(N^{-\delta})\) by Lemma~\ref{lem:test},
+since \(1/352>2\delta\). It suffices to treat large \(N\).
+
+\paragraph{The linear split.}
+Read outwards from the cut, reversing order and negating
+\emph{both} rows on the left. New edges of the chosen row are
+the paired records in a prefix of length \(k=k_r\), the smaller
+of the available counts. Extend the outward signs independently.
+The pieces through the first records have the usual piece law
+as well. Extend in record index in the other direction with
+independent pieces to obtain the auxiliary law.
+
+Discard the first and last \(D\) indices of the paired prefix.
+A successful test in the remainder that closes before \(K\)
+certifies the actual loop with exactly those new edges.
+Indeed all certified internal edges lie in one block, and all
+joining edges used are genuine new edges. No other incidence
+can belong to a component already certified of degree two.
+Cyclic order is preserved by undoing the left reflection.
+Between the two flanks at the cut there are at least \(L\)
+unused record positions, so the distance there clips to \(L\),
+as does the exterior gap. Thus also the weights agree. A
+successful cutoff implies at least \(K\) distinct new edges in
+the actual component. Its actual score differs from zero by at
+most \(1/K\). A failed test costs at most one regardless of
+the actual outcome.
+
+If \(k\le H\), an upper bound on the absolute discrepancy is
+\[
+ CD+2k(p+1/K)+
+ 2\!\!\sum_{U=\widehat F,D_\bullet}\ 
+    \max_{u\le H}\left|\sum_{i=1}^{u}(U_i-\E U_i)\right|,
+\]
+where the two sequences in the outer sum are the truncated
+scores and the failure indicators. This follows by adding the failure
+indicators and centering their sum as well as that of the
+truncated scores. The maxima allow arbitrary dependence of \(k\)
+on the tests. We have \(\norm{k}{a}\le C_a\sqrt N\), and
+\[
+     \norm{k\one_{\{k>H\}}}{a}
+       \le \norm{k}{4a}^4/H^3=O_a(1).
+\]
+On that exceptional event the crude bound \(2k\) suffices.
+The resulting norm is bounded by
+\[
+ C_{a,L}\left(D+\sqrt{H(J+1)}
+                   +\sqrt N(p+1/K)+1\right)
+                    =O_{a,L}(N^{1/2-\delta}),
+\]
+proving (i).
+
+\paragraph{The circle.}
+A uniform bridge word induces a uniform matching by forward
+first return on the circle. Cutting at any minimum gives a
+Dyck word. Conversely a matching partitions the disk by its
+\(n\) chords into \(n+1\) regions, each with a boundary gap.
+Choosing a gap and orienting every chord by order after that
+gap gives a Dyck word at the gap and hence a bridge at the
+original labeling. Two gaps give the same orientations if and
+only if no chord separates them, exactly when in the same region.
+Thus the fiber size is \(n+1\), without any quotient by symmetry.
+The two rows are independent, proving the required sampling law.
+
+For row \(r\) assign a new edge to the cut immediately following
+the block of its opening. Each opening remaining unmatched in
+that block gives such an edge. At this cut the \(b\) residual
+openings of the block are the first \(b\) backward records.
+Their partners are precisely the first \(b\) forward records
+in order. Indeed if \(s\) is the height at the cut, the
+\(i\)-th of these openings starts at the last pre-cut visit to
+height \(s-i\) and closes at the next visit to that height
+on the periodic lift of the walk. The number \(b\) is \(s\)
+minus the minimum in the preceding block, so both directions
+reach the required levels by a global minimum. This includes an
+edge going back into its own block through the other end. Even
+an edge passing several cuts is assigned once.
+
+For a fixed circular interval of \(N-l\) sites, \(l\ge1\),
+the two-row bridge law on this interval has density at most
+\(CN/l\) relative to independent signs. In each row divide
+the probability of the required remaining sum, at most
+\(C/\sqrt l\), by the return probability, at least \(c/\sqrt N\).
+Applying this to two half intervals bounds all fixed norms of
+the full oscillation by \(C_a\sqrt N\), hence the same is true
+of \(b\).
+
+Fix one of the cuts. Partition the circle starting there into
+\(q=\max(3,\lceil N^{1/100}\rceil)\) deterministic cells of
+almost equal lengths. Delete a cell whose closure contains a
+global minimum in row \(r\). The two retained flanks run from
+the cut to the deleted cell in the two directions and have
+disjoint sites. Let \(k\) be the largest prefix up to \(b\)
+available on both retained flanks. Both terminal heights of the
+flanks are within the deleted cell's oscillation of the minimum.
+Thus
+\[
+  0\le b-k\le\Omega:=\max_{\text{cells}}\osc S,\qquad
+  \norm{\Omega}{a}\le\norm{\Omega}{4a}
+       \le C_a\sqrt N\,q^{-1/2+1/(4a)} .
+\]
+This covers even an empty flank. For the norm use the bounded
+density on each individual cell and sum its \(4a\)-th moment
+over the cells.
+
+The choice of deletion is random. For each \emph{deterministic}
+deletion, take the maximum of the centered sums of truncated
+scores and of failures over every feasible paired prefix up to
+\(H\) on the retained flanks, dropping the first and last \(D\)
+indices of each prefix. Use the auxiliary, unconditioned means
+in centering. These maxima are measurable using just the
+retained signs. Under independent signs their \(a\)-norms are
+at most \(C_a(\sqrt{H(J+1)}+D)\) by independent extension and
+\eqref{eq:max}. Their \(a\)-th moments under the bridge cost a
+factor \(Cq\) by the density bound. Summing these moments over
+all \(q\) deletions gives a norm cost at most \(C_a q^{2/a}\).
+The resulting maximum controls the selected deletion and the
+actual retained prefix, without conditioning on either choice.
+
+Discard also any tests whose windows meet another block
+boundary. Each boundary eliminates \(O(J+1)\) indices per
+flank since the pieces are disjoint and ordered, even if the
+boundary lies in one very long piece. For all remaining tests
+the linear score comparison holds. Every certified flank edge
+is internal to a block in its original direction. On both sides
+of the range of tested records there are at least \(L\) other
+positions, so both distances between the two flanks in cyclic
+order clip to \(L\). The denominator on an actual loop counts
+all its new edges, including any assigned to other cuts and
+to the other row.
+
+Using the crude \(2b\) bound on \(b>H\) as before, the discrepancy
+for this cut has \(a\)-norm at most
+\[
+ C_{a,L,v}\left(\sqrt N\,q^{-1/4}
+       +q(\sqrt{H(J+1)}+D)
+       +\sqrt N(p+1/K)+1\right)
+          =O_{a,L,v}(N^{1/2-\delta}).
+\]
+Indeed \(J=O(N^{0.251})\), the first exponent is \(0.4975\)
+and the second is less than \(0.469\). All missing incidences
+are consumed. Summing over the fixed cuts and both rows
+proves (ii).
+\end{proof}
+
+\section{Mean, variance and moment control}
+
+Return to independent unconditioned words. Put
+\(e_N=\E Z_N\), \(\sigma_N^2=\Var Z_N\), \(X_N=Z_N-e_N\).
+For a fixed \(w\),
+\begin{equation}\label{eq:moments}
+ \begin{split}
+ e_N&=N\mu_w+O_L(N^{1/2-\delta}),\\
+ \sigma_N/\sqrt N&=s(w)+O_L(N^{-\delta})
+             \quad\text{for some }s(w)\ge0 .
+ \end{split}
+\end{equation}
+In fact the mean per site tends to \(\mu_w\). Allocate each
+internal loop's weight equally among its sites. The chance a
+uniform site's stationary loop fails to fit is bounded by
+\(2R/N+\Prb(C(0)\not\subseteq[-R,R])\). Let \(N\) and then
+\(R\) grow, using stationary finiteness. The correction has
+expectation \(O(\sqrt N)\). Proposition~\ref{prop:comp}(i)
+bounds \(|e_{2N}/(2N)-e_N/N|\) by \(C_L N^{-1/2-\delta}\).
+Telescoping to infinity gives the uniform mean error.
+
+Center the estimate of Proposition~\ref{prop:comp}(i) and
+use the reverse triangle inequality in \(L^2\). Independence
+gives
+\[
+  \left|\sigma_N-\sqrt{\sigma_j^2+\sigma_{N-j}^2}\right|
+                \le C_L N^{1/2-\delta}\qquad(0<j<N).
+\]
+Thus \(s_N=\sigma_N/\sqrt N\) satisfies
+\(|s_{2N}-s_N|\le C_L N^{-\delta}\).
+For every \(m\ge1\) the sequence \(s_{m2^i}\) has a limit.
+For fixed \(m\), iterating the split into \(m\) blocks of size
+\(2^i\) gives \(s_{m2^i}-s_{2^i}\to0\). All these limits agree.
+Summing the doubling errors from any \(N\) proves
+\eqref{eq:moments} with uniform constants, and \(s(w)\le C_L\).
+This use of other splits rules out dependence on a dyadic
+subsequence. By linearity of the correction, \(s(w)^2\) is a
+quadratic form. For a fixed finite vector of weights write
+\(S\) for the corresponding limiting covariance matrix per site.
+
+\paragraph{When is \(s(w)>0\)?}
+A filling means a pair of Dyck words on the same interval.
+Suppose \(w\) is nonzero on any realizable \emph{linear}
+component data. There are two fillings of the same length
+whose total weights differ. Otherwise every connected filling
+of \(2m\) consecutive sites has weight \(m\) times the dimer
+weight, by comparison with \(m\) adjacent dimers. There is a
+connected filling for every \(m\), using adjacent pairs in one
+row and a first-to-last chord with adjacent interior pairs in
+the other. Boundedness forces the dimer weight to be zero.
+Every realizable linear shape can in turn be filled out to a
+full block by putting dimers in its gaps. Indeed an arc in
+either row cannot enclose an odd number of points of its
+own component, by noncrossing in that row. Thus its endpoints
+have opposite parity in both support order and physical order.
+Connectedness forces these two parities of site labels to
+agree up to one global flip. All gaps have even numbers of
+unused sites. The shape plus dimers must also have total
+weight zero, a contradiction.
+
+Place disjoint blocks of the chosen length in the independent
+words. Mark those with one of the two fillings, revealing
+everything except the choices at the marks. There are linearly
+many in expectation and their choices are independent fair
+bits. Each change has the same nonzero jump, preserves the
+missing incidences, and leaves all other component supports and
+edges fixed by deletion of balanced Dyck subwords. The expected
+conditional variance is at least \(c_w N\) for large \(N\).
+Hence \(s(w)>0\). We only need this implication for nondegeneracy.
+
+\paragraph{Uniform moments by splitting.}
+For independent centered random variables \(V_i\) with
+\(\norm{V_i}{a}\le B\), \(l\) terms in all, one has
+\(\norm{\sum_i V_i}{a}\le C_a\sqrt l B\) for even integers
+\(a\ge2\). In expanding the moment, a singleton index gives
+zero, so there are at most \(a/2\) different indices. Apply
+H\"older to each remaining term.
+
+Split a length-\(N\) pair recursively into nearly equal halves.
+At depth \(j\) before reaching singleton blocks, take the
+centered errors \(X_I-X_{I_\mathrm{left}}-X_{I_\mathrm{right}}\)
+over the split blocks at this depth. They are independent at
+a fixed depth. By Proposition~\ref{prop:comp}(i) and the last
+bound their sum has \(a\)-norm at most
+\[
+              C_{a,L}\sqrt N\,(N/2^j)^{-\delta}.
+\]
+Centering at worst doubles an \(a\)-norm. Sum the geometric
+bounds over depths and include the singleton contributions.
+More generally, on stopping at \(q=2^j\le N\) blocks \(I_l\)
+of lengths differing by at most one, the same computation gives
+\begin{equation}\label{eq:block}
+ \norm{X_N}{a}\le C_{a,L}\sqrt N,\qquad
+ \norm{X_N-\sum_{l=1}^q X_{I_l}}a
+       \le C_{a,L}\sqrt N\,(N/q)^{-\delta}.
+\end{equation}
+These extend to every fixed finite \(a\ge1\) by increasing it.
+For two circular bridge halves, each has bounded density
+relative to independent signs. Thus Proposition~\ref{prop:comp}(ii),
+\eqref{eq:moments} and \eqref{eq:block} give
+\begin{equation}\label{eq:bridge-mom}
+      \norm{T_n(w)-N\mu_w}a\le C_{a,L}\sqrt N,\qquad N=2n ,
+\end{equation}
+enlarging constants at finitely many small sizes.
+
+\section{A quantitative normal approximation}
+
+Write \(\vec\mu\) for the vector of the \(\mu_w\)'s.
+We prove the following bound with no positive-definiteness
+assumption. The frequency is normalized per site.
+\begin{proposition}\label{prop:cf}
+Let \(\mathbf T_n\) be the vector of sums of any fixed finite
+list of bounded weights of the preceding class. Then for
+\(N=2n\) and \(t\in\R^d\),
+\[
+ \left|\E e^{i t\cdot(\mathbf T_n-N\vec\mu)/\sqrt N}
+              - e^{-t^\top S t/2}\right|
+         \le C(1+|t|)^3N^{-1/10000}.
+\]
+\end{proposition}
+\begin{proof}
+\emph{Unconditioned blocks and the endpoint heights.}
+Let \(S_N^\up,S_N^\dn\) be the two endpoint heights, and
+\(\mathbf X_N\) the vector of centered corrected statistics.
+Each coordinate of this vector has zero covariance with each
+height, exactly. For \(Y_N\) expand over prescribed closed
+components. In each row the disjoint maximal intervals under
+the specified chords have zero sums whenever the component
+occurs. All remaining signs in that row are free and centered,
+because testing the component uses only the intervals of its
+chords. Moreover \(B_N^r=S_N^r-2\min_i S_i^r\) is invariant
+under reversing and negating its word, which negates the
+endpoint. Independence treats its covariance with the other row.
+
+For length \(m\), let
+\[
+ V_m=m^{-1/2}(\mathbf X_m,S_m^\up,S_m^\dn),\qquad
+ \Gamma=\operatorname{diag}(S,I_2).
+\]
+For \(f\) bounded with three bounded continuous derivatives,
+\begin{equation}\label{eq:smooth}
+ \left|\E f(V_m)-\E f(G)\right|
+ \le C\left(
+  (\|Df\|_\infty+\|D^2f\|_\infty)m^{-0.00099}
+       +\|D^3f\|_\infty m^{-0.005}\right),
+ \quad G\sim\N(0,\Gamma).
+\end{equation}
+Use a power of two \(q\) between \(m^{1/100}/2\) and
+\(m^{1/100}\). Replace the centered statistic by the sum of
+the corresponding independent block statistics at depth
+\(\log_2 q\), leaving the heights exactly additive.
+Equation~\eqref{eq:block} bounds the normalized error by
+\(C(m/q)^{-\delta}\). Replace each scaled block vector in
+turn by an independent centered Gaussian of covariance
+\(|I_l|\Gamma/m\). The covariance discrepancy per term is
+\(O((|I_l|/m)|I_l|^{-\delta})\) by polarization of
+\eqref{eq:moments} and the exact height covariances. Third
+absolute moments of either summand are \(O(q^{-3/2})\)
+by~\eqref{eq:block} and the walk estimate. Taylor expansion
+through order two conditional on all other terms, and summation,
+give~\eqref{eq:smooth}. Real and imaginary parts can be
+treated separately.
+
+\paragraph{Bridge tilt.}
+Take \(\eta=1/5000\), \(h=\lfloor N^{1-\eta}\rfloor\) and
+\(m=N-h\). For all sufficiently large \(N\) both lengths
+exceed \(L\) and \(h<N/2\). The relative density for the
+first \(m\) signs in both rows under the bridge law is
+\[
+ \frac{p_h(-S_m^\up)p_h(-S_m^\dn)}{p_N(0)^2},
+ \qquad p_l(y)=\Prb(S_l^\up=y).
+\]
+On the attainable parity lattice \(y\equiv l\bmod 2\),
+uniformly in integer \(y\), even outside the support,
+\[
+  p_l(y)=\sqrt{\frac{2}{\pi l}}\exp(-y^2/(2l))+O(l^{-3/2}).
+\]
+Indeed Fourier inversion of \(\cos^l u\) gives the integral on
+\([-\pi/2,\pi/2]\) with factor \(1/\pi\) by parity.
+Near zero replace it by \(e^{-lu^2/2}\), at integrated cost
+\(O(\int_\R l u^4 e^{-clu^2}\dd u)=O(l^{-3/2})\) by
+Taylor expansion of \(\log\cos u\). The remaining tails are
+exponentially small. The Gaussian integral gives the formula.
+
+Since \(m\equiv h\bmod 2\), the numerator uses the correct
+parity lattice and the two span factors cancel those of the
+denominator. For scaled heights \(x=(S_m^\up,S_m^\dn)/\sqrt m\)
+the density is
+\[
+     g(x)+O(N/h^2),\qquad
+     g(x)=\frac{N}{h}\exp(-m|x|^2/(2h)).
+\]
+Apply~\eqref{eq:smooth} to
+\(f(y,x)=e^{i\sqrt{m/N}\,t\cdot y}g(x)\).
+The derivative norms of order \(j\le3\) are
+\(O((1+|t|)^j N^{(1+j/2)\eta})\). Thus the error in replacing
+the characteristic function of \(\mathbf X_m/\sqrt N\) under
+the bridge by the Gaussian expectation of \(f\) is at most
+\(C(1+|t|)^3 N^{-0.0005}\). In the Gaussian expectation,
+the heights are independent of the first coordinates and
+\(g\) integrates to one against the two standard normal heights.
+The result is \(\exp(-(m/N)t^\top S t/2)\). This differs from
+the desired Gaussian function by \(O(|t|^2 N^{-\eta})\).
+
+The length-\(h\) remainder alone has bounded density since
+its complement has length at least \(N/2\). Its centered
+statistic has norm \(O(\sqrt h)\) under the bridge by
+\eqref{eq:block}. Thus by Proposition~\ref{prop:comp}(ii)
+and the mean estimate in~\eqref{eq:moments},
+\[
+ \norm{\mathbf T_n-N\vec\mu-\mathbf X_m}2
+                   \le C(\sqrt h+N^{1/2-\delta}).
+\]
+After scaling, this costs \(O(|t|N^{-\eta/2})\) in the
+characteristic function. This proves the proposition.
+\end{proof}
+
+By the continuity theorem for characteristic functions the
+centered vector at scale \(\sqrt n\) tends to the Gaussian with
+covariance \(\Sigma=2S\), since \(N=2n\).
+All fixed joint moments converge by~\eqref{eq:bridge-mom}
+at arbitrarily high fixed orders and uniform integrability.
+Bounded errors for linear shapes preserve these assertions and
+the characteristic function bound. The total has \(a=\kappa\)
+and \(b^2=2s(1)^2>0\).
+
+\section{The full lattice}
+
+We prove the assertions on nondegeneracy and on individual atom
+probabilities for the exact counts in Theorem~\ref{th:joint}.
+Use the ordinary linear labels, including for shapes crossing
+no cut. We exhibit \(d\) fixed pairs of fillings whose jump
+vectors form an integer basis of \(\Z^d\). Within each pair
+the block length is fixed. Let \(M\) exceed all recorded
+half-support sizes and half-lengths, and be at least two.
+A connected filling exists at every half-size as above.
+
+\begin{enumerate}[leftmargin=*]
+\item If recording the total, compare a connected filling of
+half-size \(2M\) with two connected fillings of half-size \(M\).
+The only jump is one in the total.
+\item For a selected cyclic type of half-size \(k\), realize it
+on consecutive sites and insert a connected filling of
+half-size \(M\) into one \emph{internal} gap between two sites.
+This retains the cyclic type and makes its base longer than
+all recorded bases. Compare with a single connected filling
+of half-size \(M+k\). The jump in type counts is exactly
+the chosen unit vector, and no recorded linear shape or
+half-length changes. There can also be a jump in the total.
+For size counts use any connected type of the specified size.
+\item For a chosen linear shape of half-length \(l\), fill its
+gaps with dimers as above and append a connected filling of
+half-size \(M\). Compare this with one connected filling of
+half-size \(l+M\). The chosen shape gains one. Any other recorded
+shapes gained have strictly shorter bases, since the appended
+component is longer than every recorded base. For a half-length
+instead, use a connected filling of exactly that half-length
+and no gaps, with the same appended component and comparison.
+\end{enumerate}
+With total first if present, then types or sizes, then shapes
+or lengths in increasing order of base, this gives a triangular
+jump matrix with ones on the diagonal. Thus a nonzero linear
+combination of counts has a nonzero jump. The shapes' clipped
+versions on linear blocks give exactly the same jumps, so the
+conditional variance argument proves positive definiteness.
+
+For the Fourier bound we can sample the uniform model by
+two independent Dyck words, a bijection by the usual stack
+rule. Reserve linearly many disjoint blocks for each of the
+fixed pairs and mark blocks with one of their two fillings.
+Before conditioning on both words being Dyck, each category
+has a sum of independent Bernoulli indicators with a fixed
+positive success probability. The chance of fewer than half
+its expected number is exponentially small, by the exponential
+bound of Lemma~\ref{lem:test}. Conditioning on the two Dyck
+events costs \(O(n^3)\) by the Catalan formula. Except with
+exponentially small probability, every pair thus has at
+least \(cn\) marks. Given the marks and all other signs, the
+choices remain independent fair bits. Each filling preserves
+the prefix constraints, total sums, and all outside edges
+and supports. In particular these jumps apply to the actual
+linear counts without an error near the labeling cut.
+
+For the jump columns \(v_j\), bound the conditional
+characteristic function in modulus by
+\(\prod_j|\cos(t\cdot v_j/2)|^{cn}\) on this event.
+On \([-\pi,\pi]^d\) the sum
+\(\sum_j\operatorname{dist}(t\cdot v_j,2\pi\Z)^2\) is at least
+\(c'|t|^2\). This follows near zero by invertibility, and
+elsewhere by compactness because the columns are an integer
+basis. Consequently
+\[
+       \left|\E e^{it\cdot W_n}\right|
+                 \le e^{-c'' n|t|^2}+C e^{-c'' n}
+             \qquad(t\in[-\pi,\pi]^d).
+\]
+Fourier inversion on this cube, followed by scaling by \(\sqrt n\),
+proves the local limit uniformly. Indeed use
+Proposition~\ref{prop:cf} with the factor \(\sqrt2\) in
+frequency on the ball of radius \(B\sqrt{\log n}\). The
+integrated error is \(O(n^{-1/10000}(\log n)^{(d+3)/2})\).
+Outside use the last bound and the integrable Gaussian tail,
+of total order \(O(n^{-1})\) for \(B\) large enough. This
+proves the asserted rate and completes Theorems~\ref{th:total}
+and~\ref{th:joint}.
+
+\section{All sizes at once}
+
+A tail estimate uniform in the bounded weight is useful here.
+Let \(w\) depend on half-support size only and be zero on sizes
+\(<k\), with \(\|w\|_\infty\le1\). Then for every fixed \(a\ge1\)
+\begin{equation}\label{eq:tail}
+   \norm{T_n(w)-2n\mu_w}{a}\le C_a\sqrt n\,k^{-\delta}
+               \qquad(n,k\ge1).
+\end{equation}
+
+First \( |c_r|\le C k^{-1/45}\).
+For the auxiliary score through a joining edge, if its finite
+loop has at least \(l=\lceil k^{1/45}\rceil\) joining edges, the
+absolute score is at most \(1/l\). Otherwise a contributing loop
+has length at least \(2k\) and fewer than \(l\) joining edges.
+For large \(k\), some intervening path among the first \(l\)
+must have length at least \(k/l\). The rerooting argument of
+Lemma~\ref{lem:test} and Lemma~\ref{lem:boundary} bound its
+probability by \(Cl(k/l)^{-1/22}\le C k^{-1/45}\).
+An infinite component contributes zero.
+
+For independent words of length \(m\le k\), \(Y_m=0\),
+so \(\norm{X_m}{a}\le C_a\sqrt m\, k^{-1/45}\)
+by~\eqref{eq:Z}. For \(m>k\) and \(k\ge2\) choose a power
+of two \(q\) in \([m/k,2m/k)\). Use~\eqref{eq:block}
+with \(N=m\). The independent centered block sum has norm at
+most \(C_a\sqrt m\, k^{-1/45}\) by the even-moment argument,
+and the error has norm at most \(C_a\sqrt m\, k^{-\delta}\).
+For \(k=1\) use the ordinary moment estimate. Take two halves
+of the bridge for \(n\ge k\). Their marginal densities are
+bounded. The mean errors in~\eqref{eq:moments} and the completion
+error in Proposition~\ref{prop:comp}(ii) are within the desired
+bound, proving~\eqref{eq:tail}. If \(n<k\), the actual statistic
+is zero and \(2|\mu_w|\le1/k\), which suffices as well.
+
+\begin{proof}[Proof of Theorem~\ref{th:analytic}]
+Write \(H_{n,k}=(X_{n,k}-nP_k/k)/\sqrt n\), using zero counts
+when \(k>n\). On a block \(m\le k<2m\), let
+\(Q(z)=\sum H_{n,k} z^k\). For any \(|z|\le1\),
+\(\norm{Q(z)}a\le C_a m^{-\delta}\) by~\eqref{eq:tail}
+on the real and imaginary parts. For a deterministic polynomial
+of degree at most \(2m\), each coefficient is bounded by the
+supremum on the unit circle, by Fourier integration. Hence its
+angular derivative is at most \(4m^2\) times that supremum for
+\(m\ge1\). On a regular grid of \(\lceil 40m^2\rceil\) points
+the maximum is therefore at least half the supremum. The
+maximum modulus principle gives the same supremum on the disk.
+Summing the \(a\)-th moments at the grid points gives
+\[
+       \norm{\sup_{|z|\le1}|Q(z)|}a
+                  \le C_a m^{2/a-\delta}.
+\]
+This is summable over \(m=2^j\) for fixed \(a>2/\delta\).
+
+The consistent finite normal laws in Theorem~\ref{th:joint}
+define a jointly Gaussian sequence \(G_k\), for example by
+successive triangular factorization against independent standard
+normals. The grid estimate holds for each Gaussian block by
+fixed-dimensional convergence and moment bounds. Thus its
+series converges uniformly in dyadic blocks almost surely
+and in every fixed \(L^p\), by summing the norms with a large
+enough \(a\). The same estimates make the discarded blocks
+uniformly negligible for the finite systems. Testing first
+the finite polynomials and then removing the cutoff proves
+weak convergence in the uniform norm, for instance by bounded
+Lipschitz tests. This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{noodle}
+\emph{Finiteness of components in the stationary infinite noodle}.
+Research manuscript and Lean 4 proof, Theorem 1.
+\href{https://github.com/jeanfelixM/infinite-noodle/tree/32865befec7044a59b5f5ef46a1d3b87ca06f062}{Source and verification}.
+\bibitem{tails}
+\emph{Logarithmic bounds for the stationary noodle and its marked
+paths}. Companion mathematical supplement, 14 December 2026,
+Sections 2--3, especially Lemma 4 and the reach bound immediately
+following its proof.
+\bibitem{FT}
+V.~F\'eray and P.~Th\'evenin,
+\emph{Components in meandric systems and the infinite noodle},
+\href{https://arxiv.org/abs/2201.11572v3}{arXiv:2201.11572v3}.
+\bibitem{JT}
+S.~Janson and P.~Th\'evenin,
+\emph{Central limit theorem for components in meandric systems
+through high moments},
+\href{https://arxiv.org/abs/2303.01900v1}{arXiv:2303.01900v1},
+\href{https://doi.org/10.1017/S0963548324000117}{published version}.
+\bibitem{Kargin}
+V.~Kargin, \emph{Cycles in random meander systems},
+\href{https://arxiv.org/abs/2011.13449v1}{arXiv:2011.13449v1}.
+\bibitem{Stanley}
+R.~P.~Stanley, \emph{Some questions related to meanders},
+\href{https://mathoverflow.net/questions/479341}{MathOverflow 479341}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,202 @@
+\appendix
+\section{A uniform estimate and the cubic logarithm}\label{app:cubic}
+
+We sharpen \eqref{eq:second} by replacing the final $o(a^2)$
+inside brackets by
+\[
+                  -8a^3\log(1/a)+O(a^3).
+\]
+Here is the quantitative estimate that permits this refinement.
+With $u_0=1+2a$, $G=au_0$, $B=1-G$, put
+\[
+  W_B(s)= B+\sqrt{G^2+B^2s^2},\qquad
+  \Psi(Y,z)=\frac{\sqrt{Y^2+a^2z^2}-Y}{a^2},\qquad
+  H(z)=\Psi(B,u_0 z).
+\]
+Then, with $U=F-x^2/2$ as above,
+\begin{equation}\label{eq:cubic}
+ v_a(1,s)=W_B(s)+a^2s[1+U(1/s)]+O(a^3)
+                    \quad(0<s\le1)
+\end{equation}
+uniformly. The correction extends continuously by zero at $s=0$.
+We use the gap labels and the normalized loss $L$ of
+Lemma~\ref{lem:second}. A chord labeled by a gap of width $az$
+and moving transversally by $Y$ has normalized loss at least
+$\Psi(Y,z)$, with equality at a full crossing. This function
+is decreasing in $Y$, homogeneous of degree one, and subadditive
+by the Euclidean triangle inequality. Note that
+\[
+ H''(z)=\frac{u_0^2}B\big(1+(Gz/B)^2\big)^{-3/2}\le1+O(a),
+ \qquad W_B(s)=B(1+s)+a^2sH(1/s).
+\]
+
+\paragraph{Upper bound.}
+Group each primary gap and its two flanking secondary gaps into a
+cluster of total gap width $G$. Between clusters is a space of width
+$B/2$. In the vertical direction the three survivor blocks between
+primary gaps have lengths $Bl_i$ with $l_i=1/4,1/2,1/4$ in order.
+Take period $(m,1)$, $m$ a positive integer. Choose counts $s_i$
+attaining $F_m=\sum_i s_i^2/(2l_i)$. Assign $s_i$ consecutive
+$x$-clusters to block $i$. In each occupied block distribute the
+entire rise proportionally to the widths of its assigned gaps,
+crossing each by a full chord. Bridge the spaces horizontally.
+The normalized loss is $l_iH(s_i/l_i)$ in each occupied block,
+zero for the omitted ones.
+
+Between consecutive occupied blocks in cyclic order there is
+horizontal space $B/2$. Use it to cross all intervening $y$-gaps,
+giving each secondary gap horizontal advance $a$ and the primary
+gap, when present, the remainder, at least $B/2-2a$. Traverse empty
+blocks vertically and take any unused horizontal distance by an
+axis step. Thus the primary $y$-gap costs at most $1/(B-4a)$ in
+normalized loss, and each secondary one at most $a/2$.
+Taylor's inequality gives
+\[
+ \sum_i l_iH(s_i/l_i)\le H(m)+(u_0^2/B)\,U(m)
+\]
+because the weighted squared deviations from $m$ sum to $2U(m)$.
+Interpolate to $x=m+\theta=1/s$. The interpolation error of $H$
+is at most $(u_0^2/B)\theta(1-\theta)/2$ and
+\[
+ U(x)=(1-\theta)U(m)+\theta U(m+1)+\theta(1-\theta)/2.
+\]
+Use \eqref{eq:loss} and multiply by $s$ for the desired upper bound.
+
+\paragraph{Supporting lines.}
+For a lower bound let $x=1/s\ge1$, initially with $ax\le\delta$
+for a sufficiently small absolute $\delta>0$. Put $M=40$ and
+$\rho=\min(1,\inf_{0\le z\le4Mx}H''(z))$. Then $\rho\ge1/2$ and
+$1-\rho=O(a^2x^2)$. Take a supporting slope $\sigma$ of $F$ at $x$
+with $|\sigma-x|\le2$, possible by the increment list. Write
+\[
+ h=H(x)+\rho U(x),\quad
+ \lambda=H'(x)+\rho(\sigma-x),\quad \mathcal L(r)=h+\lambda(r-x).
+\]
+As $H'(x)\ge\rho x$, $0\le\lambda\le4x$. For nonnegative integers
+$s_i$ with sum $r\le Mx$,
+\begin{equation}\label{eq:support}
+   \sum_i l_iH(s_i/l_i)\ge\mathcal L(r),\qquad
+   H(r)+1\ge\mathcal L(r).
+\end{equation}
+Indeed expand about $x$ with quadratic lower coefficient $\rho/2$.
+For the first inequality the weighted quadratic term is at least
+$\rho(F(r)-xr+x^2/2)$. Use $F(r)\ge F(x)+\sigma(r-x)$.
+The second follows the same way using $r^2/2+1\ge F(r)$.
+In particular $\mathcal L(0)\le0$.
+
+\paragraph{Rows.}
+Use the periodic minimizing chain of displacement $(p,q)$ from
+Lemma~\ref{lem:second}. Each active primary $y$-gap has a deficit
+$d_j$, its width $a$ less the vertical advance of its labeled chord.
+The row estimate charges all active $x$-losses, half the inactive
+secondary $x$-losses and all inactive secondary $y$-losses.
+Exclude active primary $y$-chords when forming the rows between
+them. For nominal height one and $r$ active primary $x$-chords
+we claim a charge at least
+\begin{equation}\label{eq:rowuniform}
+      \mathcal L(r)-O(ax+D x^2),\qquad D=d_j+d_{j+1}
+\end{equation}
+using the two bounding deficits. All constants are absolute.
+If $r>Mx$, the primary $x$-chords alone contribute at least
+$r^2/(2(1+a)+ar)\ge4xr\ge\mathcal L(r)$ for small $\delta$.
+
+Otherwise, cut at the two secondary $y$-chords if both are active.
+This gives cells of heights at most $Bl_i+D+2a^2$, by the
+second-stage survivor lengths. If at least one is inactive, keep
+one cell of height at most $B+D+2a^2$ and charge one extra unit
+for the unused gap. For a cell of proportion $l$ (one of the
+$l_i$ or 1) with $d>0$ active primary $x$-chords select $2(d-1)$
+secondary $x$-gaps between their first and last primary gaps.
+Selections in distinct cells are disjoint by monotonicity.
+Every active selected chord lies in that cell. If $k$ selected gaps
+are inactive, its charge is at least
+\begin{align*}
+ \Psi(Bl+D+2a^2,u_0 d-a(2+k))+k/2
+ &\ge lH(d/l)-O\big(ad+(D+a^2)d^2\big).
+\end{align*}
+Indeed the total width of the selected active gaps and the
+$d$ primary ones, divided by $a$, equals $u_0d-a(2+k)$.
+Use subadditivity, then the bounds
+$0\le\partial_z\Psi\le z/Y=O(d)$ and
+$|\partial_Y\Psi|\le z^2/(2Y^2)=O(d^2)$ for $Y\ge Bl$, $z\le u_0d$.
+The error $O(akd)$ is absorbed by $k/2$ since $ad\le M\delta$.
+For $d=0$ use the trivial zero bound. Summing and applying
+\eqref{eq:support} proves \eqref{eq:rowuniform}, since $a^2x^2\le ax$.
+
+In a row of height $N\ge2$ the primary $x$-chords contribute at
+least $N\Psi(1+a,r/N)$ by subadditivity. For $z=r/N>Mx$ use the
+same large-count bound after scaling. Otherwise
+\[
+ \Psi(1+a,z)\ge H(z)-O(az^2)\ge\mathcal L(z)-O(1+ax^2).
+\]
+The first step uses the preceding derivative bounds. For the second,
+complete the square using $H''\ge\rho\ge1/2$, bounded $U$ and
+$|\lambda-H'(x)|\le2$. Thus the total row charge is at least
+\begin{equation}\label{eq:account1}
+ qh+\lambda(p-M_x-qx)
+ -O\left(axq+x^2\sum_j d_j+(1+ax^2)M_y\right).
+\end{equation}
+Here $\sum_{N\ge2}N\le2M_y$. If no primary $y$-gap is active
+use the latter estimate over the full period with $N=q=M_y$,
+also for $q=1$.
+
+\paragraph{Columns and reserves.}
+Charge active primary $y$-losses and the other half of the inactive
+secondary $x$-losses. The normalized loss of a primary $y$-chord
+of horizontal advance $Y$ and vertical advance $w=a-d_j$ is at least
+\[
+                    \frac{d_j}{2a^2}+\frac1{2Y+4a}.
+\]
+After setting aside half the deficit the unnormalized expression is
+$(a-w)/2+\sqrt{Y^2+w^2}-Y$. For $Y\ge\sqrt3\,a$ this is decreasing
+in $w\le a$, so take $w=a$. Otherwise increase $Y$ to $\sqrt3\,a$,
+which only decreases the expression, and obtain at least
+$a/(2+\sqrt3)>a/4$.
+
+Cut columns inside the horizontal motions of active primary
+$x$-chords. In a column of nominal width one with $d\ge2$ active
+primary $y$-chords, the second terms sum to at least
+$d^2/(2+2a+4ad)\ge d/(1+5a)$. For $d=1$ with both secondary
+$x$-gaps active, their cuts bound the advance by $1/2+2a$, hence
+the second term by at least $1/(1+8a)$. If one is inactive, count
+its half unit to get at least $1/2+1/(2+6a)$. Columns of nominal
+width $N\ge2$ contribute at least $d-2(N+a)$ in second terms
+by $1/(2Y+4a)\ge1-2Y$ for small $a$. Use this also for the full
+period if there are no active primary $x$-gaps. Thus this second
+account gives at least
+\[
+            q-M_y-O(aq+M_x)+\frac1{2a^2}\sum_jd_j .
+\]
+Add \eqref{eq:account1} and the reserved primary losses
+$(M_x+M_y)/a$. Since $ax\le\delta$ and $\lambda\le4x$, all
+deficits and inactive-count errors are absorbed for sufficiently
+small absolute $\delta$, then small $a$. The result is
+\[
+                  L\ge q(h+1)+\lambda(p-qx)-O(axq).
+\]
+
+Keep $x$ fixed while passing to the stable limit and extending by
+continuity, as in Lemma~\ref{lem:second}. At displacement $(1,1/x)$
+the affine slope term vanishes. The row error in length is
+$O(a^3)$, as is the $D_2$ tail. Also
+$a^2s(1-\rho)U(x)=O(a^4x)=O(a^3)$. This proves the lower bound
+in \eqref{eq:cubic} when $ax\le\delta$. For $s<a/\delta$, use
+$v_a(1,s)\ge b+\sqrt{g^2+b^2s^2}$ from Section~6.
+As $g-G=O(a^3)$ and $a^2s[1+U(1/s)]=O(a^3)$, this suffices.
+
+\paragraph{Integration.}
+Since $W_B(s)=1+s+O(a)$ uniformly, \eqref{eq:cubic} gives
+\[
+ \frac\pi4 c_2(a)=\int_0^1 W_B(s)^{-2}\,\dd s
+                         -2a^2(J+1/8)+O(a^3).
+\]
+With $z=G/B$ the integral is
+$B^{-2}[1/2-z^2\log(1/z)+(3/8)z^2+O(z^3)]$.
+In the model computation of Section~6 let
+$\Delta=\sqrt{s^2+z^2}-s$. Replacing $2\Delta$ by
+$z^2/s$ in the term with factor $1-(1+s)^{-3}$ costs $O(z^3)$
+since $z^2-2s\Delta=\Delta^2$, $1-(1+s)^{-3}\le3s$ and
+$\int_0^1\Delta^2=O(z^3)$. Finally
+$G^2/B^4=a^2+8a^3+O(a^4)$, $\log(B/G)=\log(1/a)+O(a)$ and
+$1/(2B^2)=1/2+a+7a^2/2+O(a^3)$. This proves the refinement.
+

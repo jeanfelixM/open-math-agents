@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\diam}{diam}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Positive survival for randomly colored chords}}
+\title{Positive survival for randomly colored chords}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Christian Hirsch asked whether a dissection of a square by
+independent random lines with random colors terminates almost surely
+when cells with connected black boundary are deleted. For fair
+colors we prove that the probability of termination is strictly
+between zero and one. A single line can cut many surviving polygons,
+all with the same color. We control this dependence using a
+mass-weighted path of cells, a drift estimate for thin polygons
+and a bound on the measure of lines meeting two distant cells.
+The argument also gives positive Hausdorff dimension for the
+limiting set with positive probability, and allows small adaptive
+biases in the colors. For sufficiently biased independent marks
+we prove extinction with polynomial tail bounds under the
+empty-boundary deletion convention. We also analyze what changes
+if an all-white cell is retained.
+\end{abstract}
+
+\section{The question}
+
+Let $Q=[-1/2,1/2]^2$. Color its horizontal sides black and its
+vertical sides white. At each step sample an independent line
+from the invariant measure on unoriented lines restricted to those
+hitting $Q$, normalized to a probability. Give the line a single
+independent fair color, black or white. Cut every remaining polygon
+whose interior the line meets. The two children inherit their old
+edges, and each new edge takes the color of the line. Delete a
+child if the black part of its boundary is connected.
+
+This is the equal-probability case of Hirsch's question~\cite{Hirsch}.
+We read connectivity on the boundary using colored edge interiors,
+attaching their endpoints to the closed edges of that color.
+Thus black intervals with a common endpoint join. The empty set
+counts as connected. For the survival bound we will use only
+polygons with at least two black intervals separated in both directions
+by open white intervals. How one assigns a color-change vertex or
+treats a completely white boundary does not affect that bound.
+Sections~\ref{sec:rare} and~\ref{sec:white} address large biases
+and the two empty-boundary conventions.
+Almost surely every cut is transverse, avoids all old vertices
+and yields positive-area children, by conditioning on each finite
+past.
+
+\begin{theorem}\label{th:survive}
+With positive probability some polygons remain at every step.
+There is also a positive probability of termination in one step.
+Both conclusions continue to hold if, given the past and the
+current line, the probability of black lies in
+$[1/2-\delta,1/2+\delta]$ for a sufficiently small absolute
+$\delta>0$, with the conditional law of the new line given the
+past unchanged.
+\end{theorem}
+
+As a check against the simulation discussed in~\cite{Hirsch},
+termination at the first step has probability
+\((\sqrt2-1)/2\) for any fixed black probability independent of
+the line. A cut joining adjacent sides leaves an active pentagon.
+A cut joining opposite sides terminates precisely when it has
+their color. In the angle--offset measure below the lines joining
+the vertical sides have measure
+\(\int_0^\pi(\sin\phi-|\cos\phi|)_+\,\dd\phi=2(\sqrt2-1)\).
+The horizontal pair gives the same measure, out of a total of four.
+
+To prove survival, we give each cell a mass whose expected total
+is preserved. A random history sampled in proportion to this mass
+typically has small individual mass by a power of the step number.
+After discarding exceptional histories, at most a small amount of
+mass can lie near any one cell. This controls the second moment
+for nearby pairs. For pairs farther apart, few lines can hit
+both. Section~\ref{sec:dimension} gives a geometric consequence
+for the set that remains.
+
+\section{Color transitions and the law of a tagged history}
+
+Count color transitions around the cyclic list of edges. For a
+polygon $K$ with $2r$ transitions set $w(K)=(r-1)_+$, where
+$x_+=\max(x,0)$. We keep only cells of positive weight. We are
+free to discard additional cells throughout the proof since any
+one cell's fate under the given sequence of lines and marks is
+unaffected by the presence of the others. In the adaptive setting
+the lines and marks are always those of the original process.
+
+A cut divides the old boundary into two arcs with $k$ and $2r-k$
+transitions. For the child using the first arc the mean of its
+weight over the two colors, with \emph{equal} probabilities, is
+$(k-1)_+/2$. Indeed an odd $k$ gives exactly one new transition.
+An even $k$ gives zero or two with equal probabilities. Thus
+for an active parent of weight $w$ the fair mean of the sum
+of the weights is
+\begin{equation}\label{eq:g}
+ w+g,\qquad
+ g=\tfrac12\one_{\{k=0\text{ or } k=2r\}} .
+\end{equation}
+For each of the two colors the sum is at most $w+1\le 2w$.
+In particular a child's weight increases by at most one.
+
+Write a line as $\langle x,e_\phi\rangle=s$, with
+$e_\phi=(\cos\phi,\sin\phi)$, $0\le\phi<\pi$ and $s\in\R$.
+For line measure $\lambda(\dd\ell)=\dd\phi\,\dd s$ let
+\[
+ D(K)=\lambda\{\ell:\ell\cap K\ne\varnothing\}
+ =\int_0^\pi \operatorname{width}_\phi(K)\,\dd\phi ,
+ \qquad 2\diam K\le D(K)\le\pi\diam K.
+\]
+Here width is projection length in direction $e_\phi$. The lower
+bound uses a diameter segment. Tangencies are null.
+
+Give each cell coefficients $a,b$ initially both one, and mass
+$m=abw$. The square has mass one. At a hit, both children
+receive the coefficients
+\begin{equation}\label{eq:coeff}
+ a'=a\frac{w}{w+g},\qquad b'=\frac{b}{2p_*},
+\end{equation}
+where $p_*$ is the conditional probability of the color actually
+drawn given the past and the line. For fair colors $b=1$ always.
+An unhit cell keeps its coefficients. By~\eqref{eq:g} the
+conditional mean of the sum of child masses, given the past and
+the line, is the parent's mass. For $\delta\le1/4$ the absolute
+change from a hit cell is at most $4m$. These statements hold
+with the same color on every cell hit by the line.
+
+Define a tagged history starting at $Q$. At each global step, hold
+with probability $1-D(K)/D(Q)$. Otherwise draw a line from
+normalized line measure hitting $K$ and then choose a pair
+$(\text{color},\text{child})$ with probability
+\begin{equation}\label{eq:tag}
+              \frac{w_{\rm child}}{2(w+g)} .
+\end{equation}
+Keep only this child and update $a$ by~\eqref{eq:coeff}. There
+is no need for $b$ on this path. The four probabilities sum to one
+for \emph{every} cutting line. In particular the geometry given
+a hit has the original conditional law. The probability of
+selecting the arc with $k$ old transitions is
+$(k-1)_+/(2(w+g))$.
+
+\begin{lemma}\label{lem:tag}
+For every nonnegative measurable function $F$ of a single history
+through global step $n$,
+\[
+ \E\sum_{i} m_i F(\text{history of cell }i)
+   = \E_{\rm tag} F(\text{tagged history}).
+\]
+Here the sum runs over the positive-weight cells and the history
+records all their ancestral hit times, hitting lines, their colors, child choices, shapes,
+edge data and $a$. A miss records only a hold. Histories omit
+$b$ and the adaptive probabilities. If histories are discarded using
+tests on these data, insert on the right the indicator of passing
+all tests through time $n$.
+\end{lemma}
+\begin{proof}
+Condition on the global past. For any one cell, averaging over
+a hitting line's color cancels $p_*$ against the denominator of
+$b'$. Dividing the resulting weighted sum by the parent mass
+gives exactly~\eqref{eq:tag} for the history test. A miss just
+extends time by one step. Integrate over the line, sum over
+parents and induct from mass one. For discards take the product
+with the pass indicators. This uses only one-cell conditional
+expectations.
+\end{proof}
+
+\section{Shape along the tag}
+
+In this and the next section use the tagged law at successive
+\emph{hits}. Omit the subscript from its expectation. All
+one-step estimates are conditional on the present tagged state.
+Let $D=D(K)$, $d=\diam K$, and
+\[
+ f=\frac{|K|}{D^2}\in(0,1]
+\]
+where $|K|$ denotes planar area. Primes denote the next hit
+state. Given the normal direction, the cutting offset as a
+fraction $t$ of the projection interval is uniform on $[0,1]$.
+Its direction has density $\operatorname{width}_\phi(K)/D$.
+Put $u=\min(t,1-t)$. The two children contain homothetic copies
+of the parent of ratios $t,1-t$ centered at the corresponding
+support points. In particular
+\begin{equation}\label{eq:hom}
+      u\le D'/D\le1,\qquad f/f'\le u^{-2}.
+\end{equation}
+
+There is an absolute $c>0$ such that with probability at least
+$c$ both children have $D'\le (1-c)D$. Take normals in a fixed
+neighborhood of a diameter direction, where width is at least
+$d/2$, and $1/3\le t\le2/3$. For that normal each child loses
+at least $d/6$ in width. Widths of subsets of $K$ are
+$d$-Lipschitz in the angle, by writing them as suprema of
+projected difference vectors. The loss is at least $d/12$
+throughout a fixed angular neighborhood. Integrate over angles
+and use $D\le\pi d$.
+
+Give vertices created by the same cut the same birth label.
+The four initial vertices have distinct labels. A label occurs
+at most twice. For $\nu=1/4$ let
+\[
+ W=\sum_{\substack{\{v,z\}\text{ vertices}\\
+                    \text{of different births}}}
+               \left(\frac D{|v-z|}\right)^\nu .
+\]
+If $l$ is the number of vertices, then $W\ge l(l-2)/2$.
+
+\begin{lemma}\label{lem:weighted}
+For a sufficiently small fixed $h\in(0,1/4)$ there are absolute
+constants $c_1>0$, $C_1<\infty$ with
+\[
+ \E[(f/f')^h W']\le(1-c_1)W+C_1 .
+\]
+\end{lemma}
+\begin{proof}
+The multiplier of a surviving old pair is at most
+$u^{-2h}(D'/D)^\nu$. Its expectation is uniformly below one
+for small enough $h$, by the contraction of $D$ and
+$\E(u^{-2h}-1)\to0$. For a newly born vertex and an old
+vertex $v$, their distance dominates the distance of $v$
+to the cutting line. The probability this latter distance
+is at most $xD$ is at most $2\pi x$, by integrating offsets
+before choosing the child. Thus its ratio to $D$ has a
+uniformly bounded negative moment of order $2\nu$. By
+Cauchy--Schwarz and $\E u^{-4h}<\infty$, the at most $2l$
+new pairs together cost $O(l)$ in expectation. There is no
+pair within the new birth. Absorb the linear error using
+$W\ge l(l-2)/2$, reducing the contraction constant.
+\end{proof}
+
+
+\begin{lemma}\label{lem:thin}
+For this $h$, uniformly as $f\downarrow0$,
+\begin{equation}\label{eq:excess}
+ \E[((f/f')^h-1)_+]=o(1).
+\end{equation}
+For each fixed $W_0<\infty$ there is $\eta>0$ such that
+\begin{equation}\label{eq:thin}
+   \E[(f/f')^h]\le1-\eta
+ \quad\text{for }W\le W_0\text{ and sufficiently small }f .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize a diameter to run from $(0,0)$ to $(1,0)$. The polygon
+lies in $[0,1]\times[-2\pi^2 f,2\pi^2 f]$, by the area of
+a triangle on the diameter. For $|\cos\phi|\ge\gamma>0$
+orient the normal to have positive first coordinate and measure
+$t$ from its minimum projection. Throughout the strip the cut
+has horizontal coordinate $t+O(f/\gamma)$, since the minimum
+and maximum projections differ from those of the diameter
+segment by $O(f)$. Each child therefore has horizontal span
+at most $s_*+O(f/\gamma)$ where $s_*=t$ on the left and
+$1-t$ on the right. Integrating projection widths of its
+bounding rectangle and using $D\ge2$ gives
+\[
+  D'/D\le s_*+O(f/\gamma),\qquad |K'|/|K|\ge s_*^2 .
+\]
+The area bound uses the homothety. Thus on $u\ge\gamma$ the
+positive excess in~\eqref{eq:excess} tends to zero uniformly in
+this angular range. The omitted angles have probability
+$O(\gamma)$, and $u^{-2h}$ is integrable with respect to the
+uniform fraction $t$, independent of the normal. Let $\gamma$
+decrease to zero, using~\eqref{eq:hom}.
+
+For~\eqref{eq:thin} suppose $W\le W_0$. Different births are
+separated by a positive constant depending on $W_0$ in these
+coordinates. For normals with first coordinate at least $3/4$
+and small enough $f$, their projections, expressed as fractions
+of the projection interval, are separated by some
+$\Delta>0$ depending only on $W_0$. This follows from the
+strip bound and the resulting horizontal separation. No three
+corners can project into an interval shorter than $\Delta$,
+since each birth occurs at most twice.
+
+Fix $0<\tau<\min(1/8,\Delta/3)$. For $t\in[\tau,2\tau]$
+compare the right child at offset fraction $t$ with the left
+child at fraction $1-t$. Each of these two children uses an
+arc with at least $2r-2\ge2$ transitions. By~\eqref{eq:tag}
+the chance to choose that child given its cut is bounded below,
+since $l$ is bounded.
+
+In projection coordinates in $[0,1]$ let $p(x)$ be the
+normalized slice-length density of area. It is concave, since
+parallel slices are intervals and the slice at an intermediate
+coordinate contains the corresponding interpolation of intervals.
+Its symmetrization $(p(x)+p(1-x))/2$ is nondecreasing on
+$[0,1/2]$. Thus the central interval $[t,1-t]$ has area
+fraction at least $1-2t$. The two designated children have area
+fractions summing to at least $2-2t$. At least one therefore
+has fraction at least
+\[
+                 1-t=(1-t)^2+t(1-t).
+\]
+Each has $D'/D\le 1-t+O(f)$, so at least one improves $f$
+by a factor $1+c(\tau)>1$ for small $f$. Integrate over
+the paired offsets and this fixed angular range, whose density
+is bounded below by the diameter projection divided by $\pi$.
+There is a fixed positive probability of such an improvement.
+Equation~\eqref{eq:excess} controls losses and proves
+\eqref{eq:thin}.
+\end{proof}
+
+\begin{corollary}\label{cor:drift}
+For some $\epsilon>0,\rho\in(0,1),C<\infty$ the function
+$L=f^{-h}(1+\epsilon W)$ satisfies
+\[
+                    \E L'\le \rho L+C .
+\]
+\end{corollary}
+\begin{proof}
+Choose $W_0$ with $c_1 W_0>2 C_1+1$, then $\epsilon$
+with $\epsilon C_1<\eta/2$ for the $\eta$ of
+Lemma~\ref{lem:thin}. For small $f$ and $W\le W_0$ the two
+lemmas give $f^h\E L'\le 1+\epsilon W-\eta/2$.
+For $W>W_0$ make the error in~\eqref{eq:excess} smaller than
+$\epsilon c_1W_0/4$. We obtain
+$f^h\E L'\le1+\epsilon W-\epsilon c_1 W/4$.
+Both yield uniform strict contraction in ratio. For $f$
+bounded below use $\E u^{-2h}<\infty$ and
+Lemma~\ref{lem:weighted}, allowing a bounded additive term.
+\end{proof}
+
+\section{Decay of individual mass}
+
+\begin{lemma}\label{lem:good}
+For every finite $B$, on $\{L\le B\}$ the conditional probability
+that $g=1/2$ occurs within two tagged hits is uniformly positive.
+\end{lemma}
+\begin{proof}
+Otherwise take a sequence of such cells with these probabilities
+tending to zero. Normalize the diameter to one with one endpoint
+at zero, and pass to a subsequence of constant bounded corner
+count, fixed cyclic color list and converging ordered corner
+positions. The limiting convex polygon has positive area by
+the lower bound on $f$ and the polygon area formula. It has at
+least three distinct extreme vertices. Choose one at which at
+most $\lfloor 2r/3\rfloor$ transitions converge.
+
+Clip this vertex by a line strictly separating its entire cluster
+from all other limiting positions, crossing the two adjacent
+sides in their interiors away from all listed positions.
+Such lines exist in an open set by strict exposure and finiteness.
+In the approximating polygons the cluster is a single cyclic
+block since clipping a convex cap selects a single boundary arc.
+The small arc contains exactly the transitions in this cluster.
+If there are none then $g=1/2$. Otherwise the large arc has
+at least $2r-\lfloor 2r/3\rfloor\ge3$ transitions.
+For either chord color its child has positive weight.
+Choose the large child and the color of one of its incident old
+edges, with uniformly positive probability by~\eqref{eq:tag}.
+
+This gives a monochromatic new corner. It is a nonflat vertex
+of the limiting large child, separated from all old positions and
+the other new endpoint. An open set of second cuts clips just
+this corner, giving $g=1/2$. By taking small closed rectangles
+with nonempty interiors in line-parameter space about a suitable
+pair of cuts, all strict separations and transverse crossings
+hold for every pair in these rectangles along the subsequence
+from some index on. The edge colors are fixed by the cyclic
+list. The hit measures are at most $\pi$ in the chosen units,
+so the probabilities of the required line choices are bounded
+below. This contradicts convergence to zero.
+\end{proof}
+
+Use hit indices $j=0,1,\ldots$, with the initial square at zero.
+By Corollary~\ref{cor:drift} we have $\sup_j\E L_j<\infty$.
+We also have
+\begin{equation}\label{eq:a}
+                 \E a_j\le C_2 e^{-c_2 j}
+                 \qquad(c_2>0).
+\end{equation}
+Indeed after two hits the conditional expectation of $L_{j+2}$
+is at most $\rho^2 L_j+C'$ with $C'=(1+\rho)C$. Choose $B$
+so large that for $L_j>B$ this is at most $\rho' L_j$ with
+$\rho'<1$. On $L_j\le B$, Lemma~\ref{lem:good} gives a
+uniform positive probability of decreasing $a$ by a uniformly
+positive fraction, since $w$ is bounded there and increases by
+at most one per hit. Thus the conditional expectation of
+$a_{j+2}/a_j$ is at most $1-\gamma_B$ there. Since $a$ never
+increases, for sufficiently small $\zeta>0$ we have conditionally
+\[
+ \E\left[\frac{a_{j+2}}{a_j}(1+\zeta L_{j+2})
+               \,\middle|\,\text{state at hit }j\right]
+       \le \rho''(1+\zeta L_j)
+\]
+for some $\rho''<1$. In fact above $B$ use
+$1+\zeta\rho' L_j$ and below use
+$1-\gamma_B+\zeta(\rho^2 B+C')<1$.
+Iteration and monotonicity of $a$ give~\eqref{eq:a}.
+
+\section{From hits to global steps}
+
+In this section probabilities are under the tagged law.
+Let $S_0=0$ and let $S_j$ be the global step of hit $j$.
+Given the current tagged state, the waiting time
+$G_j=S_{j+1}-S_j$ is geometric on $\{1,2,\ldots\}$ with
+parameter $D_j/D(Q)$. In particular every finite hit occurs
+almost surely. By the uniform contraction probability for $D$
+and~\eqref{eq:hom}, there are constants $0<c<C$ with almost
+surely
+\[
+                e^{-Cj}\le D_j\le e^{-cj}\quad\text{eventually}.
+\]
+Indeed $\E D_j$ decreases geometrically and $\E D_j^{-h}$
+grows at most geometrically, so both exceptional probabilities
+are summable. We also have almost surely
+\[
+        \log(G_jD_j)=o(j),\qquad \log(D_{j+1}/D_j)=o(j).
+\]
+For the first assertion use the conditional mean $D(Q)$ of
+$G_j D_j$ and the bound
+$\PP(G_jD_j<x\mid K_j)\le x/D(Q)$. For the second use
+$D_{j+1}/D_j\ge u$. Apply summability at exponential thresholds
+for each positive rational exponent. For $S_j\le n<S_{j+1}$,
+$j\ge1$, monotonicity gives
+\[
+  G_{j-1}D_{j-1}(D_j/D_{j-1})\le n D_j\le\sum_{i=0}^j G_iD_i .
+\]
+Hence $\log(nD_j)=o(j)$ uniformly in these holding intervals
+and $\log n$ is between two fixed positive multiples of $j$
+eventually.
+
+From the uniform mean bound on $L_j$,~\eqref{eq:a}, Markov's
+inequality and summability we obtain $\log(1/f_j)=o(j)$ and
+$a_j\le e^{-c_3j}$ eventually, for some $c_3>0$. Choose
+$\delta<1/4$ so that $-\log(1-2\delta)<c_3/2$.
+For a fixed sufficiently small $\alpha>0$ and any fixed
+$\beta>0$, almost surely the tag at global step $n$ passes
+all of the following tests eventually, with $j$ its hit count,
+\begin{equation}\label{eq:tests}
+   D\le n^{-1+\beta},\qquad
+   |K|\ge n^{-2-3\beta},\qquad
+   a(j+1)(1-2\delta)^{-j}\le n^{-\alpha}.
+\end{equation}
+Indeed $|K|=f D^2$. The final expression bounds the actual mass
+since $w\le j+1$ and $b\le(1-2\delta)^{-j}$, but the test
+itself only uses the tagged history. Tests apply even when
+the cell has just held.
+
+
+\section{The common-line second moment}
+
+Choose $\beta>0$ with $30\beta<\alpha$, $\beta<1/20$, and
+put $\sigma=10\beta$. Choose deterministic $N\ge1$ so that
+the probability of passing~\eqref{eq:tests} at every $n\ge N$
+on the tagged history is at least $1/2$. In the actual
+construction discard any cells failing these tests at each
+such step, including unchanged cells. Denote the post-discard
+total mass under the original probability law by $M_n$. Lemma~\ref{lem:tag} gives
+\[
+                        1/2\le\E M_n\le1 .
+\]
+Use the filtration $\F_n$ of the full process. Before the
+extra tests at step $n+1$, the raw change $X$ from $M_n$
+has conditional mean zero and absolute value at most
+$4\sum_{i:\ell\text{ hits }K_i}m_i$ for the current retained
+cells $K_i$. The raw new mass is nonnegative, so discards
+only lower its square. Consequently
+\begin{equation}\label{eq:pair}
+ \E[M_{n+1}^2\mid\F_n]\le M_n^2+
+ \frac{16}{D(Q)}\sum_{i,j}m_i m_j\,
+ \lambda\{\ell:\ell\text{ hits both }K_i,K_j\}.
+\end{equation}
+This inequality includes the diagonal and allows all hit cells
+to use the same color.
+
+For $n\ge N$ put $d=n^{-1+\beta}$ and $R=n^{-1+\sigma}$.
+Use cell centroids as representative points. If two points are
+at distance at least $R$, directions of normals to common
+hitting lines are confined to an angular set of length at most
+$C d/R$, since the projected points differ by at most $2d$.
+The offset interval has length at most $d$. Thus the far-pair
+sum is bounded by $C(d^2/R) M_n^2$.
+
+For each point, cells with representatives closer than $R$ lie
+in a disk of radius $R+d$. By disjoint interiors and the area
+test, there are at most $C R^2 n^{2+3\beta}$ such cells.
+The common-hit measure is at most $d$, even for the diagonal.
+Their masses are at most $n^{-\alpha}$, so the near-pair
+sum is at most $C d R^2 n^{2+3\beta-\alpha}M_n$. Consequently,
+for $v_n=\E M_n^2$,
+\begin{equation}\label{eq:rec}
+ v_{n+1}\le(1+C n^{-1+2\beta-\sigma})v_n+
+                    C n^{-1+2\sigma+4\beta-\alpha}.
+\end{equation}
+Both errors are summable. We have $v_N<\infty$ since the raw
+new mass is at most four times the old mass at each step.
+Iteration gives $V=\sup_n v_n<\infty$.
+
+Cauchy--Schwarz gives $\PP(M_n>0)\ge1/(4V)$ uniformly.
+The events decrease since zero is absorbing. Their intersection
+has positive probability and implies survival in the original
+process. This proves Theorem~\ref{th:survive}.
+
+\section{A surviving set of positive dimension}\label{sec:dimension}
+
+\begin{theorem}
+Under the hypotheses of Theorem~\ref{th:survive}, with positive
+probability the intersection of the successive unions of surviving
+closed polygons has Hausdorff dimension at least a deterministic
+constant $s>0$.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the conclusion for the extra-pruned cells.
+The expected sum of the additional terms on the right
+of~\eqref{eq:pair} is at most $C n^{-1-6\beta}$ by the
+bounds leading to~\eqref{eq:rec} and $v_n\le V$.
+For $k\ge n\ge N$, let $Y_i^{n,k}$ be the total mass at
+step $k$ descended from cell $i$ at step $n$. Then
+\begin{equation}\label{eq:sibling}
+           \E\sum_i(Y_i^{n,k})^2\le C n^{-6\beta}.
+\end{equation}
+At step $n$ the bound is $n^{-\alpha}\E M_n$. At each later
+step apply~\eqref{eq:pair} separately to the descendant families
+of the step-$n$ cells and add. All new terms have nonnegative
+bounds and are included in the full pair estimate. Summing from
+step $n$ proves~\eqref{eq:sibling}.
+
+Write $i\sim_n j$ for step-$n$ centroids at distance at most
+$5 n^{-1+\beta}$, including $i=j$. Each cell has at most
+$C n^{5\beta}$ such neighbors by the area test and disjoint
+interiors. Hence
+\[
+ \E\sum_{i\sim_n j}Y_i^{n,k}Y_j^{n,k}\le C n^{-\beta}
+\]
+by $2xy\le x^2+y^2$, with ordered pairs in the sum.
+Set $s=\beta/2$ and let
+\[
+ H_k=\sum_{\substack{N\le n\le k\\ n\text{ a power of }2}}
+             n^s\sum_{i\sim_n j}Y_i^{n,k}Y_j^{n,k}.
+\]
+Thus $\sup_k\E H_k<\infty$. The mean and second moment give
+$\PP(M_k\ge1/4)\ge1/(16V)$ by Cauchy--Schwarz. Choosing
+$C_*$ large and applying Markov's inequality to $H_k$ gives
+a uniform positive probability of $M_k\ge1/4$ and $H_k\le C_*$
+together. The event that this occurs infinitely often therefore
+has positive probability.
+
+On this event cover the limiting compact set by open balls
+of radii less than $1/(2N)$. A finite subcover covers all
+retained cells at sufficiently large $k$ by nested compactness.
+Choose such a $k$ satisfying both bounds and larger than the
+reciprocal of every radius in this finite subcover. Assign each
+step-$k$ cell to just one ball containing its centroid. For
+radius $r_B$ take the power of two $n_B$ with
+$1/(2n_B)<r_B\le1/n_B$. Two centroids assigned to that ball
+have step-$n_B$ ancestors in the neighbor relation, since each
+ancestor has diameter at most $n_B^{-1+\beta}$. For the mass
+$z_B$ assigned to a ball the products in
+$\sum_B n_B^s z_B^2$ are therefore counted by $H_k$ with no
+double counting at any scale, by the single assignment. Thus
+\[
+ (1/4)^2\le\left(\sum_B z_B\right)^2
+ \le C_* \sum_B n_B^{-s}
+ \le C_* \sum_B (2r_B)^s .
+\]
+This gives dimension at least $s$ by the covering definition.
+\end{proof}
+
+\input{bias}
+\begin{thebibliography}{2}
+\bibitem{Hirsch}
+C.~Hirsch,
+\href{https://mathoverflow.net/questions/95052/on-randomly-colored-random-chords}
+{On randomly colored random chords},
+MathOverflow question 95052, 24 April 2012, and comments
+of 25--26 April 2012.
+\bibitem{formal}
+\texttt{@maxkrut},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/267173}
+{Proposed Lean statement for MO 95052},
+Left to Solve, pull request 267173, 12 December 2026.
+\end{thebibliography}
+\end{document}
+

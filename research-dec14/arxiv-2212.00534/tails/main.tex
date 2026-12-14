@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_2}
+\newcommand{\up}{\mathrm U}
+\newcommand{\dn}{\mathrm D}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Logarithmic bounds for the stationary noodle and its marked paths}}
+\title{Logarithmic bounds for the stationary noodle\\and its marked paths}
+\author{Supplement to the finiteness theorem for the stationary noodle\\[2pt]
+\small Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the tails of component size and spatial radius in the two-row
+stationary parenthesis model by a negative power of the logarithm.
+We use the cyclic order of three sites and a bound on contacts between
+distinct large cycles. The estimate gives a summable envelope, uniform
+over all path lengths and marking probabilities, for the mass in
+dyadic ranges of an exterior length. For the distinct paths from the
+first two opposite-row terminals, the probability of hitting a mark
+on both is at most \(Cp/\log^\alpha(2+1/p)\). We obtain uniform estimates
+for the empirical distribution of loop sizes and the sum of
+entries of the refined meander matrix. These are mathematical proofs. The Lean verification in the companion paper
+covers the qualitative finiteness theorem.
+\end{abstract}
+
+\section{Setup and statements}
+
+Let \(C(x)\) be the component of \(x\) in the two independent fair
+parenthesis matchings of \(\Z\) from~\cite{main}. In each row
+a \(+1\) pairs to the least subsequent site giving a zero inclusive
+sum. Keep the two edge colors and no horizontal edges. Define
+\[
+ d_s=\Prb(|C(0)|\ge s),\qquad q_s=\Prb(C(0)\not\subseteq[-s,s]),
+ \qquad L_s=\log(2+s).
+\]
+Constants denoted by \(c,C\) are positive and can change from line
+to line.
+
+\begin{theorem}\label{th:rate}
+For some absolute \(\alpha>0\) and \(C<\infty\), all integers \(s\ge1\)
+satisfy
+\[
+                       d_s+q_s\le C L_s^{-\alpha}.
+\]
+\end{theorem}
+
+We use Theorem 1 of~\cite{main}, so we may work on configurations
+having only finite cycles, including after any finite permutation of
+signs. The other main input is Proposition 3 there. For clarity,
+fix a row and all signs except those in that row in \([-N,N]\).
+On this finite uniform cube \(C\), one may select pairs \(i<j\)
+of opposite signs enclosing a Dyck word (balanced with nonnegative
+partial sums), with disjoint exchanged sites and one fixed left
+parity. The selection must be unchanged under any of its selected
+toggles. Let \(\Pi\) average the selected orientations on each orbit
+and \(\R_C(f)\) be the largest \(\E_C|f-\Pi f|^2\) over these
+selections. For the two one-row shifts \(S_r\), which put the sign at
+\(i+1\) at \(i\), that proposition gives
+\begin{equation}\label{eq:compare}
+        \norm{S_rf-f}^2\le K_0\sup_N\E\,\R_C(f)
+\end{equation}
+for every measurable \(|f|\le1\), with an absolute constant \(K_0\).
+The expectation averages over the fixed exterior. Both inputs apply
+to the exact product law used here. We derive the quantitative
+bounds separately and make no claim of formal verification for them.
+
+\section{Two cycles at a contact}
+
+\begin{lemma}\label{lem:graph}
+In any finite multigraph with \(M\) edges made independently open
+with probability \(1/2\), the expected number of closed edges
+separating distinct open clusters each incident to at least \(h\)
+different edges is at most \(CM/\sqrt h\), for \(h\ge1\).
+\end{lemma}
+\begin{proof}
+This is a finite averaged form of the two-ghost argument
+of~\cite[Section 3]{Hutch}. We give a proof for arbitrary degrees,
+including loops and multiple edges.
+
+Write \(X_e=1\) for open and \(-1\) for closed.
+For a cluster \(A\), let \(t(A)\) count its distinct incident edges
+and \(Z(A)\) be the sum of their signs. Put
+\(g(t)=\min(1,t/h)\) and \(Y=\sum_A g(t(A))\). Conditional on all
+other edges, closing \(e\) instead of opening it cannot decrease \(Y\)
+by subadditivity. When the specified separation occurs the increase
+is one. Thus the desired count in expectation is at most
+\[
+ -\E\Big[Y\sum_e X_e\Big]=-\E\sum_A g(t(A))Z(A).
+\]
+The equality follows by expanding over fixed vertex sets. Whether
+a set is a cluster depends only on its incident edges.
+
+Write \(A_v\) for the cluster of \(v\). The sum of degrees in \(A\)
+is at least \(t(A)\), so the last expression is bounded above by
+\[
+     \sum_{v:\deg v>0}\deg v\ \E\left[
+        |Z(A_v)|\min\left(\frac1{t(A_v)},\frac1h\right)\right].
+\]
+Starting from \(v\), reveal every unrevealed edge incident to discovered
+vertices, one at a time, adding any new vertices at the other ends of
+open edges. Use a fixed ordering to break ties. At each step the choice
+to continue and the edge queried are determined before its sign is
+read. The sum through at most \(k\) queries has second moment at most
+\(k\), by orthogonality of the increments with zeros after termination.
+On \(2^j\le t(A_v)<2^{j+1}\) its value at cutoff \(2^{j+1}\) is
+\(Z(A_v)\). By Cauchy--Schwarz the expectation in brackets is at most
+\(\sum_{j\ge0} 2^{(j+1)/2}\min(2^{-j},1/h)\le C/\sqrt h\).
+The degrees sum to \(2M\), proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:adjacent}
+For every \(h\ge2\),
+\[
+ \Prb\big(C(0)\ne C(1),\ \min(|C(0)|,|C(1)|)\ge h\big)
+                       \le C h^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Root an independent partition into blocks at the boundary immediately
+before 0. In both directions take independent lengths 2 and 4 with
+probabilities \(1/17\) and \(16/17\). At a block a switch consists of
+the following two possibilities, with four retained signs \(a,b,c,d\).
+\[
+ \begin{array}{c|cc}
+     &\text{upper}&\text{lower}\\ \hline
+ \text{short}&a\,b&c\,d\\
+ \text{long}&a\,b\,{+}\,{-}&{+}\,{-}\,c\,d
+ \end{array}
+\]
+Every short block is a switch, and a long block is one just in the
+displayed case. Conditional on switch status and the retained signs
+at switches and all data elsewhere, the switches have independent
+fair resolutions. For each quadruple the two masses are
+\(2^{-4}/17\) and \(16\cdot2^{-8}/17\). No conditioning is placed on
+the total length.
+
+\paragraph{Finite comparison.}
+Take \(m\) independent blocks and collapse the inserted dimers of
+long switches in their respective rows. The two retained strings
+have the same even length. Complete each to a Dyck word using the
+same even number of extra positions on each end in each row, by a
+deterministic rule using only this collapsed data. For example, with
+common retained length \(n\), prepend \(n\) plus signs to each row,
+then after the string append enough minus signs to return to zero
+and pad with dimers to an appended length of \(2n\).
+Reinsert the dimers for the resolutions chosen. Each insertion of
+a balanced Dyck word preserves all other pairs in that row.
+
+Think of a retained position as having two terminals, one per row,
+joined vertically at ordinary positions. At a switch the short
+resolution joins vertically at both positions, and the long one
+joins the two upper terminals to each other and the two lower
+terminals to each other, suppressing the inserted dimers. Together
+with the fixed pairs of retained terminals in each row these links
+give the resolved cycles.
+
+Use two copies of the gaps in the collapsed, completed word, one
+per row. Number sites from zero and label gaps by the site to their
+right, including the final gap. For a chord \(a,b\) identify
+\(a\) with \(b+1\) and \(a+1\) with \(b\) in that row.
+Identify the rows' gaps at each label except between the two sites
+of a switch. All identifications preserve parity.
+At a switch beginning at an even site \(x\), denote the shared outer
+gaps by \(L=x,\ R=x+2\), and the upper and lower inner gaps by
+\(U,D\). On the resulting gap classes put an even edge \(LR\)
+open in the long resolution and an odd edge \(UD\) open in the
+short resolution. These define two graphs, each with independent
+fair edges conditional on the collapsed data including switch
+locations.
+
+The open clusters of the two parities adjoining a terminal persist
+along every matching edge by the gap identifications. They also
+persist along each link between terminals by the rule for opening
+the edges. Thus every resolved cycle adjoins one open cluster of
+each parity. Every switch it visits contributes one incident edge
+to each such cluster.
+
+If two distinct cycles traverse a switch, the closed edge there
+separates distinct clusters. To see this, color the gaps of each
+row by the parity of the number of retained terminals of the first
+cycle strictly before the gap in that row. Noncrossing and closure
+under row matching make the coloring respect the chord identifications.
+The two colors agree at shared gaps and along each open edge, because
+vertical links give equal increments in both rows and long resolutions
+contribute an even number of terminals per row in the block.
+At a short switch visited by the two cycles the first cycle occupies
+one position, so \(L,R\) have different colors. At a long one it
+occupies both terminals in one row and neither in the other, so
+\(U,D\) have different colors.
+
+Apply Lemma~\ref{lem:graph} in both graphs. A uniformly chosen block
+among the \(m\) has probability at most \(C/\sqrt t\) of being a
+switch between distinct cycles each visiting at least \(t\) distinct
+switches. The padding contains no switches. For an infinite block
+sequence, the event at block zero with both cycles finite is witnessed
+by a finite number of blocks, since all needed matching edges have
+finite first-return certificates. For certificates of radius \(k\),
+a uniform block in the finite construction has the identical
+uncompleted \(2k+1\) block neighborhood in law except for a boundary
+probability at most \(2k/m\). The completion preserves all witnessed
+edges. Send \(m\) to infinity, then \(k\) to infinity. This gives
+the same bound at block zero. The finiteness input ensures that
+both cycles here are almost surely finite.
+
+\paragraph{From switches to physical sites.}
+In the infinite construction the physical sign rows are independent
+of the block lengths. Given the signs, require block zero to be short,
+at cost \(1/17\). Whenever the two cycles in the lemma occur, choose
+\(k=\lfloor h/2\rfloor\) even sites in each, as every matching edge
+changes parity. Let \(X,Y\) count the chosen sites in each list
+starting a short block, respectively. For any one site of each list,
+both start short blocks with conditional probability at least an
+absolute \(c>0\). Indeed in units of two sites, a renewal with steps
+1 and 2 hits any given future location with probability at least
+\(1/17\), by the two-term recursion starting at 1 and \(1/17\).
+Then require a step of size 1. Apply this successively in outward
+order on the right, and on the left first target the right boundary
+of the desired block. Adjacent short blocks are allowed.
+
+Thus \(\E[XY\mid\text{signs, initial short block}]\ge ck^2\)
+and \(X,Y\le k\). With probability at least \(c/2\), both are at
+least \(ck/2\), since otherwise the product is at most \(ck^2/2\)
+on the failure event. All these blocks are distinct switches visited
+by the respective cycles. The preceding bound with threshold
+\(ck/2\) proves the lemma, absorbing small \(h\) into the constant.
+\end{proof}
+
+\input{order.tex}
+\input{shells.tex}
+\input{marks.tex}
+\input{finite.tex}
+\begin{thebibliography}{9}
+\bibitem{main}
+\emph{Finiteness of components in the stationary infinite noodle},
+research manuscript and Lean 4 proof, 14 December 2026.
+\href{https://github.com/jeanfelixM/infinite-noodle/tree/32865befec7044a59b5f5ef46a1d3b87ca06f062}{Source and verification}.
+\bibitem{Hutch}
+T.~Hutchcroft, \emph{Locality of the critical probability for
+transitive graphs of exponential growth},
+\href{https://arxiv.org/abs/1808.08940v2}{arXiv:1808.08940v2}.
+\bibitem{Stanley}
+R.~P.~Stanley, \emph{Some questions related to meanders},
+\href{https://mathoverflow.net/questions/479341}{MathOverflow 479341}.
+\end{thebibliography}
+\end{document}

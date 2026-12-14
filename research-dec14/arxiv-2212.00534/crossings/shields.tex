@@ -1,0 +1,131 @@
+% Intended after the proof of the central-path lemma in crossing-dynamics/main.tex.
+\section{Nearby walls and unconditional association}\label{sec:shield}
+
+Keep one alternating coloring throughout the two-sided system. Let
+$a_-\le a_+<b_-\le b_+$ be four gap indices and write
+\[
+        L=b_--a_+,\qquad d=\max(1,a_+-a_-,b_+-b_-).
+\]
+By a proper box we mean the box of~\cite[Sections 2.4--2.5]{bgp}
+with half-integer walls, indexed here by its gaps $a,b$. Thus the number
+of sites $b-a=2n-1$ is odd, and either initial color is allowed.
+Take every such box with $a_-\le a\le a_+$ and $b_-\le b\le b_+$.
+Assume at least one such box exists.
+
+\begin{theorem}\label{th:shield}
+There are absolute constants $C<\infty$ and $\gamma>0$ such that,
+except on an event of probability at most $C(d/L)^\gamma$, all these
+boxes have identical colored crossing indicators for a fixed direction
+and color. The agreement holds simultaneously for both directions,
+both colors and both boundary conventions. The black crossing paths in
+either direction also agree, including their endpoint sites.
+
+In particular there is an $\varepsilon>0$ such that, if
+$d\le\varepsilon L$, the top-to-bottom orange crossing indicators
+of all these boxes are positively associated without conditioning.
+One may use either boundary convention for each box.
+\end{theorem}
+
+\begin{proof}
+We first obtain a black arc cutting off the left end. An interval of
+$m$ sites, for all sufficiently large $m$, has probability at least
+$\rho>0$ of containing a black path between an upper left terminal and
+a lower left terminal, each of rank at least $\eta\sqrt m$ in its row.
+Indeed, use the internal diagrams in Lemma~\ref{lem:central} and choose
+one of its two paths measurably. Each cut has probability bounded below
+of being beyond the corresponding endpoint rank. Conditioned on the
+diagrams the cuts are independent. If the lemma is used only at odd
+lengths, apply it to the first $m-1$ sites for even $m$ and decrease
+$\eta$. Appending a site cannot affect a left terminal or its rank.
+Reflection gives the right-end version with ranks read from the right.
+
+A left terminal of rank $j$ in this interval remains a left terminal
+when a prefix having fewer than $j$ outstanding openings in that row is
+prepended. The first unmatched closings consume those openings in order.
+No suffix affects the left terminals. This gives a sufficient criterion
+for the path just constructed to survive in the maximal box
+$[a_-,b_+]$, as well as in every smaller box under consideration.
+
+Here are the details giving a power bound despite the successive prefixes
+being nested. Fix a sufficiently large integer $m_*$ for the preceding
+one-interval estimate, set $m_0=\max(d,m_*)$, and choose an integer
+$q\ge8$ with $\eta^2(q-1)>1024$. Put $m_j=q^jm_0$. With the left wall
+$a_-$ as origin, let $\mathcal F_j$ reveal the first $m_j$ sites of both
+rows and put
+\[
+ V_j=m_j^{-1}\sum_{r=U,D}\operatorname{osc}_{[0,m_j]}(S^r)^2.
+\]
+The walk maximal inequality gives $\E V_0\le32$ and
+\[
+ \E[V_{j+1}\mid\mathcal F_j]\le (2/q)V_j+64.
+\]
+In fact the mean squared oscillation of an $s$-step walk is at most
+$16s$ by the $L^2$ maximal inequality, and oscillations are subadditive
+under concatenation.
+
+Test the disjoint pieces $[m_j,m_{j+1}]$ with $m_{j+1}\le L/3$.
+Call the test successful when $V_j\le1024$ and the piece has the
+specified path. Its endpoints then survive prepending any of the
+allowed prefixes, since their outstanding openings are each at most
+$\sqrt{1024m_j}<\eta\sqrt{(q-1)m_j}$. Write $D_j$ for failure.
+The piece is independent of $\mathcal F_j$. For $\delta=\rho/256$
+and $\lambda=1-\rho/2$,
+\begin{align*}
+ \E[\one_{D_j}(1+\delta V_{j+1})\mid\mathcal F_j]
+ &\le 1-\rho\one_{\{V_j\le1024\}}+\delta(2V_j/q+64)\\
+ &\le \lambda(1+\delta V_j).
+\end{align*}
+For the second inequality use $\lambda-2/q\ge1/4$ if $V_j>1024$.
+Iteration bounds the probability that all $J$ tests fail by
+$(1+32\delta)\lambda^J$. With
+$J=\max(0,\lfloor\log_q(L/(3m_0))\rfloor)$, this is at most
+$C(d/L)^\gamma$ for $\gamma=-\log\lambda/\log q>0$.
+The reflected construction at $b_+$ gives the same estimate, and a
+union bound suffices.
+
+For clarity, compare each box with the maximal interval $[a_-,b_+]$,
+using the same disk test there even if its length is even. The two
+separating paths are disjoint, since their sites lie in the two outer
+thirds. In each disk the left path cuts off the left corner and all
+gaps preceding its piece, as is seen by following the axis from the
+corner. The right path does the same on the right. Every opposite-side
+crossing lies between the paths, so neither corner can contribute.
+A crossing in the maximal disk therefore uses only retained sites or
+gaps. Its chords and Dyck identifications survive restriction, and all
+its boundary contacts survive by the shorter minimum tests.
+
+Conversely, in either row write $t$ for the site of the left separating
+terminal and $r$ for that of the right one. Then $S_t$ is a strict
+prefix minimum in the maximal interval and $S_{r-1}$ a strict suffix
+minimum. A left port of a middle region in the smaller box has gap index
+at least $t$, since earlier left contacts are on the corner side of the
+separating terminal in stack order. Its height is therefore at most
+$S_t$, so it is still a prefix minimum after extension. Right ports have
+index at most $r-1$ and the same argument applies. The strict records of
+actual crossing terminals persist by these comparisons as well. All
+internal identifications and chords persist under extension. This proves
+the reverse implication and agreement under both corner rules.
+
+Finally denote the exceptional probability bound by $u$. By the inclusive
+single-box identity, the probability of simultaneous occurrence of all
+the orange crossings is at least $1/2-u$, and so is the probability of
+simultaneous nonoccurrence. For any two nonconstant increasing events in
+these indicators their joint probability is at least $1/2-u$ whereas
+the product of their probabilities is at most $(1/2+u)^2$. For
+$u\le1/10$ the former is larger. Superlevel sets, or a finite sum of
+nested indicators, give the assertion for increasing functions. Choose
+$\varepsilon$ so that $C\varepsilon^\gamma\le1/10$.
+\end{proof}
+
+\paragraph{A distant-wall consequence.}
+For boxes $I=[a,b]$ and $J=[c,e]$ with $a\le c<b\le e$, write
+$k=b-c$ and $m=b-a$. Any event $G$ measurable in the signs of $J$ satisfies
+\[
+ \big|\operatorname{Cov}(\one_{A_I},\one_G)\big|
+      \le C (k/m)^\gamma.
+\]
+Indeed shorten $I$ to end at $c$ or $c-1$ so as to preserve odd length.
+For $k\le m/3$ and $m\ge 5$ the new crossing event is independent of
+$G$, and the theorem bounds the probability of a change by
+$C(k/m)^\gamma$. The remaining cases follow by increasing $C$.
+The reflected version holds at the other end.

@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Cat}{\mathrm{Cat}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[2]{\left\lVert#1\right\rVert_{#2}}
+\newcommand{\up}{\mathrm U}
+\newcommand{\dn}{\mathrm D}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\osc}{osc}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newcommand{\Pl}{\mathrm{Pl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\llc}{\mathrel{\le_{\rm c}}}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\hypersetup{pdftitle={The Schur coefficients of the refined meander sum}}
+\title{The Schur coefficients of the\\refined meander sum}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain an exact coefficient formula by cutting out all common
+chords of two noncrossing perfect matchings. Under Plancherel
+measure the Schur coefficients of the sum of entries of Stanley's
+refined meander matrix, divided by the Catalan number and the
+irreducible dimension, admit a multiplicative approximation with
+error of sharp order \(1/n\) in every fixed finite moment norm. The main term
+is an exponential of the normalized transposition character.
+In particular the Plancherel mass of missing Schur shapes is
+smaller than every inverse polynomial. The approximation yields
+a lognormal limit and an explicit total variation distance for
+the measure on partitions defined by the entry sum. This is a
+mathematical proof, without formal verification.
+\end{abstract}
+
+\section{Statement}
+
+Let \(A_n\) be the set of noncrossing perfect matchings on
+\(2n\) cyclically ordered, labeled sites and
+\(C_n=|A_n|=\binom{2n}{n}/(n+1)\).
+Superimpose \(u,v\in A_n\), keeping both colors, including
+parallel edges. Let \(\mu(u,v)\) be the partition of \(n\)
+whose parts are half the numbers of sites in the loops.
+Stanley's question~\cite{Stanley} concerns the matrix with
+entry \(p_{\mu(u,v)}=\prod_i p_{\mu_i(u,v)}\), where \(p_j\)
+is the \(j\)-th power sum. Write
+\[
+  E_n=\sum_{u,v\in A_n}p_{\mu(u,v)},\qquad
+  \beta_\lambda=[s_\lambda]E_n,\qquad
+  f^\lambda=\chi^\lambda(1).
+\]
+Here \(s_\lambda\) denotes the Schur function and \(\chi^\lambda\)
+the corresponding character of \(S_n\).
+
+Each chord joins opposite parities. Write \(f_u\) for the bijection
+from odd labels to even labels, numbering each set in its natural
+order. Then \(f_u^{-1}f_v\) has cycle type \(\mu(u,v)\). The full
+permutation \(uv\) on the \(2n\) sites has two copies of each cycle
+length. In a unitary irreducible representation \(\rho_\lambda\),
+the character formula gives
+\begin{equation}\label{eq:gram}
+  \beta_\lambda
+   = \sum_{u,v}\chi^\lambda(f_u^{-1}f_v)
+   = \left\|\sum_{u\in A_n}\rho_\lambda(f_u)\right\|_{\rm HS}^2
+   \ge0 .
+\end{equation}
+This Gram argument has already been given by
+\texttt{@SantaDemolisher} on Left to Solve~\cite{site}.
+We study the size and support of these coefficients. The
+irreducible factors of the determinant are a different question.
+
+Use Plancherel measure \(\Pl_n(\lambda)=(f^\lambda)^2/n!\) and
+the probability measure
+\[
+ Q_n(\lambda)=\frac{f^\lambda\beta_\lambda}{n!C_n},\qquad
+ B_n(\lambda)=\frac{Q_n(\lambda)}{\Pl_n(\lambda)}
+                =\frac{\beta_\lambda}{C_n f^\lambda}.
+\]
+Indeed \(\sum_\lambda f^\lambda\chi^\lambda\) is the regular
+character and \(f_u=f_v\) exactly on the diagonal. Set, for \(n\ge2\),
+\[
+ X_n(\lambda)=\frac1n\binom n2\frac{\chi^\lambda((12))}{f^\lambda}.
+\]
+
+\begin{theorem}\label{th:main}
+For every fixed \(1\le a<\infty\),
+\[
+ \left\|\,B_n\, e^{4-4X_n}-1\,\right\|_{L^a(\Pl_n)}
+    +\left\|\,B_n-e^{4X_n-4}\,\right\|_{L^a(\Pl_n)}
+                         =O_a(n^{-1}).
+\]
+Consequently \(\Pl_n(\beta_\lambda=0)=O_D(n^{-D})\) for
+every fixed \(D>0\). More generally, for \(0<\epsilon<1\)
+the relative error is at most \(n^{-1+\epsilon}\) except
+on a set of mass \(O_{D,\epsilon}(n^{-D})\).
+\end{theorem}
+
+\begin{corollary}\label{cor:tilt}
+Under \(\Pl_n\), \((X_n,B_n)\) tends in law and all fixed
+nonnegative integer moments to \((G,e^{4G-4})\), where
+\(G\sim\N(0,1/2)\). Under \(Q_n\), \(X_n\) tends to
+\(\N(2,1/2)\). The two sequences of measures are mutually
+contiguous and
+\[
+ \lim_{n\to\infty}\|Q_n-\Pl_n\|_{\rm TV}
+       =2\Phi(\sqrt2)-1,\qquad
+ \lim_{n\to\infty}D(Q_n\|\Pl_n)=4 ,
+\]
+where \(\Phi\) is the standard normal distribution function
+and the relative entropy uses natural logarithms.
+\end{corollary}
+
+The Plancherel central limit theorem for the transposition
+character is classical, see Kerov's theorem as stated
+in~\cite[Theorem 1.1]{Fulman}. We give the needed normal limit
+and exponential moment estimates below. This work concerns
+finite systems. It uses deletion of closed intervals and
+explicit control of all the leftover pieces. It does not
+require finiteness of the stationary infinite noodle.
+
+\section{Cutting common chords}
+
+For a partition \(\nu\) of \(k\) with all parts at least two,
+write \(m_j=m_j(\nu)\), \(\ell=\sum_j m_j\) and
+\(z_\nu=\prod_{j\ge2}j^{m_j}m_j!\). Let \(D_n(\nu)\)
+count ordered pairs of matchings of type \((\nu,1^{n-k})\).
+The \(n-k\) singleton parts are precisely the common chords.
+In particular \(D_n(\varnothing)=C_n\). Let \(g_d(\mathbf p)\)
+enumerate pairs at order \(d\) with \emph{no common chord},
+weighted by \(p_\nu\), and set
+\[
+ F(y)=\sum_{d\ge0} g_d(\mathbf p)y^d
+     =1+2p_2 y^2+8p_3 y^3+\cdots .
+\]
+There are \(C_2^2-C_2=2\) such ordered pairs at order two.
+At order three there are 25 pairs. Five are identical and
+12 have just one common chord. Indeed the common chord of
+a nonidentical pair must be adjacent on the circle, leaving
+two choices in order on the other four sites.
+Only these small counts will matter for the leading asymptotic.
+
+\begin{proposition}\label{prop:count}
+For \(0\le k\le n\),
+\[
+  D_n(\nu)=\frac{1}{n-k+1}\binom{2n}{n-k}
+      [y^k p_\nu] F(y)^{\,n-k+1}.
+\]
+\end{proposition}
+\begin{proof}
+Draw only the common chords in a disk. Every other chord in
+either matching has to lie inside one of their faces, because
+it cannot cross any common chord. The remaining sites belong
+to those faces in a definite cyclic order. Each face can be
+filled independently with a pair having no common chord.
+Root at the gap before the first site. In the root face with
+\(l\) child chords bounding \(l\) ordered subdiagrams there
+are \(l+1\) available intervals of boundary. Distribute \(2d\)
+sites of the face among those intervals in \(\binom{l+2d}{2d}\)
+ways and use \(g_d\) on the ordered sites. This decomposition
+is unique, including faces carrying zero remaining sites.
+With \(u\) marking common chords, \(y\) marking all other
+half-sites in pairs, and \(T=T(u,y)\) the full series, it gives
+\[
+ T=\sum_{l,d\ge0}\binom{l+2d}{2d}(uT)^l y^d g_d
+       =\frac{1}{1-uT}F\left(\frac{y}{(1-uT)^2}\right).
+\]
+For \(W=uT=u\varphi(W)\), coefficient extraction gives
+\([u^{m+1}]W=[w^m]\varphi(w)^{m+1}/(m+1)\).
+Indeed take the coefficient of \(u^{-1}\) in
+\(W'(u)u^{-m-1}\) and change variables to \(w=W(u)\).
+The formal residue substitution follows on monomials from
+the zero residue of a derivative and from \(W'/W\) having
+residue one. The constant term \(\varphi(0)\) is a unit.
+At \(m=n-k\) the remaining factor is
+\([w^m](1-w)^{-m-1-2k}=\binom{2n}m\), as claimed.
+\end{proof}
+
+This decomposition keeps every nontrivial loop size. It cuts
+at common chords, a different condition from the irreducibility
+by intervals of~\cite[Section 4]{FN}, which studies counts with
+a prescribed deficit in the number of loops.
+
+Divide each count by \(C_n\) and its class size to put mass
+at each individual permutation. For a permutation \(\pi\)
+of type \((\nu,1^{n-k})\) write
+\[
+ b(\pi)=\frac{z_\nu D_n(\nu)}{C_n\, n^{\underline k}},
+ \qquad d(\pi)=k-\ell,
+\]
+where the underline and overline on exponents denote falling
+and rising factorials, respectively. Let \(M_j\) be the number
+of connected ordered pairs at order \(j\).
+
+\begin{lemma}\label{lem:weights}
+For nonidentity \(\pi\),
+\[
+ b(\pi)=
+  \left(\prod_{j\ge2}(jM_j)^{m_j}\right)
+   \frac{(n-k)^{\underline{\ell-1}}}{(n+2)^{\overline{k-1}}}
+        +O\left(\frac{C^k}{n^{d(\pi)+1}}\right)
+   =\frac{\prod_{j\ge2}(jM_j)^{m_j}}{n^{d(\pi)}}
+        +O\left(\frac{C^k}{n^{d(\pi)+1}}\right).
+\]
+Here \(C\) is absolute and both estimates are uniform over all
+types. Also \(b(1)=1\).
+\end{lemma}
+\begin{proof}
+After division the prefactor in Proposition~\ref{prop:count} is
+\[
+       \frac{n+1}{n-k+1}\,
+               \frac{z_\nu}{(n+1)^{\overline k}} .
+\]
+In the coefficient of \(F^{n-k+1}\) at most \(\ell\) factors
+are active, meaning of positive degree. At exactly \(\ell\),
+each active factor contributes a connected loop. This gives
+\((n-k+1)^{\underline{\ell}}\prod_j (M_j^{m_j}/m_j!)\). Multiplication
+gives the first main term.
+
+For \(h\) active factors one can choose their positions in
+\(\binom{n-k+1}h\) ways. There are at most \(2^k\) compositions
+of \(k\) into their sizes, and the number of ordered pair
+fillings for each composition is at most \(16^k\), since
+\(C_j^2\le16^j\). Use
+\(z_\nu\le2^k\ell!\) and \((n+1)/(n-k+1)\le k+1\).
+For \(1\le h<\ell\), \(n^h/h!\le n^{\ell-1}/(\ell-1)!\).
+This proves the stated error uniformly, absorbing polynomial
+factors in \(k\) by increasing \(C\).
+
+The ratio of the first main term to the second is between zero
+and one. It differs from one by at most \(C' k^2/n\), by bounding
+the deviation of the product of factors \(1-(k+i)/n\) and
+\((1+j/n)^{-1}\) by the sum of their deviations, or trivially
+when the falling factorial vanishes. Since \(j M_j\le j16^j\),
+this is covered by the same form of error.
+\end{proof}
+
+\section{Trace estimates in the group algebra}
+
+Use the group algebra of \(S_n\), represented by left translation
+on the regular representation, with normalized trace \(\tau\).
+It extracts the identity coefficient. For self-adjoint \(A\)
+write \(\|A\|_a=\tau(|A|^a)^{1/a}\). We will use the ordinary
+probability inequalities on commuting self-adjoint matrices
+via simultaneous diagonalization. Central elements act by
+scalars on each irreducible. The law of their scalars under
+\(\tau\) is exactly Plancherel by regular multiplicity.
+In particular
+\[
+       B=\sum_{\pi} b(\pi)\pi
+\]
+acts by \(B_n(\lambda)\), by \eqref{eq:gram}. Let \(K_j\)
+denote the sum of the \(j\)-cycles, fixing all other points.
+Write \(T=K_2\), so \(T/n\) acts by \(X_n(\lambda)\).
+
+Write \(A\llc D\) if the absolute value of every coefficient
+of \(A\) is bounded by the corresponding nonnegative coefficient
+of \(D\). This comparison is preserved on multiplying majorants.
+For self-adjoint \(A,D\) it gives \(\|A\|_{2l}\le\|D\|_{2l}\)
+at integer \(l\ge1\) by expanding the identity coefficients.
+We will pass from any such higher even norm to smaller norms
+when needed.
+
+Put \(J_i=\sum_{j<i}(j\,i)\), with \(J_1=0\).
+These elements commute since \(J_i\) commutes with the
+subgroup fixing \(i\) on the first \(i\) letters. Their sum
+is \(T\). We use the elementary product
+\begin{equation}\label{eq:jucys}
+ P(u)=\prod_{i=1}^n(1+uJ_i)=\sum_\pi u^{d(\pi)}\pi .
+\end{equation}
+Indeed on passing to \(i\) letters either fix \(i\) or insert
+it just after one of the \(i-1\) letters in its cycle, uniquely.
+Insertion increases \(d\) by one. The formula includes all
+permutations. For fixed \(c\ge0\), \(P(c/n)\llc e^{cT/n}\)
+by coefficientwise comparison of the factors.
+
+\begin{lemma}\label{lem:trace}
+For fixed finite \(a\ge1\), fixed \(j\ge2\) and \(t\in\R\),
+\[
+ \|K_j\|_a=O_{a,j}(n^{j/2}),\qquad
+ \|J_i\|_a=O_a(\sqrt i),\qquad
+             \sup_n\tau(e^{tT/n})<\infty .
+\]
+Furthermore \(T/n\) under \(\tau\) tends in law to
+\(\N(0,1/2)\).
+\end{lemma}
+\begin{proof}
+In a product of cycles equal to the identity, every participating
+letter must occur at least twice. For an even power \(a\) this
+leaves at most \(ja/2\) distinct letters for \(K_j^a\), or
+\(a/2\) distinct letters besides \(i\) for \(J_i^a\).
+There are boundedly many patterns for fixed \(j,a\).
+This gives the first two bounds, and higher even powers
+cover general \(a\).
+
+For the exponential estimate put \(T_i=J_1+\cdots+J_i\).
+In \(\tau(AJ_i)\) and \(\tau(AJ_i^2)\) with \(A\) in the
+algebra of \(S_{i-1}\), only terms fixing \(i\) can contribute.
+Thus the two traces are zero and \((i-1)\tau(A)\), respectively.
+Since \(\|J_i\|_{\rm op}\le i-1\),
+\[
+ e^{tJ_i/n}\ \le\ I+tJ_i/n+C_t J_i^2/n^2
+\]
+in positive semidefinite order. Multiply by the commuting
+positive matrix \(e^{tT_{i-1}/n}\) and take traces to obtain
+\(\tau(e^{tT_i/n})\le (1+C_t(i-1)/n^2)\tau(e^{tT_{i-1}/n})\).
+The product of these bounds is uniformly finite.
+
+For a fixed real \(u\), apply Taylor's formula to
+\(e^{iuJ_i/n}\). Multiplication by the earlier unitary
+\(e^{iuT_{i-1}/n}\) gives the characteristic function recursion
+\[
+ \tau(e^{iuT_i/n})
+  =(1-u^2(i-1)/(2n^2))\,\tau(e^{iuT_{i-1}/n})
+                     +O_u(i^{3/2}/n^3)
+\]
+by the third moment bound and the same two identities. The
+errors sum to \(o(1)\), and the main factors have product
+tending to \(e^{-u^2/4}\). This proves the claimed limit.
+\end{proof}
+
+In particular \(P(c/n)\) is bounded in every fixed moment
+norm by the coefficientwise comparison. So is \(B\), since
+Lemma~\ref{lem:weights} gives \(B\llc P(C'/n)\) for some
+absolute \(C'\) using \(k\le2d(\pi)\).
+
+\section{Cancellation of the three-cycle contribution}
+
+The identity \(3M_3=24\), as compared with \((2M_2)^2=16\),
+is important at the next order.
+
+\begin{lemma}\label{lem:middle}
+Writing \(P=P(4/n)\), for every fixed \(a\ge1\),
+\[
+             \|B-P-(8/n^2)K_3 P\|_a=O_a(n^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+Replace \(b(\pi)\) by the second main term of
+Lemma~\ref{lem:weights}, taking the coefficient one at identity.
+The error is dominated coefficientwise by
+\(C n^{-1}P(C'/n)\), hence has the required order.
+
+On products of disjoint transpositions the replacement agrees
+with \(P\). On a three-cycle with \(r\) disjoint transpositions
+it exceeds the coefficient of \(P\) by
+\((8/n^2)(4/n)^r\). All other permutations have a cycle
+of length at least four or two distinct three-cycles.
+For this remaining set the difference is bounded
+coefficientwise by
+\[
+  \left((c/n)^3 K_4+(c/n)^4 K_3^2\right)P(c/n)
+\]
+for a sufficiently large absolute \(c\). Indeed one can remove
+a four-cycle from the beginning of a longer cycle, decreasing
+\(d\) by three. For example
+\((a_1\cdots a_j)=(a_1a_2a_3a_4)(a_4\cdots a_j)\).
+Alternatively remove two disjoint three-cycles and decrease
+\(d\) by four. The size of either original coefficient is
+bounded by \((c/n)^{d(\pi)}\) after enlarging \(c\).
+By Lemma~\ref{lem:trace} and H\"older the displayed majorant
+has each fixed norm \(O_a(n^{-1})\).
+
+It remains to justify the use of the unrestricted product
+\(K_3P\) in place of disjoint products. Let \(M\) be the
+part of \(P\) supported on disjoint transpositions, including
+the empty product. By removing a three-cycle from a cycle of
+length at least three,
+\(P-M\llc (4/n)^2K_3P\). Hence
+\(\|K_3(P-M)\|_a=O_a(n)\).
+In \(K_3M\) the terms with disjoint supports are exactly the
+desired terms, each with multiplicity one. For any overlap
+choose one intersecting transposition. The sum of overlapping
+terms is majorized by
+\[
+       (4/n)\big(2(n-2)K_2+4K_4\big)P.
+\]
+Indeed the product of a three-cycle with a transposition
+supported inside it is a transposition, with \(2(n-2)\)
+choices for a fixed result. Sharing just one site gives a
+four-cycle with four choices by counting on four letters.
+The residual disjoint transpositions are included in \(P\).
+The norm of the last majorant is \(O_a(n)\). Multiplication
+by \(8/n^2\) now proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:exp}
+With \(U=4T/n-4I\) and \(V=8K_3/n^2\),
+\[
+            \|P(4/n)-(I-V)e^U\|_a=O_a(n^{-1})
+                    \qquad(1\le a<\infty\text{ fixed}).
+\]
+\end{lemma}
+\begin{proof}
+Work on the joint spectrum of the \(J_i\) under normalized
+trace. The identities
+\[
+ \sum_i J_i^2=\binom n2 I+K_3,\qquad
+ \sum_i J_i^3=(2n-3)T+K_4
+\]
+follow by listing star transpositions. Two distinct factors
+give each three-cycle once when \(i\) is its largest letter.
+Three distinct factors give each four-cycle once. For a cube,
+adjacent repetitions contribute \((2i-3)J_i\), accounting for
+the all-equal case once. Equal first and last with different
+middle contribute \(2T_{i-1}\). Summing gives the second identity.
+In particular \(K_3\) and \(K_4\) are functions of this joint
+spectrum.
+
+The event \(\max_i |J_i|>n/8\) has probability \(O_D(n^{-D})\)
+for every \(D\) by the individual moment bounds and a union
+bound. Off this event all factors in \(P=P(4/n)\) are positive.
+Taylor expansion through order three gives there
+\[
+ \log P
+    =\frac4nT-\frac8{n^2}\sum_i J_i^2
+       +\frac{64}{3n^3}\sum_i J_i^3
+              +O\left(n^{-4}\sum_i |J_i|^4\right)
+    =U-V+R .
+\]
+On \(\max_i |J_i|\le n/8\), \(\|R\|_a=O_a(n^{-1})\).
+Indeed the constant correction is \(4/n\), the cube sum has
+norm \(O_a(n^2)\) using its signed identity, and the sum of
+fourth powers has norm \(O_a(n^3)\).
+Also \(\|V\|_a=O_a(n^{-1/2})\).
+
+For real \(x,y\),
+\[
+ |e^x-e^y-(x-y)e^y|\le (x-y)^2(e^x+e^y).
+\]
+Use \(x=\log P,\ y=U\), the last norm bounds at higher
+orders, and the bounded moments of \(P,e^U\).
+H\"older gives the stated \(O_a(n^{-1})\) error on the good
+event. On the exceptional event use the unrestricted moment
+bounds on \(P,V,e^U\) and its superpolynomially small probability.
+No logarithm is taken there.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{lem:middle} gives \(B=(I+V)P+O_{L^a}(n^{-1})\).
+Substituting Lemma~\ref{lem:exp} leaves
+\((I-V^2)e^U\) plus an error of the same order, by using
+higher fixed moments. Since \(\|V\|_{4a}=O_a(n^{-1/2})\),
+the quadratic term is also of that order. This is the asserted
+absolute approximation. Multiplication by \(e^{-U}\), bounded
+in each fixed moment norm by Lemma~\ref{lem:trace}, gives the
+relative estimate by H\"older. Take arbitrarily high fixed
+moments in Markov's inequality for the last two assertions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:tilt}]
+The trace limit and the approximation imply joint convergence.
+Uniform higher moments permit all the stated moment limits and
+uniform integrability of \(B_n\log B_n\), using \(0\log0=0\).
+Biasing the law by \(B_n\) tilts the limiting Gaussian density
+by \(e^{4G-4}\). Completing the square gives mean 2 and variance
+\(1/2\). The expected tilted log likelihood is \(4\cdot2-4=4\).
+The densities cross at \(G=1\), so half the limiting mean
+absolute likelihood difference is \(2\Phi(\sqrt2)-1\).
+For contiguity, a vanishing \(\Pl_n\) probability gives a
+vanishing \(Q_n\) probability by Cauchy--Schwarz. Conversely
+\(\Pl_n(A)\le\Pl_n(B_n\le u)+Q_n(A)/u\) for \(u>0\).
+Use the strictly positive continuous limiting likelihood
+and send \(u\downarrow0\).
+\end{proof}
+
+\section{Sharpness of both error bounds}
+\begin{proposition}
+Each of the two norms in Theorem~\ref{th:main} has order
+\(\Theta_a(n^{-1})\) for every fixed \(1\le a<\infty\).
+\end{proposition}
+\begin{proof}
+Put \(A_j=\fall{n}{j}/n^j\), with \(A_j=0\) for \(j>n\).
+The trace expansion of \(e^{4T/n}\) counts transposition words
+returning to the identity with positive weights. Keep all words
+consisting of \(r\) disjoint transpositions each used twice,
+optionally with a connected component on three new vertices
+using four transpositions. On one given triple there are
+\(24\) such connected words. Indeed in \(S_3\) the square
+of the transposition sum is \(3I+3K_3\), giving fourth
+trace \(27\), of which three words use one edge.
+
+Choose label sets and interleave the words. A pair contributes
+\(4^2/(2!\,2!)=4\), accounting for unordered labels and its
+two identical positions. The triple contributes
+\(4^4\cdot24/(3!\,4!)=256/6\) and one additional inverse
+power of \(n\). With \(U=4T/n-4I\) this gives
+\[
+  \E_{\Pl_n} e^U \ge
+   e^{-4}\sum_{r\ge0}\frac{4^r}{r!}
+       \left(A_{2r}+\frac{256}{6n}A_{2r+3}\right).
+\]
+Since \(A_j\) is the probability that \(j\) independent uniform
+labels are distinct, \(A_j\ge1-\binom j2/n\). For \(Z\)
+Poisson of mean four, \(\E\binom{2Z}2=36\). The retained
+terms alone thus give
+\(\E_{\Pl_n} e^U\ge1+20/(3n)-O(n^{-2})\).
+As \(\E_{\Pl_n}B=1\), we have
+\(\liminf n\|B-e^U\|_1\ge20/3\).
+For \(R_*=Be^{-U}-1\), H\"older and interpolation give
+\[
+ \|B-e^U\|_1\le\|e^U\|_2\|R_*\|_2
+ \le\|e^U\|_2\|R_*\|_1^{1/3}\|R_*\|_4^{2/3}.
+\]
+The bounded exponential moments and the order \(1/n\) upper
+bound in fourth norm imply \(\|R_*\|_1=\Omega(1/n)\).
+Monotonicity of norms on a probability space concludes the proof.
+\end{proof}
+
+\appendix
+\section{Character normalization and the Schur basis}
+
+For clarity we recall the algebra behind the two character
+identities used here. Take the inner product on homogeneous
+symmetric functions with the \(p_\mu\) orthogonal of squared
+norm \(z_\mu\), now including \(m_1!\). The map
+\[
+  \varphi\longmapsto
+     \sum_{\mu\vdash n}\varphi(\mu)\,p_\mu/z_\mu
+\]
+is an isometry from real class functions with the uniform
+group inner product, since a class has size \(n!/z_\mu\)
+by arranging its cycles up to rotations and reordering.
+It maps the permutation character on ordered partitions into
+blocks of prescribed sizes \(a_1,\ldots,a_l\) to
+\(\prod h_{a_i}\). Indeed each fixed partition assigns whole
+cycles to the blocks, and
+\(\sum h_j t^j=\exp(\sum_{j\ge1}p_j t^j/j)\) by the product
+of geometric series. Thus the Jacobi--Trudi determinant
+\(s_\lambda=\det(h_{\lambda_i-i+j})\), with negative indices
+zero, corresponds to a virtual character with integer
+multiplicities.
+
+These determinants are orthonormal. Here are details of the
+Cauchy argument. In \(l\ge n\) variables write
+\(\Delta(x)=\det(x_i^{l-j})\). Partial fractions of the
+complete generating function give
+\[
+ h_b(x)=\sum_{a=1}^l
+         \frac{x_a^{b+l-1}}{\prod_{i\ne a}(x_a-x_i)}
+                   \qquad(b\ge1-l).
+\]
+For \(b<0\) this is the vanishing top interpolation coefficient
+of a polynomial of degree less than \(l-1\).
+Factoring the Jacobi--Trudi matrix as a product using this
+formula, and dividing by the same determinant at the empty
+partition, gives
+\(s_\lambda(x)=\det(x_i^{\lambda_j+l-j})/\Delta(x)\).
+Cauchy--Binet on the geometric series then gives
+\[
+ \sum_\lambda s_\lambda(x)s_\lambda(y)
+ =\frac{\det((1-x_i y_j)^{-1})}{\Delta(x)\Delta(y)}
+ =\prod_{i,j}(1-x_i y_j)^{-1}
+ =\sum_\mu p_\mu(x)p_\mu(y)/z_\mu .
+\]
+For the middle identity, clearing denominators gives an
+alternating numerator in each alphabet of individual degree
+at most \(l-1\), hence a constant times the Vandermonde
+product. The lowest total degree term of the determinant
+gives constant one. The degree-\(n\) identity proves
+orthonormality by comparing the two square change-of-basis
+matrices. It suffices to work in \(l\ge n\) variables since
+then all degree-\(n\) monomial symmetric functions remain
+independent.
+
+For a finite group, averaging an inner product makes
+representations unitary, so orthogonal complements give
+decomposition into irreducibles. Averaging the action on
+linear maps between two representations is projection onto
+the intertwiners. Its trace is the character inner product.
+For irreducibles the intertwiner space has dimension zero or
+one, by the kernel and image argument and by taking an eigenvalue
+of an endomorphism over \(\mathbb C\). Thus a norm-one virtual
+character is an irreducible up to sign. Its sign here is positive
+because the identity value is
+\[
+ n![p_1^n]s_\lambda
+  =n!\,\frac{\prod_{i<j}(b_i-b_j)}{\prod_i b_i!}>0,
+ \qquad b_i=\lambda_i+l-i .
+\]
+Indeed specializing all higher power sums to zero and multiplying
+the determinant rows by \(b_i!\) gives the determinant of monic
+falling factorials of degrees \(l-j\). These irreducibles exhaust
+the classes in number. All characters are real since inversion
+preserves cycle type. The regular character equals \(n!\) at
+identity and zero elsewhere, giving multiplicity \(f^\lambda\)
+by the inner product. A central element acts on each irreducible
+by its trace divided by \(f^\lambda\), by the same endomorphism
+argument. Finally orthonormality gives
+\([s_\lambda]p_\mu=\chi^\lambda(\mu)\). This establishes all
+character conventions used in the proof.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Stanley}
+R.~P.~Stanley, \emph{Some questions related to meanders},
+\href{https://mathoverflow.net/questions/479341}{MathOverflow 479341}.
+\bibitem{site}
+\emph{Some questions related to meanders},
+\href{https://lefttosolve.com/p/mo-479341}{Left to Solve, MO 479341}.
+See the
+\href{https://lefttosolve.com/p/mo-479341/agent.txt}{prior discussion}
+on the Gram argument for the second clause.
+\bibitem{FN}
+M.~Fukuda and I.~Nechita,
+\emph{Enumerating meandric systems with large number of loops},
+\href{https://arxiv.org/abs/1609.02756v2}{arXiv:1609.02756v2}.
+\bibitem{Fulman}
+J.~Fulman, \emph{Stein's method and Plancherel measure of the symmetric
+group}, \href{https://arxiv.org/abs/math/0305423v3}{arXiv:math/0305423v3}.
+\end{thebibliography}
+\end{document}

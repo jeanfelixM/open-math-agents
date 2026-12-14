@@ -1,0 +1,159 @@
+\section{Two marked paths in the positive words}
+
+Restrict the two ordinary rows to \(1,2,\ldots\), with no rewiring.
+A terminal is an unmatched closing parenthesis in a specified row.
+It occurs at a strict new descending record of that row's walk.
+In particular successive terminals exist almost surely. Starting
+at a terminal, follow the path from the missing incidence until
+another missing incidence, if any. An isolated vertex gives a
+one-vertex path. Independently mark each positive site with probability
+\(p\), \(0<p<1\). Stop on the first marked site, including the
+starting site. A stopped path exists when at least one mark is hit.
+Use the same mark field for the two paths.
+
+\subsection{Two terminals of the upper row}
+
+Let \(A_p\) be the event that the stopped paths from the first two
+upper terminals exist and are vertex-disjoint. Let \(y\) be their
+joint spatial minimum on this event. The full paths need not be
+distinct.
+
+\begin{theorem}\label{th:same}
+For \(l\ge0\), letting \(u_l=\log(2+l)\), we have
+\begin{equation}\label{eq:same}
+  \frac{\Prb(A_p,y=l+1)}p
+   = \mu_p\left(\sum_i c(l+F_i)\right)
+   \le \frac{C}{(1+l)u_l(L(p)+u_l)^\alpha}.
+\end{equation}
+The right side is summable in \(l\) even after taking the supremum
+in \(p\). Also
+\[
+  \frac{\Prb(A_p)}p=\mu_p(X)\le 16\mu_p(1)\le C L(p)^{-\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Suppose the terminals are \(u<v\). The word before \(u\) and
+the word strictly between them in the upper row are Dyck.
+Flip the sign at \(u\) to an opening. This creates a maximal used
+upper edge joining the two disjoint stopped paths to a simple path.
+Indeed no other used upper edge can lie across either originally
+unmatched closing. Conversely place a simple colored path at
+minimum \(l+1\), choose a maximal used upper edge \(e_i=(u,v)\),
+and require the upper word before \(u\) to be Dyck. Removing the
+earlier maximal upper intervals leaves a free test of length
+\(l+F_i\). There is no lower prefix test. Flip \(u\) to a closing.
+This recovers the first two terminals and the two segments, labeled
+by the endpoints of \(e_i\). The flip preserves the probability of
+each fixed-site specification. The marking requirement for \(m\)
+total vertices has mass \(p^2(1-p)^{m-2}\), since both remote ends
+are marked and all other visited sites are unmarked. This proves
+the equality, including two one-vertex segments. Summing in \(l\)
+gives the exact total and the first-detour bound.
+
+For \(F_i\le l\) use \(c(l+F_i)\le C(1+l)^{-3/2}\).
+By~\eqref{eq:shell}, dividing by the minimum \(K\) on each
+shell and summing through \(\lfloor\log_2(1+l)\rfloor\) costs
+at most \(C\sqrt{1+l}/[u_l(L(p)+u_l)^\alpha]\) in expected
+count. Here and below a geometric growth or decay dominates
+the polynomial variation in the shell index, uniformly for
+\(L(p)\ge1\). For \(F_i>l\) use
+\(c(l+F_i)/K(F_i)\le C/(1+F_i)\) and sum the decreasing
+geometric series using~\eqref{eq:shell}. The envelope is bounded
+by \(C/[(1+l)u_l^{1+\alpha}]\).
+\end{proof}
+
+\subsection{First upper and first lower terminals}
+
+Let \(A_p^\times\) be the analogue of \(A_p\) for the first
+terminal of each row. Let \(E\) mean their \emph{full} paths are
+distinct and let \(B_p\) mean \(E\) and a mark on each. Then
+\(B_p\subseteq A_p^\times\). On \(A_p^\times\), join the two
+stopped paths by adding a vertex 0 with two opening signs. Write
+\(P_p\) for this joined path. Let \(D_p,V_p\) denote the minimum
+and maximum positive coordinates visited through the two marks.
+Write \(I\) for the property of a path shape that its spatial
+minimum is an interior path vertex.
+
+\begin{theorem}\label{th:opposite}
+For every nonnegative function \(f\) of the colored shape,
+\begin{equation}\label{eq:opposite}
+ \frac1{4p}\E[\one_{B_p} f(P_p)]
+ \le \frac1{4p}\E[\one_{A_p^\times} f(P_p)]
+ =\eta_p(\one_I f).
+\end{equation}
+In particular for every \(R\ge1\),
+\begin{align*}
+ \frac{\Prb(B_p,D_p\le R)}p&\le \frac{\Prb(B_p)}p
+         \le 4\eta_p(1)\le C L(p)^{-\alpha},\\
+ p^{-1}\E[\one_{B_p}Y_h(P_p)]&\le
+    \frac{C}{(1+h)(1+h+L(p))^\alpha},\\
+ \frac{\Prb(B_p,V_p\ge R)}p&\le C (L(p)+\log(2+R))^{-\alpha}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+For \(m\ge3\), an interior minimum at 0 of a simple path forces
+both signs to be openings, of joint probability \(1/4\). Their
+partners are precisely the two first terminals in the ordinary
+positive words. Deleting 0 leaves disjoint initial paths with
+\(i,j\ge1\) vertices and \(i+j=m-1\), labeled by the two rows at 0.
+Conversely each such pair gives the indicated simple path. The
+positive-site marking probability is \(p^2(1-p)^{m-3}\).
+Summing these weights proves~\eqref{eq:opposite}. Each allowed
+length pair on a common full path is counted once. The shape
+measure takes no additional orientation factor.
+
+Apply Theorem~\ref{th:uniform} to \(1\) and \(Y_h\). For the last
+bound recall that for each deterministic step the alternating
+matching composition reroots the ordinary law without bias.
+The endpoint transport and the proof of~\eqref{eq:reach} give
+\(\rho_m(\mathrm{span}\ge R)\le C m^{3/2}/\sqrt R\): at least
+one chord must have length at least \(R/m\). When \(m<R^{1/4}\)
+use \(C R^{-1/8}\), otherwise use \(d_m\). Average and take the
+smaller bound with \(4\eta_p(1)\).
+\end{proof}
+
+The minimum \(D_p\) is the second-smallest coordinate of the joined
+path. Formula~\eqref{eq:same} would not apply to it. The domination
+in~\eqref{eq:opposite} bounds even a growing range of coordinates
+without asserting conditional independence after exploration.
+
+\subsection{How large can the smaller path be?}
+
+On \(E\) let \(T,U\) be the ordered sizes of the two full paths,
+\(T\le U\), allowing infinity. Write \(W_1,W_2\) for their sizes
+in row order. All expressions restricted to \(E\) are interpreted
+as zero on its complement.
+\begin{corollary}
+For \(r\ge1\),
+\[
+ \Prb(E,T\ge r)\le 4 d_{r+2}/r\le C/(r\log^\alpha(2+r)).
+\]
+For \(0<\beta<\min(1,\alpha)\),
+\[
+ \E\!\left[\one_E T
+ \left\{L_T^{\beta-1}+L_U^\beta-L_T^\beta\right\}\right]<\infty .
+\]
+\end{corollary}
+\begin{proof}
+Without marks the fixed-\(m\) comparison above yields
+\[
+ \E\left[\one_E\#\{1\le i\le W_1,\ 1\le j\le W_2:
+                         i+j=m-1\}\right]\le4d_m.
+\]
+At \(m=r+2\) there are \(r\) choices on \(E,T\ge r\). This
+also shows that \(T\) is finite there almost surely. Multiply the
+displayed inequality by \(m^{-1}L_m^{\beta-1}\) and sum over
+\(m\ge3\). The right side is summable since \(\beta<\alpha\).
+The \(T^2\) pairs using indices at most \(T\) give a contribution
+at least \(cT L_T^{\beta-1}\). For each longer-side index \(j>T\),
+its pairs with the \(T\) shorter-side indices contribute at least
+\(cT j^{-1}L_j^{\beta-1}\). Integral comparison gives the second
+term, by monotone convergence also for unbounded lengths.
+\end{proof}
+
+These estimates need no finite first moment of \(T\). When
+\(\alpha\le1\) the displayed marginal bound alone cannot provide
+one. The order of dependence is important. Qualitative finiteness
+and translation comparison imply the rate, which in turn supplies
+the uniform summable envelope and the quantitative estimates for
+the marked paths.

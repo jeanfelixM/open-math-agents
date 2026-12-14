@@ -1,0 +1,838 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\hypersetup{pdftitle={The shape of balls in periodic Cantor corridors}}
+\title{The shape of balls in periodic Cantor corridors}
+\author{Research manuscript developed in Codex}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the periodic product of fat Cantor sets in Nate River's
+question we determine the large-time volume ratio to arbitrary
+accuracy. The limit lies strictly between the taxicab and
+Euclidean comparisons in every dimension at least two. The error
+at finite time is $O(1/t)$. In the plane every direction except
+the axes has strictly positive excess cost over Euclidean motion.
+We compute the quadratic coefficient of that excess near an axis
+and the quadratic and cubic logarithmic terms in the area as the gaps shrink.
+A finite graph gives a certified approximation to the limiting
+body in any dimension. We also give the separate strip estimate
+used in a Lean proof of the planar convergence and strict bounds.
+\end{abstract}
+
+\section{Question and answer}
+
+At stage $k\ge1$ remove the middle open interval of length
+$\alpha^k$ from each interval surviving from the previous stage,
+starting at $[-1/2,1/2]$. Here $0<\alpha<1/3$. Extend the
+intersection periodically with period one to a closed set $C$
+on the line. In dimension $n\ge2$ write
+\[
+  T=\R^n\setminus C^n,\qquad
+  d(x,y)=\inf_{\xi:x\to y,\ \xi\subset T}\operatorname{length}(\xi),
+  \qquad u(x)=d(0,x).
+\]
+Lengths are Euclidean. Below we justify extending $d$ and $u$ by
+continuity. In dimension one the open set is disconnected and this
+finite extension from the origin does not exist.
+
+Write $\abs{x}$ for the Euclidean norm, $|x|_1$ for the sum of
+absolute coordinates and $\omega_n$ for the Euclidean unit ball
+volume. We answer \cite{river}, including the strict bounds in
+the planar statement of \cite{site}.
+
+\begin{theorem}\label{th:main}
+There is a norm $v$ with unit ball $K$ such that
+\[
+  v(x)=\lim_{t\to\infty}\frac{u(tx)}t,\quad
+  \sup_{x\in\R^n}\abs{u(x)-v(x)}\le n(n+3),
+\qquad
+  K=\overline{\operatorname{conv}}
+       \left\{\frac h{u(h)}:0\ne h\in\Z^n\right\}.
+\]
+The ratio in the question satisfies
+\[
+ \frac{\vol\{u\le t\}}{\omega_n t^n}
+    =c_n(\alpha)+O_n(t^{-1}),\qquad
+ \frac{2^n}{n!\,\omega_n} < c_n(\alpha)=\frac{\vol K}{\omega_n}<1 .
+\]
+For computable $\alpha$ the limit body admits inner and outer
+rational polytope approximations with arbitrarily small
+multiplicative error.
+\end{theorem}
+
+Set $g=\alpha/(1-2\alpha)$, $b=1-g$ and
+$\gamma=1-\log 2/\log(1/\alpha)>0$. Thus $g,b$ are the lengths per
+period of the gaps and of $C$, respectively.
+
+\begin{theorem}\label{th:plane}
+In dimension two, as $s\to0$ for fixed $\alpha$,
+\[
+ v(1,s)=1+\frac12\left(g+\frac b{\sqrt g}\right)^2s^2
+                      +O_\alpha(\abs{s}^{2+\gamma}).
+\]
+On the entire punctured plane,
+\[
+ v(x)-\abs{x}\asymp_\alpha
+             \frac{\min(\abs{x_1},\abs{x_2})^2}{\abs{x}} .
+\]
+As $\alpha\downarrow0$ the area ratio satisfies
+\[
+  c_2(\alpha)=\frac2\pi+\frac4\pi\alpha
+              -\frac4\pi\alpha^2\log(1/\alpha)+O(\alpha^2).
+\]
+\end{theorem}
+
+The existence of a stable norm for a periodic length metric and its
+bounded distance estimate are classical \cite{burago}. Sa\'ul RM
+suggested directional limits in the discussion of \cite{river}.
+Earlier submissions \cite{earlier} address versions of the
+convex-body limit. We include the metric argument, then prove
+strictness, quantitative approximation and the planar estimates.
+The Lean proof concerns precisely the planar existence and two
+strict inequalities, with the Lipschitz extension included.
+
+\section{The metric and its large-scale limit}
+
+Let $\ell_j$ be the length of one surviving interval at level $j$,
+so $\ell_0=1$, $2\ell_{j+1}=\ell_j-\alpha^{j+1}$. Inductively
+$\ell_j\ge\alpha^j$, and the ratio of successive lengths lies
+between $(1-\alpha)/2>1/3$ and $1/2$. This proves that the complement
+is dense. The gap length removed through level $k$ is $g_k=g-T_k$,
+where
+\[
+  T_k=\frac{\alpha(2\alpha)^k}{1-2\alpha},\qquad
+  b_k=1-g_k=2^k\ell_k=b+T_k .
+\]
+In each level-$k$ interval the fraction lost to subsequent gaps
+is $T_k/b_k$.
+
+\paragraph{The completion.}
+An axis-parallel hyperplane with a coordinate in a gap is entirely
+free. For $x,y\in T$, choose free coordinates $i,j$ at $x,y$.
+If $i\ne j$, first change coordinate $j$ to $y_j$ keeping $i$
+fixed, then finish the trip keeping $j$ fixed. If $i=j$, use a
+second coordinate and move it to a free value arbitrarily close
+to its initial value, change coordinate $i$ and finish. The
+extra cost tends to zero. Consequently
+\[
+  |x-y|\le d(x,y)\le |x-y|_1 .
+\]
+This proves existence and uniqueness of the continuous extension to
+all pairs, with the same bounds. Integer translations and signed
+coordinate permutations are isometries. In the completion a segment
+fixing any one coordinate costs just its length, by approximation
+by a free hyperplane. This also holds if one coordinate lies throughout
+in a single \emph{closed} gap, meaning the closure of an open gap.
+For that case move the two endpoints slightly inside the open slab.
+
+\paragraph{The stable norm.}
+For each integer vector $h$ the numbers $u(jh)$ are subadditive
+in $j$. Their quotients by $j$ converge to the infimum, by writing
+$j$ as a multiple of any fixed positive integer plus a bounded
+remainder. The limit is symmetric, integer homogeneous and
+subadditive on the lattice. It extends by rational homogeneity and
+continuity to a norm $v$ with $|x|\le v(x)\le |x|_1$. Since
+$u(tx)/t$ is uniformly Lipschitz in $x$ and $u$ is Lipschitz, first
+rounding time on rational rays and then using their density proves
+the asserted limit. The formula for $K$ follows from $v(h)\le u(h)$
+on the lattice and the limits of $jh/u(jh)$ on every such ray.
+
+\paragraph{Bounded error.}
+We give the curve-cutting argument of Burago and Perelman
+\cite[Lemma 8.2 and notes to Chapter 8]{tran}. Use the following
+form of the lemma. For any continuous $\xi:[0,1]\to\R^m$ there
+are at most $(m+1)/2$ subintervals with disjoint interiors on
+which the sum of the increments is half the total increment.
+Indeed, for $z$ on the unit sphere $S^m$ cut at the partial
+sums of $z_i^2$, $1\le i\le m+1$. The sum of increments weighted by
+$\operatorname{sgn}z_i$ is continuous and odd, with vanishing
+terms at zero coordinates. It vanishes somewhere by Borsuk--Ulam.
+Choose a sign with fewer occurrences, either in a tie.
+
+For completeness, the odd-map fact here follows by a parity count.
+If an odd continuous map to $\R^m$ had no zero, label vertices of a
+fine antipodal triangulation by the signed index of the largest
+absolute output coordinate, breaking ties by index. No edge has
+opposite labels, by compactness and uniform continuity. Use
+subdivisions of the cross-polytope boundary projected radially,
+respecting nested coordinate spheres $S^j$ and their two hemispheres
+with common equator $S^{j-1}$. Call a simplex alternating when the
+absolute labels are distinct and in increasing order their signs
+alternate. A positive alternating simplex starts with a plus.
+In a $j$-simplex the number of positive alternating facets is odd
+exactly when the simplex is alternating. Indeed repeated absolute
+labels give zero or two possibilities. With distinct labels, a
+single adjacent equal-sign pair allows either of its two deletions
+or neither, and two or more such pairs give none. With alternating
+signs only deletion at an end works, and exactly one choice starts
+positive. Count such facets modulo two in one closed hemisphere
+of $S^j$. Interior facets cancel. Positive alternating facets on
+the equator occur in number equal to all alternating top simplices
+of one hemisphere of $S^{j-1}$, by antipodality. Induction from
+one point of $S^0$ yields an odd count of alternating $m$-simplices
+on a hemisphere of $S^m$, impossible with $m$ absolute labels.
+
+Apply the lemma with $m=n+1$ to a path in $T$ from $0$ to $2h$,
+$h\in\Z^n$, with accumulated length appended as the last coordinate.
+Write $p\le(n+2)/2$ for the number of selected pieces. Their spatial
+increments sum to $h$, their lengths to half the total. Starting at zero, translate
+each successive piece by an integer vector to bring its initial
+point within $n/2$ in $|\cdot|_1$ of the preceding endpoint. The
+sum of all joining distances is at most $np/2$. The final displacement
+error is bounded by the same sum of taxicab lengths. Thus
+\[
+ u(h)\le\tfrac12 u(2h)+n(n+2)/2,\qquad
+ 0\le u(h)-v(h)\le n(n+2)
+\]
+by iteration. Rounding an arbitrary point to the lattice costs
+at most $n/2$ for each of $u$ and $v$. With $B=n(n+3)$ this gives
+\[
+       (t-B)K\subseteq\{u\le t\}\subseteq(t+B)K\qquad(t>B).
+\]
+This proves the rate in Theorem~\ref{th:main}.
+
+\section{Directions with Euclidean speed}
+
+\begin{proposition}\label{pr:contact}
+For a Euclidean unit vector $w$, $v(w)=1$ if and only if there is
+$z\in\R^n$ such that
+\[
+ \one_{C^n}(z+tw)=0\quad\text{for almost every }t\in\R .
+\]
+This holds whenever some coordinate of $w$ is zero. When all are
+nonzero, every direction of equality belongs to one of a finite
+list of rational hyperplanes through zero, depending on $n,\alpha$.
+\end{proposition}
+\begin{proof}
+A zero coordinate can be held fixed in a gap. For sufficiency in
+general, on any bounded interval of the line, $d$ between the
+endpoints equals Euclidean distance. Indeed, cover all but
+arbitrarily little length by finitely many disjoint closed intervals
+in the open preimage of $T$, and use $d\le|\cdot|_1$ on the
+remaining pieces. Bounded costs to connect at the two ends disappear
+after division by total length.
+
+For necessity take $v(w)=1$ and $w_i\ne0$ for every $i$. Use paths
+from zero to the integer vector nearest $Lw$ in $T$, of length
+$L+o(L)$ as $L\to\infty$. We can use polygonal paths since a compact
+path has a finite subdivision into arcs in single open gap slabs,
+where chords suffice. Parametrize by arc length. Their mean square
+velocity error from $w$ tends to zero, by expanding the square
+and using the displacement. For each positive integer $j$, on a
+sufficiently long such path some interval of length $2j$ has
+integrated square error at most $1/j$, by averaging over disjoint
+intervals. Recenter these pieces in time and translate by integer
+vectors to put their midpoints in $[0,1]^n$. Along a subsequence
+the midpoints tend to $z$. Cauchy--Schwarz gives uniform convergence
+on compact intervals to $z+tw$ and the velocities converge locally
+in $L^2$.
+
+We justify passing to the indicators despite the positive measure
+of the boundary. For one coordinate $y_j$ of these curves and
+$f=\one_C$, the integral of $f(y_j)y_j'$ on any fixed interval is a
+difference of values of a continuous primitive, by polygonality.
+The endpoints converge. We can replace $y_j'$ by $w_i$ at cost
+$o(1)$ and divide by $w_i\ne0$. Thus $f(y_j)$ converges weakly on
+interval tests to $f(z_i+tw_i)$. Uniform boundedness extends this to
+all $L^1$ tests on a compact interval. Test against the limiting
+indicator itself and against one to obtain strong $L^1$ convergence,
+using $|a-b|=a+b-2ab$ for bits. Products converge in $L^1$ too.
+They vanish on each approximating path.
+
+For the last assertion work modulo one. Choose a trigonometric
+polynomial $P$ with $0\le P\le1$, integral $b$, and
+$\int_0^1|P-\one_C|< b^n/(2n)$. For example, convolve with the
+Fej\'er kernel $m^{-1}|\sum_{j=0}^{m-1}e^{2\pi i jx}|^2$. Its
+integral is one and its mass away from any neighborhood of zero
+tends to zero by the geometric sum formula. Translations of $\one_C$
+are continuous in $L^1$, by approximation by the finite-stage sets.
+These facts give the stated approximation. Along any translated
+line with all $w_i\ne0$ the limiting mean absolute error in each
+coordinate is the same one-period error. The product error has
+upper mean below $b^n/2$. Unless $q\cdot w=0$ for a nonzero integer
+frequency $q$ of $\prod_iP(x_i)$, direct integration of exponentials
+gives mean $b^n$ for this product. Such a line cannot satisfy the
+zero-occupation condition.
+\end{proof}
+
+Since finitely many hyperplanes cannot fill space, there is a
+direction of strict Euclidean excess. At the other extreme there
+is a strict shortcut relative to $|\cdot|_1$ in direction $e_1+e_2$.
+Indeed in a trip from zero to $e_1+e_2$ take a short initial
+diagonal of increments $\alpha/4$ in those two coordinates in
+the central gap, then use the taxicab bound. Lattice repetition
+gives $v(e_1+e_2)<2$. By continuity both strict inequalities hold
+on open sets of directions. The unit taxicab ball has volume
+$2^n/n!$ by the orthant decomposition into simplices. This proves
+both strict volume inequalities.
+
+\begin{corollary}\label{cor:other}
+For all $n\ge2$,
+\[
+  \big[1+(\sqrt n-1)b^n\big]^{-n}\le c_n(\alpha)<1 .
+\]
+In particular $c_n(\alpha)\to1$ as $\alpha\uparrow1/3$.
+\end{corollary}
+\begin{proof}
+On a segment the cost is at most its length plus $\sqrt n-1$
+times the length spent in $C^n$, by the same finite-interval argument
+as above. Average the starting point uniformly over a unit cube.
+The mean fraction in $C^n$ is $b^n$ by periodicity and Fubini.
+Bounded endpoint costs and the limit on each ray give
+$v(w)\le1+(\sqrt n-1)b^n$ on the unit sphere.
+\end{proof}
+
+\paragraph{The distinction between two and higher dimensions.}
+For $n\ge4$ with $1/n<\alpha<1/3$, a line in direction
+$(1,\ldots,1)$ can lie entirely in $T$. Choose phases spaced $1/n$
+apart modulo one. The primary gaps cover every parameter value.
+In dimension two even zero occupation is impossible off the axes.
+
+\begin{lemma}\label{lem:positive}
+Every complete non-axial line in the plane meets $C^2$ in
+positive linear measure.
+\end{lemma}
+\begin{proof}
+By symmetry write the line as $y=sx+c$ with $0<s\le1$.
+Work in $y$ coordinates. Choose a level-$j$ survivor $B$ with
+$\ell_j\ge s>\ell_{j+1}$. Let $A$ be the image under $x\mapsto sx+c$
+of an integer translate of $[-1/2,1/2]$ whose image center is
+nearest the center of $B$. The centers differ by at most $s/2$.
+Thus the lengths are comparable within a factor three and their
+overlap is at least $s/2$.
+
+At each step refine the longer of the two, length $M$, by its
+two Cantor children, keeping the child overlapping the shorter
+interval, length $m$, most. The length ratio stays within three
+since each child length is in $[M/3,M/2]$. Overlap stays at least
+$\eta=(1-3\alpha)/2>0$ times the smaller of the two lengths.
+Indeed if the shorter interval lies inside the longer the larger
+overlap is at least $(m-\alpha M)/2\ge\eta m$. Otherwise the
+intersection contains an end of the longer, and the child at
+that end retains at least the minimum of the old overlap and
+the child length.
+
+Both levels tend to infinity. Stop once both relative losses
+to future gaps are less than $\eta/5$. The total loss is below
+$\eta(M+m)/5\le4\eta m/5$, strictly less than the overlap
+$\eta m$ guaranteed at this step. Thus the intersection of the
+two limiting sets has positive measure in $y$ coordinates.
+\end{proof}
+
+Proposition~\ref{pr:contact} and Lemma~\ref{lem:positive} give
+strict excess at every non-axial direction. The magnitude near
+the axes is computed below.
+
+\section{A finite graph and a certified error}\label{sec:finite}
+
+A step is $k$-admissible if it fixes one coordinate or stays in
+one closed gap slab from the first $k$ stages. Let $D_k$ be the
+infimum of sums of Euclidean lengths over such polygonal chains.
+The fixed-coordinate rule is essential even inside a box of
+surviving intervals. We have $d\le D_k$ by completion. On lattice
+endpoints $D_j(0,h)\downarrow d(0,h)$, because the finite subdivision
+of each compact path in $T$ uses only finitely many slabs.
+
+\begin{lemma}\label{lem:finite}
+The $D_k$ minimum is attained for any two endpoints, and each
+minimizer is monotone in every coordinate. For $h\in\Z^n$,
+\[
+  0\le D_k(0,h)-d(0,h)\le T_k|h|_1 .
+\]
+\end{lemma}
+\begin{proof}
+Cap the cost at the taxicab distance, so only finitely many slab
+labels are available. Label each step by one witness of admissibility.
+If a slab label repeats, shortcut from the beginning of its first
+occurrence to the end of its last occurrence by a chord of that
+slab. In each remaining block of fixed-coordinate steps group the
+displacements according to the fixed coordinate and replace each
+group by its sum. These steps can be translated freely, so at most
+$n$ are needed per block. The number of steps is now bounded.
+Compactness gives attainment since there are finitely many closed
+constraints in a bounded region. Any excursion returning to the
+same coordinate value after leaving it can be strictly shortened
+by a chord fixing that coordinate, even when the two cut points
+are internal to steps. This proves monotonicity.
+
+Take a minimizing $D_j$ chain with $j\ge k$. Replace each step
+of displacement $z$ witnessed by a later $i$-slab by the two steps
+$z-z_i e_i$ and $z_i e_i$, increasing cost by at most $|z_i|$.
+For a fixed $i$ the charged projections have disjoint interiors
+by monotonicity. Their total length is at most $T_k|h_i|$ by
+periodicity. Now take $j\to\infty$.
+\end{proof}
+
+This same argument compares two parameters. If their open sets of
+gaps modulo one are $G$ and $G'$, split each slab chord at the
+other system's finite-stage gaps in its witnessing coordinate.
+Only lengths outside those gaps need the two-step replacement.
+Letting both depths increase shows
+\[
+  v_{G'}(x)-v_G(x)\le |G\setminus G'|\,|x|_1
+\]
+where the set size denotes one-dimensional measure. Thus the
+stable balls depend continuously on $\alpha$ in the given open
+range, by finite-stage continuity and the uniform gap tails.
+
+\begin{proposition}\label{pr:graph}
+Given $k,m\ge1$ and rational $\tau>0$, one can construct a finite
+rational polytope $P$ satisfying
+\[
+  P\subseteq K\subseteq A P,\qquad
+  A=1+\sqrt n\,T_k+B_k(n/m+\sqrt n\,\tau),\qquad
+  B_k=(n+1)(2^k-1)+1 .
+\]
+\end{proposition}
+\begin{proof}
+In $[0,1]$ put cuts at the endpoints and all old gap endpoints,
+then subdivide each intervening interval into $m$ equal parts.
+Take the product grid of the closed unit cube. Draw both orientations
+of each $k$-admissible chord between distinct vertices. Identify
+opposite faces modulo $\Z^n$ \emph{after} testing admissibility,
+retaining parallel edges and loops. For an edge from $x$ to $y$
+with representatives $\bar x,\bar y\in[0,1)^n$ record
+\[
+ z_e=(y-\bar y)-(x-\bar x)\in\Z^n,\qquad
+ w_e\in [|y-x|,|y-x|+\tau]\cap\mathbb Q.
+\]
+Use the same weight for the reverse. All ordering and incidence
+tests are prescribed by construction. For computable $\alpha$,
+rounding a length approximated within $\tau/2$ upwards by $\tau/2$
+gives a suitable rational weight.
+
+Let $P$ be the convex hull of zero and the vectors
+\[
+   \frac{\sum_{e\in Q}z_e}{\sum_{e\in Q}w_e}
+\]
+over all simple directed cycles $Q$, allowing loops. Each cycle
+lifts to a chain joining some point to its translate by the
+integer numerator. Repeating the chain and using bounded endpoint
+connections gives $P\subseteq K$. Axis loops give interior.
+Conversely a closed walk of displacement $h$ yields a bound on
+the gauge of $h$ for $P$ by the walk cost, by cycle decomposition.
+
+For $h\in\Z^n$, $H=|h|_1$, take a minimizing $D_k(0,h)$ chain
+with no repeated slab label and at most $n$ fixed-coordinate steps
+per block. By monotonicity at most $S=(2^k-1)H+n$ slab labels can
+occur, counting one endpoint gap extra in each coordinate. Cut at
+integer planes, adding at most $H$ cuts. Plateaus on planes
+need no extra cut. There are at most
+\[
+  S+n(S+1)+H=B_k H+n(n+2)
+\]
+steps, each in a closed lattice cube. Round each vertex to the
+periodic grid by a common nearest-point rule in each coordinate.
+This preserves the closed constraints and moves each vertex by at
+most $\sqrt n/(2m)$. Remove collapsed steps. The projected walk
+is closed with displacement $h$, and its weight is at most
+\[
+ D_k(0,h)+(B_kH+n(n+2))(\sqrt n/m+\tau).
+\]
+Apply this to integer multiples of $h$ and pass to the limit.
+Lemma~\ref{lem:finite} and $|h|_1\le\sqrt n\,v(h)$ give the gauge
+bound $A v(h)$. Extend by homogeneity and continuity.
+\end{proof}
+
+Taking $m=4^k$ and $\tau=4^{-k}$ gives
+$A-1=O_n((2/3)^k)$, uniformly in $\alpha$. One can round $A$
+upward rationally, triangulate $P$ using rational arithmetic,
+and bound $\omega_n$ to arbitrary precision. The exact volume
+bracket $[\vol P,A^n\vol P]/\omega_n$ has width at most $A^n-1$.
+This proves computability in Theorem~\ref{th:main}.
+
+\section{The axial cost in the plane}
+
+Define $E(a,z)=\sqrt{a^2+z^2}-a$ for $a,z\ge0$. Fix a rational
+slope $s=H/X\in(0,1]$ with $X,H$ positive integers. Consider any
+monotone $D_j$ minimizer from $(0,0)$ to $(X,H)$ with $j\ge k\ge1$.
+Cut it at levels corresponding to the endpoints of the gaps through
+level $k$ in the $y$ coordinate. Split touching survivor blocks
+at half-integer levels. Assign each plateau at a cut to just one
+adjacent block. The old-gap blocks have total vertical rise $g_kH$.
+Denote their horizontal run by $rX$. Their total length is at least
+$\sqrt{(rX)^2+(g_kH)^2}$.
+
+In the $2^k H$ survivor blocks, consider the set of times $A$
+with $x\notin C$ or $x'=0$, using arc length. Almost everywhere
+with $y\in C$ and $y'>0$, one of these conditions holds by
+admissibility. Thus $A$ carries all the integral of
+$\one_C(y)y'$ over the chain, equal to $bH$ by monotonicity.
+The horizontal run on $A$ is at most $g(1-r)X+2^k H$, since in
+each such block of run $L$ it is at most $gL+1$. Charge the length
+of $A$ at least the norm of its integrated velocity and the rest of
+these blocks at least their horizontal run. The function $E(a,z)$
+is decreasing in $a$. Combining estimates, dividing by $X$, taking
+$j\to\infty$ and using arbitrary multiples of the endpoints gives
+\begin{align*}
+ v(1,s)&\ge 1+\inf_{0\le r\le1}\{E(r,g_k s)+
+                 E(g(1-r)+2^k s,bs)\}\\
+ &\ge 1+\frac{s^2(g_k+b/\sqrt g)^2}
+       {2+s[g_k+(2^{k+1}+b)/g]} .
+\end{align*}
+The second estimate uses $E(a,z)\ge z^2/(2a+z)$ and Cauchy--Schwarz.
+
+For the converse use the same vertical blocks, including the two
+partial gaps at $0,H$, at most $N=(2^{k+1}+1)H$ blocks. A block
+of rise $Y_i$ gets weight $w_i=1$ on old gaps and $w_i=g$ on
+survivors. Put $D=g_k+b_k/\sqrt g$, so $\sum Y_i/\sqrt{w_i}=HD$.
+For $N<X$, round the real runs
+$(X-N)Y_i/(\sqrt{w_i}HD)$ up to positive integers $L_i$, increasing
+them further if needed to total $X$. Cross an old gap by a straight
+segment. In a survivor block advance vertically only in the
+$x$-gaps, at slope $Y_i/(g L_i)$. To justify the cost, use finitely
+many generations first with $g$ replaced by $g_j$, then pass to
+the limit. Each horizontal run is integral, so precisely $g_j L_i$
+is available. Each block thus costs at most
+$L_i+E(w_i L_i,Y_i)\le L_i+Y_i^2/(2w_i L_i)$. Summing gives
+\[
+ v(1,s)\le1+\frac{s^2D^2}{2(1-(2^{k+1}+1)s)}
+      \qquad\text{when } (2^{k+1}+1)s<1 .
+\]
+Extend the bounds to real slopes by continuity for each fixed $k$.
+Take $k=\lfloor\log(1/s)/\log(1/\alpha)\rfloor$ for small $s$.
+Then $2^ks+T_k=O_\alpha(s^\gamma)$. This proves the first formula
+in Theorem~\ref{th:plane} by reflection symmetry. Since
+$g+b/\sqrt g>1$, the excess has a positive quadratic coefficient.
+Compactness away from the axes and Lemma~\ref{lem:positive},
+with Proposition~\ref{pr:contact}, give the second formula.
+
+\section{Shrinking gaps and a discrete optimization}
+
+In this section write $a=\alpha$, $\ell=1-a$, $v_a=v$, and let
+$\gamma_{\!E}$ be Euler's constant. We will sharpen the last
+formula of Theorem~\ref{th:plane} to
+\begin{equation}\label{eq:second}
+ c_2(a)=\frac4\pi\left[\frac12+a-a^2\log(1/a)+
+ \left(\frac{11}2-\gamma_{\!E}-\log 2-\frac\pi4\right)a^2+
+ o(a^2)\right].
+\end{equation}
+By symmetry and the change of variables $y=sx$ in $0\le y\le x$,
+\begin{equation}\label{eq:area}
+ c_2(a)=\frac4\pi\int_0^1 v_a(1,s)^{-2}\,\dd s .
+\end{equation}
+
+\subsection{A uniform comparison near the singular direction}
+
+Put $W(s)=\ell+\sqrt{a^2+\ell^2s^2}$. Uniformly for $0\le s\le1$,
+\begin{equation}\label{eq:uni}
+ W(s)-(1+s)(g-a)\le v_a(1,s)\le W(s)+\frac{5sa^2}{8\ell}.
+\end{equation}
+For the lower bound write $S=\sqrt{g^2+b^2s^2}$. Add two
+one-dimensional primitives with slopes
+\[
+  \one_C+(g/S)\one_{C^c}\quad\text{in }x,\qquad
+  (bs/S)\one_C\quad\text{in }y .
+\]
+On a vertical gap slab the coordinate Lipschitz bounds are $g/S$
+and $bs/S$, and on a horizontal one they are 1 and 0. Thus the
+potential has increment at most path length by single-slab
+subdivision in $T$. Pairing the period increments with $(1,s)$
+gives $v_a(1,s)\ge b+S$, first on rational slopes, then by
+continuity. Now $b=\ell-(g-a)$ and
+$S\ge\sqrt{a^2+b^2s^2}\ge\sqrt{a^2+\ell^2s^2}-s(g-a)$.
+
+For an integer $m\ge1$, start at $(-a/2,a/2)$. Cross $m$ successive
+primary vertical strips, increasing $y$ by $\ell/m$ in each and
+bridging the $m-1$ intervening spaces horizontally. This ends at
+$(m-1+a/2,1-a/2)$. Cross the primary horizontal strip with
+displacement $(\ell,a)$. Repeating the pattern gives
+\[
+ v_a(m,1)\le C_m=(m-1)\ell+\sqrt{m^2a^2+\ell^2}+\sqrt{\ell^2+a^2}.
+\]
+For $s>0$ interpolate at $1/s$ between consecutive integers by
+convexity of $v_a(\cdot,1)$, then multiply by $s$. The nonlinear
+term in $C_m$ has second derivative at most $a^2/\ell$, so
+interpolation costs at most $a^2/(8\ell)$ before multiplying by $s$.
+Since $\sqrt{\ell^2+a^2}-\ell\le a^2/(2\ell)$, this proves
+\eqref{eq:uni}, including $s=0$ by continuity. In particular
+$v_a(1,s)=W(s)+O(a^2)$ uniformly.
+
+\subsection{The coefficient at a fixed slope}
+
+Let $F$ linearly interpolate the numbers
+\[
+ F_m=\min_{i+j+k=m}(2i^2+j^2+2k^2),\qquad i,j,k\in\Z_{\ge0}.
+\]
+Take the $m$ cheapest successive increments from the three lists
+$2,6,10,\ldots$, $1,3,5,\ldots$, $2,6,10,\ldots$. The merged
+list has blocks $4r+1,4r+2,4r+2,4r+3$ for $r=0,1,\ldots$, so
+$F$ is convex and
+\begin{equation}\label{eq:discrete}
+  F_m=m^2/2+\epsilon_m,\qquad
+  (\epsilon_0,\epsilon_1,\epsilon_2,\epsilon_3)=(0,1/2,1,1/2),
+  \quad \epsilon_{m+4}=\epsilon_m.
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+At each fixed $0<s\le1$,
+\[
+ v_a(1,s)=(1-a)(1+s)+a^2\big[sF(1/s)-2-s\big]+o_s(a^2).
+\]
+\end{lemma}
+\begin{proof}
+It suffices to use the first two generations, by
+Lemma~\ref{lem:finite} with $T_2=4a^3/(1-2a)$. Primary gaps
+are centered at integers and have width $a$. The secondary ones
+have width $a^2$ and centers $1/4+a/4$ and $3/4-a/4$ modulo one.
+
+\paragraph{Accounting for each gap.}
+Take a minimizing $D_2$ chain from $(1/2,1/2)$ to its translate
+by $(p,q)$, $p,q$ positive integers. Choose the labels as in
+Lemma~\ref{lem:finite}, with each slab used at most once.
+Repeat the monotone chain with period $(p,q)$. No gap straddles
+the endpoint levels. A gap is active in its associated coordinate
+if a chord bearing its label has positive displacement $u$ in
+that coordinate. Let $Y$ be the displacement in the other one.
+The saving over taxicab length is
+$u+Y-\sqrt{u^2+Y^2}$, zero on fixed-coordinate steps. The loss of
+each gap of width $w$ is $w$ minus its saving, using zero saving
+for an inactive gap. Let $L$ be the sum of losses in a period
+divided by $a^2$. The total length is exactly
+\begin{equation}\label{eq:loss}
+       (1-a-2a^2)(p+q)+a^2L .
+\end{equation}
+Saving is increasing in $u\le w$. Hence the normalized loss of
+an active primary gap is at least
+\[
+ \frac{\sqrt{a^2+Y^2}-Y}{a^2}
+   =\frac{1}{\sqrt{a^2+Y^2}+Y}\ge\frac1{2Y+a}.
+\]
+An inactive primary costs $1/a$, an inactive secondary costs 1.
+
+\paragraph{Row and column bounds.}
+Fix $\lambda\ge0$, and put $C_\lambda=\sup_{z\ge0}(\lambda z-F(z))$.
+Count the active primary $x$-losses together with the inactive
+secondary $y$-losses. Write $M_x,M_y$ for the numbers of inactive
+primary gaps in a period. Place a cut strictly inside the motion
+in $y$ of each active $y$-gap chord. The vertical projections of
+the active primary $x$-chords have disjoint interiors and cannot
+straddle such cuts, by monotonicity and the single label of each
+chord. The cuts in active primary $y$-gaps divide the path into
+cyclic rows. Their nominal heights $N$ are the differences of
+the integer centers, so actual heights are at most $N+a$.
+If there is at least one such cut, $\sum N=q$ and
+$\sum(N-1)=M_y$.
+
+In a row of nominal height one let $r$ count active primary
+$x$-chords. When both secondary $y$-gaps are active, their cuts
+give three intervals of lengths at most $l_i+2a$ with
+$(l_1,l_2,l_3)=(1/4,1/2,1/4)$. If one contains $d$ chords,
+Cauchy's inequality gives a normalized loss at least
+\[
+ \frac{d^2}{2l_i+4a+da}
+ \ \ge\ \lambda d-\sup_{j\in\Z_{\ge0}}
+           \left(\lambda j-\frac{j^2}{2l_i}\right)-O_\lambda(a).
+\]
+Indeed for small enough $a$, the left side dominates $\lambda d$
+above a fixed threshold independent of $a$. The remaining finitely
+many values give the estimate by expansion. The three suprema sum
+to $C_\lambda$. If a secondary gap is inactive, charge one unit and
+ignore the secondary cuts. This gives
+\[
+  1+\frac{r^2}{2+4a+ra}\ge \lambda r-C_\lambda-O_\lambda(a)
+\]
+by the same threshold argument and $1+r^2/2\ge F_r$.
+
+For a row with $N\ge2$ use $1/(2Y+a)\ge\lambda-2\lambda^2Y$,
+valid for $a\lambda\le1/2$ by multiplication. Thus its charge is
+at least $\lambda r-2\lambda^2(N+a)$. These errors sum to
+$O_\lambda(M_y)$ since $N\le2(N-1)$ here. With no primary $y$-cut,
+use this estimate on the whole period with total vertical motion
+$q=M_y$. The account is therefore at least
+\[
+ \lambda(p-M_x)-C_\lambda q-O_\lambda(aq+M_y).
+\]
+Exchange axes using any fixed $\mu\ge0$. The accounts are disjoint.
+For small $a$, the remaining inactive primary losses
+$(M_x+M_y)/a$ absorb all terms proportional to $M_x,M_y$. Hence
+\[
+ L\ge \lambda p-C_\lambda q+\mu q-C_\mu p
+                -O_{\lambda,\mu}(a(p+q)).
+\]
+Insert this into \eqref{eq:loss}, apply it to arbitrarily large
+multiples of the displacement and pass to the stable norm. Moving
+the starting point to zero changes cost by a bounded amount.
+The $D_2$ tail estimate costs $O(a^3(p+q))$. By homogeneity and
+continuity the resulting inequality holds for all positive real
+displacements. Now set $(p,q)=(1,s)$, take $\lambda$ supporting $F$
+at $1/s$ and take $\mu=1$, supporting $F$ on $[0,1]$. This gives
+\[
+ v_a(1,s)\ge(1-a-2a^2)(1+s)+a^2[sF(1/s)+s]-O_s(a^3).
+\]
+
+\paragraph{Attaining the coefficient.}
+For each fixed integer $m\ge1$ take $i,j,k$ attaining $F_m$.
+In the vertical intervals $[0,1/4]$, $[1/4,3/4]$, $[3/4,1]$
+make respectively $i,j,k$ equal pieces, skipping an interval when
+the count is zero. List the resulting pieces $[u_r,v_r]$ in order,
+$0\le r<m$. With $\eta=\sqrt a$ use a chord in each primary vertical slab
+\[
+  (r-a/2,u_r+\eta)\ \longrightarrow\ (r+a/2,v_r-\eta),
+\]
+followed, after the last of these chords, by one in the primary
+horizontal slab
+\[
+ (m-1+1/4+\eta,1-a/2)\ \longrightarrow\
+ (m-1+3/4-\eta,1+a/2).
+\]
+Repeat with period $(m,1)$. For sufficiently small $a$ the chords
+are ordered in both coordinates, leaving at least $\eta-a/2$
+in each coordinate between successive chords. Their transverse
+intervals avoid the secondary gaps and each endpoint coordinate
+is at distance at least $\eta/2$ from all secondary gaps.
+
+Connect successive chords monotonically, crossing the intervening
+secondary $x$-gaps first with full-width chords sharing total
+$y$-advance $\eta/4$ equally in the initial horizontal band of
+that height. Then cross the secondary $y$-gaps with full-width chords
+sharing total $x$-advance $\eta/4$ equally in the final vertical
+band of that width. Empty families require no assigned advance.
+By the endpoint clearances the first band contains no secondary
+$y$-gap and the last contains no secondary $x$-gap. Use axis steps
+for the remaining distances. Every secondary gap is used, each
+with loss $O_m(a^4/\eta)=o_m(a^2)$.
+
+For a primary chord with limiting transverse displacement $Y>0$,
+the normalized loss tends to $1/(2Y)$. The vertical chords
+contribute $F_m$ in total, the horizontal chord contributes 1.
+Repetition gives
+\[
+ v_a(m,1)\le (1-a-2a^2)(m+1)+a^2(F_m+1)+o_m(a^2).
+\]
+Interpolate at $1/s$ as in \eqref{eq:uni} with $s$ fixed and
+multiply by $s$. This matches the lower bound to the required order.
+\end{proof}
+
+\subsection{Integration and the logarithmic term}
+
+Put $U(x)=F(x)-x^2/2$. For fixed $s>0$ the difference
+$(v_a(1,s)-W(s))/a^2$ tends to $sU(1/s)-2-s$. By \eqref{eq:uni}
+this quotient is bounded uniformly in $s$ for small $a$, while both
+$v_a(1,s)$ and $W(s)$ are at least one. Dominated convergence
+and $x=1/s$ give
+\begin{align*}
+ \int_0^1\frac{v_a(1,s)^{-2}-W(s)^{-2}}{a^2}\,\dd s
+ &\longrightarrow 2\int_0^1\frac{2+s-sU(1/s)}{(1+s)^3}\,\dd s\\
+ &=\frac74-2J,\qquad J=\int_1^\infty\frac{U(x)}{(1+x)^3}\,\dd x .
+\end{align*}
+
+For the model integral put $z=a/\ell$ and
+$\delta=\sqrt{s^2+z^2}-s$. We have
+\[
+ \int_0^1\frac{\dd s}{(1+s+\delta)^2}
+  =\frac12-2\int_0^1\delta\,\dd s+
+   2\int_0^1\delta[1-(1+s)^{-3}]\,\dd s+O(z^3)
+\]
+because $\delta\le\min(z,z^2/(2s))$ gives
+$\int_0^1\delta^2\,\dd s=O(z^3)$. The first correction is
+$-z^2[\log(2/z)+1/2]+O(z^4)$ by elementary integration. The second,
+divided by $z^2$, tends by dominated convergence to
+$\int_0^1[1-(1+s)^{-3}]\,\dd s/s=\log 2+7/8$.
+Multiplication by $\ell^{-2}$ yields
+\[
+ \int_0^1 W(s)^{-2}\,\dd s
+ =\frac12+a-a^2\log(1/a)+\frac{15}{8}a^2+o(a^2).
+\]
+
+Finally $U$ is bounded and periodic of period four by
+\eqref{eq:discrete}, with $U(1)=1/2$, $U'(1+)=1$, $U''=-1$
+between integers and derivative jump $1+\cos(\pi m/2)$ at $m\ge2$.
+Two integrations by parts on integer subintervals give
+\begin{align*}
+ J&=\frac5{16}+\frac12\lim_{N\to\infty}
+    \left[\sum_{m=2}^N\frac{1+\cos(\pi m/2)}{m+1}
+                   -\log\frac{N+1}{2}\right]\\
+ &= -\frac{15}{16}+\frac12\left(\gamma_{\!E}+\log2+\frac\pi4\right).
+\end{align*}
+Here the cosine sum is $\sum_{j\ge1}(-1)^j/(2j+1)=\pi/4-1$
+by integrating the geometric expansion of $1/(1+x^2)$ on $[0,1]$.
+Together with \eqref{eq:area} these identities prove
+\eqref{eq:second}.
+
+\section{The planar proof checked in Lean}\label{sec:lean}
+
+The formal proof establishes the exact claim of \cite{site} for
+every $0<\alpha<1/3$. It uses a direct estimate in one direction
+to prove the strict upper bound. This avoids line limits,
+Fourier approximation and any rate of convergence.
+
+Define $P(x)=\int_0^x\one_C(t)\,\dd t$. Then
+$H(x)=P(x)-bx$ is periodic and $|H|\le1$. The function
+$Y(y)=P(y)-(1-b)y$ has a positive increment $D$ on some
+$[r,s]\subset(0,1)$, since $P'=1$ almost everywhere on the
+positive-measure part of $C$ in that interval of periodicity.
+Choose a positive integer $M$ with $MD>3$. Set
+\[
+ e=(M^2+1)^{-1},\qquad A=\sqrt{M^2+1+e},\qquad
+ \Phi(x,y)=Mx+y+e[H(x)+M Y(y)].
+\]
+On a chord in an open gap slab the two secant slopes of $P$
+in the respective coordinates lie in $[0,1]$ and at least one
+vanishes, taking zero for a zero displacement. Thus the slopes
+$p,q$ of $H,Y$ lie in $[-1,1]$ with $p+q\le0$. Consequently
+\[
+ (M+ep)^2+(1+eMq)^2\le (M^2+1)(1+e^2)=A^2 .
+\]
+By subdivision, the increment of $\Phi$ on every path in $T$
+is at most $A$ times its length. The same holds for $Mx+y$.
+
+Take any path in $T$ from zero to $j(M,1)$ with $j$ a positive
+integer. By continuity select disjoint ordered subpaths crossing
+the strips $[i+r,i+s]$ in the second coordinate, $0\le i<j$.
+The increment of $H(x)+MY(y)$ on each is at least $MD-2>1$,
+by periodicity of the increments. Use $\Phi$ on these subpaths
+and the linear form on the rest. The result is
+\[
+  A\operatorname{length}\ge j(M^2+1+e)=jA^2,\qquad
+  v(M,1)\ge A>\abs{(M,1)} .
+\]
+Backtracking is allowed throughout.
+
+The remaining formal steps establish the set properties,
+rectifiable-path inequalities and Lipschitz extension, and take
+limits along rays. A bounded additive defect in subadditivity
+off the lattice suffices by adding a constant before applying the
+subadditive lemma. Continuity and homogeneity of the limiting
+function suffice for the volume comparison. The level set
+$\{v=1\}$ has measure zero, since its distinct dilates in a bounded
+range are disjoint, and the scaled sublevel indicators converge
+almost everywhere with bounded support. The strict shortcut
+and strip estimates give open positive-area differences on
+the two sides. The Lean files and replay commands are supplied
+separately. Sections~1--6 and the appendix contain the additional ordinary
+mathematical arguments.
+
+\input{uniform}
+\begin{thebibliography}{9}
+\bibitem{river} N. River, \href{https://mathoverflow.net/questions/511452}{Sublevel sets of Cantor percolation}, MathOverflow 511452, 2026. See also the comment by Sa\'ul RM.
+\bibitem{site} \href{https://lefttosolve.com/p/mo-511452}{Left to Solve, MO 511452},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/2705e39645e1940643f846b54a2de1b4b87667c0/statements/mo-511452.lean}{planar statement by @deepqntm}, snapshot of 14 December 2026.
+\bibitem{burago} D. Yu. Burago, Periodic metrics,
+\emph{Advances in Soviet Mathematics} \textbf{9} (1992), 205--210.
+\bibitem{tran} H. V. Tran and Y. Yu,
+\href{https://people.math.wisc.edu/~htran24/weak-KAM-Tran-Yu.pdf\#page=155}{A course on weak KAM theory}, Lemma 8.2, pp.~145--146, and Chapter 8 notes, author's online edition consulted 14 December 2026.
+\bibitem{earlier} Alternative formulations and proposed proofs in
+\href{https://github.com/lefttosolve2/open-math-agents/pull/187542}{PR 187542} by @bufoproover,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/195306}{PR 195306} and
+\href{https://github.com/lefttosolve2/open-math-agents/pull/216876}{PR 216876} by @kent234535, Open Math Agents, 2026.
+\end{thebibliography}
+\end{document}
+

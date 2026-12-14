@@ -1,0 +1,225 @@
+% Uses the short-overlap section and both certificates.
+\section{Association along a sequence of boxes}\label{sec:longpath}
+
+\begin{theorem}\label{th:longpath}
+Take a finite sequence of proper boxes with nondecreasing left walls
+and nondecreasing right walls. Suppose only consecutive boxes share
+sites and each overlap has at most eight sites. Then their orange
+top-to-bottom indicators are positively associated, with the choice of
+literal or inclusive ports made separately for each box.
+
+In particular this holds for any finite family of proper boxes of
+lengths at least seventeen, every two sharing at most eight sites.
+\end{theorem}
+
+For the last assertion, order the boxes by their left walls. No box
+contains another, so the right walls are strictly increasing. A box
+between two intersecting boxes would be covered by them, hence would
+have at most sixteen sites.
+
+\subsection{Conditioning on the other indicators}
+
+\begin{lemma}\label{lem:localpath}
+Let a finite tree be a dependency graph of Bernoulli variables $Y_v$
+at its vertices. Thus disjoint sets of vertices with no edge between
+them carry independent families. Suppose for each edge $uv$ that
+\[
+  \Cov(Y_u,Y_v\mid (Y_w)_{w\ne u,v})\ge0
+  \quad\text{almost surely}.
+\]
+Then the whole family is positively associated.
+\end{lemma}
+
+\begin{proof}
+Induct on the number of vertices, the one-vertex case being immediate.
+Choose a leaf $u$ with neighbor $v$ and condition on $Y_u$. The
+remaining tree is still a dependency graph. Indeed, given two separated
+sets, add $u$ to the one containing $v$, or to either if neither
+contains $v$, and use independence before conditioning. The edge
+comparisons on the smaller tree hold because they condition on $Y_u$
+as well as all other vertices off the edge. Thus the remaining
+variables are conditionally associated by induction.
+
+The vector $R=(Y_w)_{w\ne u,v}$ is independent of $Y_u$. Given $R$,
+the success probability of $Y_v$ is increasing in $Y_u$ by the
+comparison on $uv$. So one can couple the conditional laws given
+$Y_u=0,1$ in increasing order by using a common $R$ and a common
+uniform variable for $Y_v$. For a constant $Y_u$ no coupling is needed.
+Conditional expectations of increasing functions of the full vector
+are therefore increasing in $Y_u$. Total covariance proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:longpath}]
+The path on the given sequence is a dependency graph because
+nonconsecutive boxes use disjoint sites. Consider the comparison
+for neighbors $I,J$ in that order. Condition on all the other
+indicators at values of positive probability. If $I,J$ have no shared
+sites the two sides remain independent, so suppose they share a
+block $W$ of $k$ sites. The blocks to its left and right are still
+independent of each other and of $W$, because the observations on
+the two sides depend on disjoint sets of sites outside $W$.
+In particular $W$ keeps its fair product law. The desired conditional
+covariance is the covariance over $W$ of the two profiles averaged
+over their respective exteriors with these conditional laws.
+
+We describe the left exterior. Use reflection with sign reversal
+and row exchange on the right. Suppose $I$ has $s$ sites before $W$.
+The overlap $H$ with its preceding neighbor, if any, consists of its
+first $h\le8$ sites, leaving $m=s-h$ private sites. When $h>0$, only
+the immediately preceding observation can involve sites of $H$.
+Fixing the signs strictly before $H$ makes that observation a boundary
+profile on $H$. Thus the conditional exterior law is a mixture of
+laws uniform on a nonempty profile event or its complement on $H$,
+followed by $m$ independent fair sites. Call each such choice a
+tilt. This follows by conditioning first on the other indicators,
+then on the earlier signs. In particular we need not condition on
+all the signs of $H$. With $h=0$ the exterior is entirely fair.
+
+If both tests use inclusive ports, or if both sides have only ordinary profiles in
+Section~\ref{sec:shortoverlap}, the original certificate gives the
+comparison immediately. The same applies for $k\le2$, since even
+the uncorrected comparisons are then nonnegative. It remains to
+handle exceptional literal profiles when $3\le k\le8$.
+
+\subsection*{Compensation by the depth of the mark}
+
+Use the notation of Section~\ref{sec:shortoverlap}. In the orientation
+where an exceptional profile is possible, $p=0$, so $I$ starts at an
+orange gap. If $\ell$ lower labels are genuine when the original
+corner stub is retained, the marked label is $k-v+\ell$, with
+$1\le\ell\le v$. Write $P$ for the ordinary profile in which all
+upper labels and the possible current gap are joined to $S$, and the
+lower labels are isolated. We use the following integers.
+\[
+\begin{array}{c|rrrr}
+ k & c_1&c_2&c_3&c_4\\\hline
+ 3&16&&&\\
+ 4&4&12&&\\
+ 5&24&6&&\\
+ 6&4&20&6&\\
+ 7&28&11&2&\\
+ 8&4&24&7&6
+\end{array}
+\]
+For a Boolean profile $f$ take $c(f)=0$ if ordinary, and otherwise
+the minimum $c_\ell$ over its possible marked descriptions. Use
+generators $f+c(f)P/64$ on this side and the reflected convention on
+the other side. The profile test below checks these generators.
+Since each $c_\ell/64$ is at most the compensation used in
+Section~\ref{sec:shortoverlap}, that section already proves the required
+decomposition for $h=0$. Empty exteriors are ordinary.
+
+Now let $h>0$ and fix a tilt. For a word on $H$, let $u,d$ be the
+upper and lower final heights above their respective minima. Let $L$
+indicate that the lower walk has stayed strictly positive after time
+zero on $H$. For a further $m$ steps put
+\[
+ R_m(z,r)=\sum_{a=0}^r
+       \binom{m}{\lfloor(m+r-z)/2\rfloor-a},
+ \quad
+ K_m(d,j)=\binom{m}{(m+j-d)/2}-\binom{m}{(m+j+d)/2}.
+\]
+Binomials with indices outside $[0,m]$ are zero. The first expression
+counts continuations from height $z$ above the running minimum with
+final height at most $r$ above the new minimum. Indeed, the reversed
+continuation must have maximum at most $r$ and endpoint at most $r-z$.
+Reflection at $r+1$ and summation give the formula. When $L=1$ the
+second expression counts positive lower continuations ending at
+absolute height $j>0$, by reflection at zero. Only compatible parities
+are used.
+
+Put $b=k\bmod 2$. At least
+$R_m(u,1-b)R_m(d,b)$ continuation pairs have profile $P$. To see this,
+$s$ has parity $1-b$. If $s$ is odd, the final gap is green. At
+upper height one above the minimum the sole unmatched opening starts
+at an orange prefix minimum, hence supplies just another copy of $S$.
+The lower stack is empty at its minimum. If $s$ is even, the current
+orange gap at the upper minimum is wired to $S$. At lower height one
+above the minimum the only unmatched opening starts at a green gap,
+so there is no pending orange lower stub. These descriptions also
+cover height zero.
+
+A retained mark of depth $\ell$ requires $L=1$ and strict positivity
+through all $s$ sites, with final lower height $j_\ell=2\ell-(1-b)$.
+Indeed the unmatched openings then start at successive heights from
+zero, and the orange ones start at the even heights. Consequently
+a sufficient condition to supply all the compensation from the tilt
+is nonnegativity of the sum over its words of
+\begin{equation}\label{eq:pathbalance}
+ 64 R_m(u,1-b)R_m(d,b)
+    - L\,2^m \sum_{\ell=1}^{v} c_\ell K_m(d,j_\ell).
+\end{equation}
+The second term is defined as zero when $L=0$. The counted copies
+of $P$ have no mark. Allocating the required fraction of their
+mass to each exceptional profile gives a nonnegative combination
+of the generators, with any unused copies retained separately.
+
+\subsection*{A finite range for the ballot comparisons}
+
+It suffices to check \eqref{eq:pathbalance} through $m=196$ of the
+required parity. Write $B_m(t)=\binom{m}{(m+t)/2}$ and
+$D_m=\binom{m}{\lfloor m/2\rfloor}$. At fixed parity each relevant
+$B_m(t)/D_m$ is nondecreasing as $m$ increases by two, by the
+binomial ratios. This applies termwise to $R_m/D_m$. Each
+$K_m(d,j)$ is a sum of $B_m(t)-B_m(t+2)$ for
+$t=|d-j|,|d-j|+2,\ldots,d+j-2$, with $t\le13$.
+For $x=m+2$ and $e=m\bmod 2$, the ratio at $m+2$ to the value at
+$m$ of $2^m(B_m(t)-B_m(t+2))/D_m^2$ equals
+\[
+           \frac{(x^2-e^2)^2}{x(x-1)(x-t)(x+t+2)} .
+\]
+It is at most one for $m\ge195$, since $x\ge t(t+2)+2$.
+Thus after division by $D_m^2$ every balance is nondecreasing
+at fixed parity from $195$ on.
+
+\subsection*{Exact comparisons}
+
+The accompanying \texttt{path\_certificate.py} checks every tilt using
+the same boundary profiles as \texttt{short\_overlap.py} on the first
+$h$ sites. Its end parameter there is one for even $h$ and zero for
+odd $h$ since the first gap is orange. It includes all complements
+and discards only empty events. The rows below give every case where
+the sufficient bound \eqref{eq:pathbalance} falls short. The entries
+in the last two columns count tilts, first with a negative bound and
+then still needing a direct comparison.
+\[
+\begin{array}{ccc|rr}
+ k & h & m & \text{negative bound} & \text{direct} \\ \hline
+ 4&1&0&1&1\\
+ 4&3&0&7&4\\
+ 4&5&0&33&20\\
+ 4&7&0&177&116\\
+ 6&1&0&1&1\\
+ 6&3&0&8&7\\
+ 6&5&0&42&31\\
+ 6&7&0&216&136\\
+ 7&3&1&1&0\\
+ 7&5&1&7&0\\
+ 7&7&1&50&0\\
+ 8&1&0&1&1\\
+ 8&3&0&8&7\\
+ 8&5&0&44&35\\
+ 8&5&2&1&0\\
+ 8&7&0&263&169\\
+ 8&7&2&38&0
+\end{array}
+\]
+For these cases the script enumerates all $4^{h+m}$ exterior words,
+at most $4^9$. It runs the two actual stub stacks from the orange
+corner, retains the interface labels, and counts the resulting
+Boolean profiles with multiplicity under each tilt. For multiplicities
+$n_f$ the decomposition succeeds whenever
+$64 n_P\ge\sum_f n_f c(f)$. Otherwise the vector
+$\sum_f n_f f$ is added as a further generator. Normalizing this
+vector by its total mass is immaterial.
+
+Finally the script checks nonnegative covariance for the new
+generators against one another and the ordinary profiles, using the
+integer bilinear form of Section~\ref{sec:shortoverlap}. Ordinary
+against ordinary is already covered there. For odd $k$ only one
+side can be exceptional. For even $k$ with exceptional profiles,
+both orientations have $p=0$ and the comparison is symmetric after
+reversal of the shared bits. All comparisons are nonnegative.
+By bilinearity this proves the conditional edge comparisons for
+the path. Lemma~\ref{lem:localpath} concludes the proof.
+\end{proof}
